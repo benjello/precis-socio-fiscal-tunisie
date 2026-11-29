@@ -22,6 +22,18 @@ ci-dessous sont relatifs à `~/projets/PDFs-legislation-tunisie/PDFs/JORT/` ; le
 extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances/`.
 
 
+## Une vue budgétaire pour reconstruire le budget (note du 29 novembre 2026, à plus tard)
+
+- [ ] **Vue « budget »** : pouvoir reconstruire le budget de l'État (recettes par nature, dépenses
+  par nature et par mission, solde) à partir des sections du précis, comme la vue par les comptes
+  (`vue-comptes.qmd`) le fait pour les comptes de la nation. Pas destinée à un lecteur nommé :
+  c'est un outil pour tenir et contrôler la cohérence budgétaire (reconstruit contre l'attendu des
+  lois de finances et des lois de règlement, écart classé en millésime / base / ligne manquante).
+  À rapprocher de l'annexe `annexe-budget-etat`, de `annexe-budget-desagregation` et de la sonde de
+  couverture (`scripts/qa_reconstruction_couverture.py`) ; la base budgétaire (caisse) est un axe
+  distinct de la base comptabilité nationale (journal du chantier 1, D4). Non engagé : à cadrer
+  après le chantier 1 et avant tout dispositif suivant.
+
 ## Partage de la valeur ajoutée — rapatrié hors précis (7 novembre 2026)
 
 L'analyse du **partage de la valeur ajoutée travail/capital** (décomposition canonique salaire réel /
