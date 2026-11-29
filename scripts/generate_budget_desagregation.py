@@ -335,7 +335,10 @@ def serie_recettes_totales() -> pd.DataFrame:
 
     Présentation LOB 2004-42 : les DONS EXTÉRIEURS et la PRIVATISATION sont DANS les recettes
     non fiscales (exposés en colonnes propres), alors que le déficit des indicateurs est « hors
-    privatisation et dons » — à dire dans toute lecture croisée.
+    privatisation, dons extérieurs et revenus confisqués » (note (*) des classeurs
+    `indicateurs_fp_*.xls`) — à dire dans toute lecture croisée. Les revenus confisqués
+    (2012-2022) sont une colonne propre ; avec dons et privatisation, ils bouclent l'identité du
+    solde sur les 40 années (test `tests/test_budget_bouclage.py`).
     """
     raw = pd.read_excel(RECETTES_NF_XLS, sheet_name=0, header=None, engine="xlrd")
     cols = _colonnes_realisees(raw, 6)
@@ -348,7 +351,8 @@ def serie_recettes_totales() -> pd.DataFrame:
 
     spec = [("recettes_non_fiscales_MDT", ligne_de("Total")),
             ("dons_exterieurs_MDT", ligne_de("Dons Extérieurs")),
-            ("privatisation_MDT", ligne_de("Privatisation"))]
+            ("privatisation_MDT", ligne_de("Privatisation")),
+            ("revenus_confisques_MDT", ligne_de("Revenus Confisqu"))]
     out = {"annee": sorted(cols)}
     for cle, i in spec:
         out[cle] = [round(float(raw.iloc[i, cols[a]]), 1) if pd.notna(raw.iloc[i, cols[a]])

@@ -27,7 +27,7 @@ crossref:
 
 <!-- Identifiants STABLES de cette page, auxquels les volumes renvoient (ne pas les renommer, ne pas les traduire) :
      #sec-bud-pourquoi, #sec-bud-definitions, #sec-bud-serie-longue, #fig-bud-serie,
-     #fig-bud-pib, #sec-bud-recettes, #fig-bud-recettes, #sec-bud-pivot-1986, #sec-bud-sources, #sec-bud-lire,
+     #fig-bud-pib, #sec-bud-recettes, #fig-bud-recettes, #sec-bud-bouclage, #tbl-bud-confisques, #sec-bud-pivot-1986, #sec-bud-sources, #sec-bud-lire,
      #sec-bud-desagregation, #fig-bud-desag-budgetaire, #fig-bud-dispositifs, #tbl-bud-correspondance,
      #fig-bud-desag-comptanat, #sec-bud-solde, #fig-bud-solde, #fig-bud-service-dette,
      #sec-bud-execution, #fig-bud-execution, #fig-bud-recettes-totales,
@@ -550,9 +550,23 @@ figtools.figure_tabs(
         "dons extérieurs et privatisation, exposés à part dans l'onglet des données). Le trait "
         "plein est la dépense hors service de la dette ; le trait pointillé y ajoute les seuls "
         "intérêts. L'écart ne reproduit pas exactement le déficit publié, calculé hors "
-        "privatisation et dons."),
+        "privatisation, dons et revenus confisqués."),
 )
 ```
+
+### Le déficit publié se reconstruit {#sec-bud-bouclage}
+
+Le déficit publié par le ministère des Finances se retrouve à partir des séries de cette annexe : recettes totales, moins les dons extérieurs, la privatisation et les revenus confisqués, moins les dépenses hors dette, moins les intérêts de la dette. Le classeur des indicateurs le dit dans sa note : déficit « hors privatisation, dons extérieurs et revenus confisqués » [@minfin-indicateurs-fp-xls]. Les trois lignes exclues figurent dans les recettes non fiscales [@minfin-recettes-non-fiscales-xls].
+
+L'écart entre le déficit reconstruit et le déficit publié est nul, à l'arrondi près, sur les 40 années 1986-2025. Les revenus confisqués expliquent tout l'écart de 2012 à 2022 : sans eux, l'identité laisse un résidu de 45 à 479 millions de dinars. Un test automatique vérifie l'identité année par année.
+
+| Année | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Revenus confisqués (MD) | 194 | 479 | 96 | 70 | 130 | 145 | 137 | 300 | 50 | 50 | 45 |
+
+: Revenus confisqués, exclus du déficit publié, 2012-2022 (millions de dinars courants) {#tbl-bud-confisques}
+
+Source : Ministère des Finances, série des recettes non fiscales, ligne « Revenus confisqués » [@minfin-recettes-non-fiscales-xls].
 
 ## Le pivot du milieu des années 1980 {#sec-bud-pivot-1986}
 
