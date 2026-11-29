@@ -1,0 +1,25 @@
+---
+title: "QA — D.61 cotisations sociales (cas sale)"
+subtitle: "Page de développement : attendu INS, trois caisses, écart et nature"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1. Reconstruit = somme des *recettes techniques* de la CNSS, de la CNRPS et de la CNAM (rapport du ministère sur les entreprises publiques). C'est un **majorant** de la cotisation stricte : la CNRPS y inclut la péréquation.
+
+| Année | Attendu INS | CNSS | CNRPS | CNAM | Reconstruit | Écart | Couverture | Statut (minfin) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 2020 | 13 272,2 | 3 430,0 | 5 518,8 | 3 525,2 | 12 474,0 | 798,2 | 94.0 % | sans mention |
+| 2021 | 13 970,4 | 3 749,2 | 5 807,8 | 3 838,3 | 13 395,3 | 575,1 | 95.9 % | réalisé |
+| 2022 | 15 839,9 | 4 168,7 | 6 197,6 | 4 130,5 | 14 496,8 | 1 343,1 | 91.5 % | réalisé |
+| 2023 | 16 594,3 | 4 556,9 | 6 666,4 | 4 543,5 | 15 766,8 | 827,5 | 95.0 % | estimation/provisoire |
+
+Montants en millions de dinars courants.
+
+## Nature de l'écart
+
+- **Cotisation stricte vs recettes totales (CNRPS, 2020)** : cotisations seules 4 333,0 MD sur 5 245,5 MD de recettes du régime général, soit 83 % ; le reste est la péréquation et d'autres produits. Le reconstruit ci-dessus ne retranche pas cette part : il surestime donc la cotisation stricte.
+- **Ce que l'attendu inclut en plus** (à documenter, non quantifié ici) : cotisations des régimes hors CNSS, CNRPS et CNAM, et cotisations imputées. D'où un écart de signe opposé.
+- **Millésime** : le registre fige CNSS et CNAM sur 2020 et le CNRPS sur 2019-2020 ; cette page lit chaque caisse à l'année de l'attendu.
+- **Verdict** : la couverture est stable (voir le tableau, de l'ordre de 92 à 96 % sur 2020-2023) alors que le reconstruit est un majorant : l'attendu contient donc des cotisations que ces trois caisses n'enregistrent pas (autres régimes, cotisations imputées). L'écart tient à un périmètre, il n'est pas un trou de millésime ; à tolérance très faible D.61 ne se boucle PAS encore, et la part restante est à classer (autres régimes, imputées).
