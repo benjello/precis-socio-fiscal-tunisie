@@ -53,6 +53,38 @@ extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances
   sept constats, tous traités sauf les liens arabes de l'index (non urgent, en attente de la traduction de l'index).
   `verifier.sh` contrôle désormais `plan-comptes`, `plan-thematique` et `vue-comptes`. La PR vise
   `integration/option-d` et ne doit pas être fusionnée sans l'accord de l'auteur.
+- [ ] **Page publique des questions (option B, 29/11)** : `/qa/` du site, hors menu, sans lien depuis le précis, `noindex` ; chaque question a un bouton « Répondre sur GitHub » (modèle `question-comptable.yml`). Reste à faire : script de synchronisation des réponses vers `qa-questions-statuts.csv`.
+  Issues créées le 29/11 (une par question ouverte, label `question-comptable`, correspondance `precis/fr/_dev/qa-questions-issues.csv`) :
+  - [ ] #925 QC5
+  - [ ] #926 QC6
+  - [ ] #927 QC7
+  - [ ] #928 QC32
+  - [ ] #929 QC33
+  - [ ] #930 QC11
+  - [ ] #931 QC12
+  - [ ] #932 QC13
+  - [ ] #933 QC15
+  - [ ] #934 QC17
+  - [ ] #935 QC19
+  - [ ] #936 QC20
+  - [ ] #937 QC21
+  - [ ] #938 QC22
+  - [ ] #939 QC23
+  - [ ] #940 QC24
+  - [ ] #941 QC25
+  - [ ] #942 QC26
+  - [ ] #943 QC27
+  - [ ] #944 QC29
+  - [ ] #945 QC30
+  - [ ] #946 QC31
+  - [ ] #947 QC34
+  - [ ] #948 QC35
+  - [ ] #949 QC36
+  - [ ] #950 QC37
+  - [ ] #951 QC38
+  - [ ] #952 QC39
+  - [ ] #953 QC40
+  - [ ] #954 QC41
 - [ ] **Décisions sans source** : registre `docs/notes/qa-decisions-sans-source.md` (12 lignes au 29/11) ; compléments de recherche `qa-choix-sources-complement-a/b/c.md` en cours.
 - [ ] **Sources des choix de la reconstruction** : `docs/notes/qa-choix-sources.md` (27 lignes) : 3 vérifiés, 14 partiels, 10 non vérifiés ; sans source : C3, C9, C11, C13, C20 ; à corriger ou justifier : section finale du fichier. À rattacher à la liste du comptable avant tout envoi.
 - Décision attendue (QC6) : avec le comptable national. Voir `docs/notes/qa-retropolation-methodes-2026-11-29.md`

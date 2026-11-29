@@ -1,0 +1,31 @@
+name: Réponse à une question de comptabilité nationale ou de budget
+description: Répondre à une question de la liste « Questions pour le comptable national »
+title: "QC__ — "
+labels: ["question-comptable"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une réponse courte suffit. Indiquer la source quand elle existe (document, édition, page ou paragraphe). Le dépôt est public : cette réponse sera visible de tous.
+  - type: input
+    id: qid
+    attributes:
+      label: Numéro de la question
+      description: Par exemple QC34.
+    validations:
+      required: true
+  - type: textarea
+    id: reponse
+    attributes:
+      label: Réponse
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source de la réponse
+      description: Document, édition, page ou paragraphe ; ou « information interne » si aucune publication.
+  - type: textarea
+    id: commentaire
+    attributes:
+      label: Précisions ou autres questions
