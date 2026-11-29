@@ -25,9 +25,10 @@ Identité testée : `recettes totales − dons − privatisation − dépenses h
 
 - Écart nul (arrondi) sur **1986-2011** et **2023-2025** : 29 années sur 40.
 - Écart non nul sur **2012-2022** : 194, 479, 96, 70, 130, 145, 137, 300, 50, 50, 45 MD (2012 à 2022).
-  Les dons et la privatisation ne l'expliquent pas dans ces années ; il faut chercher une autre ligne
-  (autres recettes de trésorerie, définition du déficit après 2011, ou ligne de dépense hors du total).
-  Cause non établie : hypothèse, non vérifiée.
+  **Cause établie le 29 novembre 2026** : la note (*) des classeurs `indicateurs_fp_*.xls` exclut du déficit
+  les « revenus confisqués », ligne des recettes non fiscales (`recettes_non_fiscales.xls`). Retirée, elle
+  ramène l'écart à zéro sur les 40 années. Livré par la PR #923 (section `#sec-bud-bouclage`, test
+  `tests/test_budget_bouclage.py`).
 
 ## 3. Ce qui manque pour une vue « budget » comme la vue par les comptes
 
@@ -49,11 +50,9 @@ Réutiliser le moteur existant (`vues.py`, `qa_reconstruction_couverture.py`) av
 
 - un registre `postes-budgetaires.csv` (ligne de nomenclature, nature, section du précis, série, facteur) ;
 - un attendu par exercice (lois de règlement), avec le statut de l'exercice (voté, exécuté) ;
-- une première livraison **limitée au bouclage du solde** (section 2) : déjà possible, un seul test à ajouter à
-  `qa_tout.py --verifier` ; les écarts 2012-2022 deviennent la première question budgétaire à instruire.
+- une première livraison **limitée au bouclage du solde** (section 2) : faite, PR #923.
 
 ## 5. Décisions pour l'auteur
 
-- Lancer ou non la première livraison (bouclage du solde, quelques heures de travail).
-- Chercher en priorité la cause de l'écart 2012-2022 (recherche dans l'entrepôt avant tout web).
+- Bouclage du solde et cause de l'écart 2012-2022 : faits (PR #923).
 - La vue « budget » reste « à plus tard » dans le backlog tant que le chantier 1 n'est pas clos.
