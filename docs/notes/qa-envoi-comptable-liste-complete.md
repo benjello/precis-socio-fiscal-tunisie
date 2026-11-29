@@ -111,7 +111,7 @@ Montants en millions de dinars (MD) courants. Priorité : 1 = bloque la reconstr
 
 **QC27** (priorité 2) Quelles rubriques du titre II du budget passent en P.51g de l'administration centrale ?
 
-- Déjà établi : Investissements directs : 54 à 69 % de la FBCF de l'administration centrale ; avec les emprunts extérieurs : 68 à 109 %, instable ; aucune combinaison de rubriques du titre II n'est stable. La FBCF de l'administration centrale de l'INS inclut celle des établissements publics administratifs financée par le « financement public ». Les rubriques retenues par l'INS sont à demander ; en attendant, la FBCF reste en périmètre partiel (32 à 39 %).
+- Déjà établi : Investissements directs : 54 à 69 % de la FBCF de l'administration centrale ; avec les emprunts extérieurs : 68 à 109 %, instable ; aucune combinaison de rubriques du titre II n'est stable. Une mention selon laquelle la FBCF de l'administration centrale inclut celle des établissements publics administratifs financés par le « financement public » n'a pas été retrouvée dans la note de l'INS 2021-2025, qui parle des établissements publics nationaux à caractère administratif. Les rubriques retenues par l'INS sont à demander ; en attendant, la FBCF reste en périmètre partiel (32 à 39 %).
 - Ce que la réponse change : Composantes de la FBCF de l'État
 
 ## F. Opérations extérieures
