@@ -49,7 +49,9 @@ extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances
   cinq questions) et page de navigation (`precis/fr/_dev/qa-questions.html`, 20 questions ouvertes sur 31).
   En attente d'un contact (aucun nom au 29 novembre 2026). La forme du retour (fichier par mail, page publiée
   hors menu, fiches GitHub) reste à choisir ; rien n'est outillé tant que le contact n'est pas pris.
-- [ ] **Relecture de la PR #921** (reconstruction QA) par la revue de code du dépôt avant fusion ; elle vise
+- [x] **Relecture de la PR #921** (reconstruction QA) par la revue de code du dépôt : faite le 29 novembre 2026,
+  sept constats, tous traités sauf les liens arabes de l'index (non urgent, en attente de la traduction de l'index).
+  `verifier.sh` contrôle désormais `plan-comptes`, `plan-thematique` et `vue-comptes`. La PR vise
   `integration/option-d` et ne doit pas être fusionnée sans l'accord de l'auteur.
 - Décision attendue (QC6) : avec le comptable national. Voir `docs/notes/qa-retropolation-methodes-2026-11-29.md`
   et `docs/notes/qa-questions-comptable-national.md`.
