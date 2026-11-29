@@ -1,0 +1,122 @@
+---
+title: "QA — écart entre bases de l'INS sur les années communes"
+subtitle: "Page de développement : aucun raccord appliqué, mesure seulement"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1 (décision de l'auteur du 29/11, QC6 : mesurer d'abord). Rapport entre l'attendu de la base récente et celui de la base ancienne, opération par opération, sur les années où les deux bases publient. Montants en millions de dinars courants.
+
+## Base 2015 contre base 1997, années 2015-2017
+
+| Opération | 2015 | 2016 | 2017 | Moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---:|---:|---|
+| actions_opc | 1.824 | 2.076 | 1.714 | 1.871 | 0.362 | rapport instable : raccord interdit pour cette opération |
+| aides_investissement | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| autres_comptes | 0.819 | 0.556 | 0.397 | 0.591 | 0.422 | rapport instable : raccord interdit pour cette opération |
+| autres_impots_production | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| autres_impots_produits | 1.000 | 1.000 | 0.991 | 0.997 | 0.009 | raccord possible : bases quasi identiques |
+| autres_subventions_production | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| autres_transferts_capital | 1.000 | 1.014 | 1.000 | 1.005 | 0.014 | raccord possible : bases quasi identiques |
+| autres_transferts_courants | 0.979 | 0.965 | 0.879 | 0.941 | 0.100 | rapport instable : raccord interdit pour cette opération |
+| consommation_finale | 1.035 | 1.035 | 1.037 | 1.036 | 0.002 | coefficient stable : raccord par coefficient envisageable |
+| consommation_intermediaire | 1.004 | 1.006 | 1.019 | 1.010 | 0.016 | raccord possible : bases quasi identiques |
+| cooperation_internationale | 0.914 | 0.858 | 0.939 | 0.904 | 0.081 | rapport instable : raccord interdit pour cette opération |
+| cotisations_employeurs | 1.171 | 1.217 | 1.173 | 1.187 | 0.046 | rapport instable : raccord interdit pour cette opération |
+| cotisations_sociales | 0.989 | 0.991 | 0.972 | 0.984 | 0.019 | raccord possible : bases quasi identiques |
+| credits | 1.188 | 0.929 | 1.134 | 1.084 | 0.259 | rapport instable : raccord interdit pour cette opération |
+| epargne_brute | 1.275 | 1.341 | 1.326 | 1.314 | 0.066 | rapport instable : raccord interdit pour cette opération |
+| exportations | 1.016 | 1.015 | 1.009 | 1.013 | 0.007 | raccord possible : bases quasi identiques |
+| exportations_biens | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| exportations_services | 1.087 | 1.082 | 1.047 | 1.072 | 0.040 | rapport instable : raccord interdit pour cette opération |
+| fbcf | 1.121 | 1.125 | 1.127 | 1.124 | 0.006 | coefficient stable : raccord par coefficient envisageable |
+| importations | 1.017 | 1.020 | 1.020 | 1.019 | 0.003 | raccord possible : bases quasi identiques |
+| importations_biens | 1.019 | 1.023 | 1.022 | 1.022 | 0.004 | coefficient stable : raccord par coefficient envisageable |
+| importations_services | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| impots_capital | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| impots_courants | 1.000 | 1.000 | 1.131 | 1.044 | 0.131 | rapport instable : raccord interdit pour cette opération |
+| impots_exportations | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| impots_importations | 1.000 | 1.000 | 0.978 | 0.993 | 0.022 | coefficient stable : raccord par coefficient envisageable |
+| impots_production_importations | 1.000 | 1.000 | 0.992 | 0.997 | 0.008 | raccord possible : bases quasi identiques |
+| indemnites_assurance_dommages | 1.006 | 1.006 | 1.011 | 1.008 | 0.005 | raccord possible : bases quasi identiques |
+| interets | 0.967 | 0.977 | 1.022 | 0.989 | 0.055 | rapport instable : raccord interdit pour cette opération |
+| loyers | 1.489 | 1.061 | 1.102 | 1.217 | 0.428 | rapport instable : raccord interdit pour cette opération |
+| numeraire_depots | 0.424 | 0.984 | 0.736 | 0.715 | 0.559 | rapport instable : raccord interdit pour cette opération |
+| prestations_especes | 0.987 | 0.990 | 0.969 | 0.982 | 0.021 | coefficient stable : raccord par coefficient envisageable |
+| primes_assurance_dommages | 0.981 | 0.983 | 0.963 | 0.976 | 0.019 | coefficient stable : raccord par coefficient envisageable |
+| production | 1.018 | 1.017 | 0.990 | 1.008 | 0.028 | coefficient stable : raccord par coefficient envisageable |
+| production_bs_marchands | 1.119 | 1.063 | 1.101 | 1.094 | 0.056 | rapport instable : raccord interdit pour cette opération |
+| production_marchande | 1.017 | 1.015 | 0.978 | 1.003 | 0.039 | rapport instable : raccord interdit pour cette opération |
+| production_non_marchande | 1.015 | 1.018 | 1.014 | 1.016 | 0.003 | raccord possible : bases quasi identiques |
+| production_services_assurance | 1.024 | 1.024 | 1.026 | 1.024 | 0.002 | coefficient stable : raccord par coefficient envisageable |
+| production_sifim | 0.752 | 0.719 | 0.735 | 0.735 | 0.032 | rapport instable : raccord interdit pour cette opération |
+| provisions_assurance | 1.167 | 1.218 | 0.925 | 1.104 | 0.293 | rapport instable : raccord interdit pour cette opération |
+| remuneration_salaries | 1.045 | 1.051 | 1.080 | 1.059 | 0.035 | rapport instable : raccord interdit pour cette opération |
+| revenu_disponible_brut | 1.061 | 1.064 | 1.062 | 1.062 | 0.003 | coefficient stable : raccord par coefficient envisageable |
+| revenu_exploitation | 1.083 | 1.081 | 1.060 | 1.075 | 0.022 | coefficient stable : raccord par coefficient envisageable |
+| revenus_distribues | 1.014 | 1.317 | 1.476 | 1.269 | 0.462 | rapport instable : raccord interdit pour cette opération |
+| revenus_propriete | 0.998 | 1.079 | 1.153 | 1.076 | 0.155 | rapport instable : raccord interdit pour cette opération |
+| revenus_propriete_assures | 1.000 | 1.000 | 0.986 | 0.995 | 0.014 | raccord possible : bases quasi identiques |
+| salaires_bruts | 1.022 | 1.021 | 1.063 | 1.035 | 0.042 | rapport instable : raccord interdit pour cette opération |
+| solde_creances_dettes | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| solde_echanges_exterieurs | 1.020 | 1.039 | 1.060 | 1.040 | 0.040 | rapport instable : raccord interdit pour cette opération |
+| solde_operations_courantes | 1.000 | 1.004 | 1.028 | 1.011 | 0.027 | coefficient stable : raccord par coefficient envisageable |
+| solde_revenus_primaires | 1.066 | 1.069 | 1.067 | 1.067 | 0.002 | coefficient stable : raccord par coefficient envisageable |
+| subventions | 1.000 | 1.000 | 1.073 | 1.024 | 0.073 | rapport instable : raccord interdit pour cette opération |
+| subventions_produits | 1.000 | 1.000 | 1.076 | 1.025 | 0.076 | rapport instable : raccord interdit pour cette opération |
+| titres_creance | -3.039 | 1.321 | 1.603 | -0.039 | 4.642 | rapport instable : raccord interdit pour cette opération |
+| transferts_capital | 1.000 | 1.010 | 1.000 | 1.003 | 0.010 | raccord possible : bases quasi identiques |
+| transferts_courants_divers | 0.975 | 0.954 | 0.833 | 0.920 | 0.142 | rapport instable : raccord interdit pour cette opération |
+| transferts_entre_administrations | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| tva | 1.000 | 1.000 | 0.992 | 0.997 | 0.008 | raccord possible : bases quasi identiques |
+| valeur_ajoutee_brute | 1.065 | 1.067 | 1.068 | 1.067 | 0.003 | coefficient stable : raccord par coefficient envisageable |
+| variation_stocks | 5.429 | 0.026 | 2.751 | 2.735 | 5.403 | rapport instable : raccord interdit pour cette opération |
+
+## Base 1997 contre base 1983, années 2005-2008
+
+| Opération | 2005 | 2006 | 2007 | 2008 | Moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---:|---:|---:|---|
+| actifs_non_produits | 0.000 | -14073748835532.000 | 0.000 | — | -4691249611844.000 | 14073748835532.000 | rapport instable : raccord interdit pour cette opération |
+| actions_opc | 1.491 | 1.294 | 1.528 | — | 1.437 | 0.234 | rapport instable : raccord interdit pour cette opération |
+| aides_investissement | 0.723 | 0.703 | 0.534 | — | 0.653 | 0.189 | rapport instable : raccord interdit pour cette opération |
+| autres_comptes | -0.129 | 0.957 | 0.269 | 0.079 | 0.294 | 1.086 | rapport instable : raccord interdit pour cette opération |
+| autres_transferts_capital | 4.015 | 2.468 | 1.937 | 0.295 | 2.179 | 3.720 | rapport instable : raccord interdit pour cette opération |
+| autres_transferts_courants | 1.312 | 1.323 | 1.258 | 0.325 | 1.055 | 0.998 | rapport instable : raccord interdit pour cette opération |
+| capacite_financement | -0.000 | -0.000 | 0.000 | — | -0.000 | 0.001 | coefficient stable : raccord par coefficient envisageable |
+| consommation_finale | 1.116 | 1.115 | 1.116 | — | 1.116 | 0.001 | coefficient stable : raccord par coefficient envisageable |
+| consommation_intermediaire | 1.057 | 1.052 | 1.079 | — | 1.062 | 0.027 | coefficient stable : raccord par coefficient envisageable |
+| cotisations_employeurs | 1.041 | 0.942 | 0.957 | — | 0.980 | 0.099 | rapport instable : raccord interdit pour cette opération |
+| cotisations_sociales | 1.010 | 1.014 | 1.016 | 1.214 | 1.063 | 0.203 | rapport instable : raccord interdit pour cette opération |
+| epargne_brute | 1.083 | 1.068 | 1.010 | 0.379 | 0.885 | 0.704 | rapport instable : raccord interdit pour cette opération |
+| exportations | 1.002 | 1.003 | 1.002 | — | 1.002 | 0.000 | raccord possible : bases quasi identiques |
+| exportations_biens | 0.999 | 0.999 | 0.999 | — | 0.999 | 0.000 | raccord possible : bases quasi identiques |
+| exportations_services | 1.011 | 1.013 | 1.013 | — | 1.012 | 0.002 | raccord possible : bases quasi identiques |
+| fbcf | 1.059 | 1.066 | 1.048 | — | 1.058 | 0.018 | coefficient stable : raccord par coefficient envisageable |
+| importations | 1.001 | 1.000 | 1.000 | — | 1.000 | 0.000 | raccord possible : bases quasi identiques |
+| importations_biens | 0.946 | 0.946 | 0.947 | — | 0.946 | 0.001 | coefficient stable : raccord par coefficient envisageable |
+| importations_services | 1.596 | 1.593 | 1.688 | — | 1.625 | 0.095 | rapport instable : raccord interdit pour cette opération |
+| impots_courants | 1.004 | 1.002 | 1.013 | 1.059 | 1.020 | 0.057 | rapport instable : raccord interdit pour cette opération |
+| impots_production_importations | 1.029 | 1.005 | 1.000 | 1.046 | 1.020 | 0.046 | rapport instable : raccord interdit pour cette opération |
+| indemnites_assurance_dommages | 0.920 | 0.908 | 0.807 | 0.011 | 0.662 | 0.909 | rapport instable : raccord interdit pour cette opération |
+| interets | 1.067 | 1.114 | 1.075 | 0.062 | 0.829 | 1.052 | rapport instable : raccord interdit pour cette opération |
+| or_dts | 0.000 | 0.000 | 0.000 | — | 0.000 | 0.000 | coefficient stable : raccord par coefficient envisageable |
+| prestations_especes | 0.829 | 0.834 | 0.843 | — | 0.835 | 0.014 | coefficient stable : raccord par coefficient envisageable |
+| primes_assurance_dommages | 0.920 | 0.908 | 0.816 | — | 0.881 | 0.104 | rapport instable : raccord interdit pour cette opération |
+| production_bs_marchands | 0.630 | 0.630 | 0.647 | 0.008 | 0.479 | 0.639 | rapport instable : raccord interdit pour cette opération |
+| production_non_marchande | 1.706 | 1.685 | 1.683 | 1.353 | 1.607 | 0.353 | rapport instable : raccord interdit pour cette opération |
+| production_services_assurance | 0.872 | 0.957 | 1.229 | — | 1.019 | 0.357 | rapport instable : raccord interdit pour cette opération |
+| production_sifim | 1.092 | 1.115 | 1.181 | — | 1.129 | 0.089 | rapport instable : raccord interdit pour cette opération |
+| provisions_assurance | 0.999 | 0.994 | 1.001 | — | 0.998 | 0.007 | raccord possible : bases quasi identiques |
+| remuneration_salaries | 1.020 | 1.010 | 1.034 | — | 1.021 | 0.024 | coefficient stable : raccord par coefficient envisageable |
+| revenu_disponible_brut | 1.109 | 1.104 | 1.091 | 0.298 | 0.901 | 0.811 | rapport instable : raccord interdit pour cette opération |
+| revenu_exploitation | 1.140 | 1.138 | 1.093 | 0.065 | 0.859 | 1.075 | rapport instable : raccord interdit pour cette opération |
+| revenus_distribues | 0.863 | 0.764 | 0.867 | 0.424 | 0.729 | 0.443 | rapport instable : raccord interdit pour cette opération |
+| revenus_propriete | 1.049 | 1.034 | 1.035 | 0.258 | 0.844 | 0.791 | rapport instable : raccord interdit pour cette opération |
+| salaires_bruts | 1.022 | 1.026 | 1.053 | — | 1.034 | 0.030 | rapport instable : raccord interdit pour cette opération |
+| solde_creances_dettes | 0.000 | 0.000 | -0.000 | -0.223 | -0.056 | 0.223 | rapport instable : raccord interdit pour cette opération |
+| subventions | -1.000 | -1.000 | -0.971 | -0.664 | -0.909 | 0.336 | rapport instable : raccord interdit pour cette opération |
+| titres_creance | 3.043 | 1.477 | -1.883 | -0.511 | 0.532 | 4.927 | rapport instable : raccord interdit pour cette opération |
+| transferts_capital | 0.748 | 0.746 | 0.692 | 0.110 | 0.574 | 0.638 | rapport instable : raccord interdit pour cette opération |
+| valeur_ajoutee_brute | 1.026 | 1.027 | 1.020 | 0.179 | 0.813 | 0.848 | rapport instable : raccord interdit pour cette opération |
+| variation_stocks | -1.411 | 0.976 | 0.432 | — | -0.001 | 2.387 | rapport instable : raccord interdit pour cette opération |
