@@ -1,0 +1,51 @@
+"""Garde-fous de la reconstruction QA (scripts/qa_*.py) : résolveur de séries, classement, invariants."""
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import qa_reconstruction_couverture as qc  # noqa: E402
+import qa_tout  # noqa: E402
+
+
+def _serie(tmp_path, monkeypatch, nom, contenu):
+    (tmp_path / f"{nom}.csv").write_text(contenu, encoding="utf-8")
+    monkeypatch.setattr(qc, "CACHE", tmp_path)
+
+
+def test_format_large(tmp_path, monkeypatch):
+    _serie(tmp_path, monkeypatch, "s", "annee,total\n2022,1.5\n2023,2.5\n")
+    assert qc.charger_annuel("s", "total") == {2022: 1.5, 2023: 2.5}
+
+
+def test_format_long_egalite_et_prefixe_unique(tmp_path, monkeypatch):
+    _serie(tmp_path, monkeypatch, "s",
+           "annee,indicateur,valeur\n2023,P.61 exportations,10\n2023,P.62 services,5\n")
+    assert qc.charger_annuel("s", "P.61") == {2023: 10.0}
+    assert qc.charger_annuel("s", "P.62 services") == {2023: 5.0}
+
+
+def test_format_long_prefixe_ambigu_non_resolu(tmp_path, monkeypatch):
+    _serie(tmp_path, monkeypatch, "s",
+           "annee,indicateur,valeur\n2023,D.1 reçue,1\n2023,D.1 versée,2\n")
+    assert qc.charger_annuel("s", "D.1") is None
+
+
+def test_selecteur_pipe_et_colonne_absente_non_resolus(tmp_path, monkeypatch):
+    _serie(tmp_path, monkeypatch, "s", "annee,indicateur,valeur\n2023,a,1\n")
+    assert qc.charger_annuel("s", "|a|2020") is None
+    assert qc.charger_annuel("s", "inconnue") is None
+    assert qc.charger_annuel("absente", "x") is None
+
+
+def test_classement():
+    assert qa_tout.classe([99, 100, 101]) == "bouclée"
+    assert qa_tout.classe([80, 82, 84]) == "stable"
+    assert qa_tout.classe([30, 45, 60]) == "instable"
+    assert qa_tout.classe([1800, 2200]) == "anomalie"
+    assert qa_tout.classe([2, 2, 3]) == "anomalie"
+
+
+def test_invariants_du_depot():
+    assert qa_tout.verifier() == []

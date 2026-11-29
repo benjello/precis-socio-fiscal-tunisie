@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Point d'entrée unique de la reconstruction QA : un appel, un bilan de huit lignes.
+
+    uv run python scripts/qa_tout.py            # relance les sondes puis affiche le bilan
+    uv run python scripts/qa_tout.py --bilan    # n'affiche que le bilan (lit les CSV déjà écrits)
+    uv run python scripts/qa_tout.py --verifier # contrôle les invariants ; sort 1 s'il y en a un de violé
+
+Économie de tokens : ni l'agent ni l'humain ne relit les pages `dev-qa-*.qmd`. Ce script relance
+les sondes dans l'ordre, lit leurs CSV (`precis/fr/_dev/qa-*.csv`), recoupe la TVA avec le
+pipeline existant (`compte-apu-residus-series.csv`, S13) et écrit `precis/fr/_dev/qa-bilan.md`.
+Il ne modifie aucun registre et n'écrit aucun essai : la ligne du registre des essais
+(`qa-essais.csv`) reste une décision de l'agent qui change une méthode.
+"""
+from __future__ import annotations
+
+import csv
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+DEV = RACINE / "precis" / "fr" / "_dev"
+SONDES = ["qa_reconstruction_tva.py", "qa_reconstruction_couverture.py",
+          "qa_reconstruction_d61.py", "qa_reconstruction_d62.py", "qa_reconstruction_annees.py"]
+
+
+def lancer() -> None:
+    for s in SONDES:
+        r = subprocess.run([sys.executable, str(RACINE / "scripts" / s)], cwd=RACINE / "scripts",
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print(f"ÉCHEC {s} :\n{r.stderr[-800:]}")
+            raise SystemExit(1)
+
+
+def lire(nom):
+    return list(csv.DictReader((DEV / nom).open(encoding="utf-8")))
+
+
+def classe(cs):
+    moy, amp = sum(cs) / len(cs), max(cs) - min(cs)
+    if max(cs) > 300 or moy < 5:
+        return "anomalie"
+    if amp <= 6 and abs(moy - 100) <= 6:
+        return "bouclée"
+    return "stable" if amp <= 12 else "instable"
+
+
+def bilan() -> list[str]:
+    an = [r for r in lire("qa-annees.csv") if r["base"] == "2015" and r["etat"] == "complet" and r["couverture_pct"]]
+    par = defaultdict(list)
+    for r in an:
+        par[r["operation"]].append(float(r["couverture_pct"]))
+    cl = defaultdict(list)
+    for o, cs in sorted(par.items()):
+        cl[classe(cs)].append(f"{o} {sum(cs)/len(cs):.0f} %")
+    lignes = [f"Base 2015, {len(an)} cellules complètes, {len(par)} opérations reconstruites."]
+    for k in ("bouclée", "stable", "instable", "anomalie"):
+        if cl[k]:
+            lignes.append(f"- {k} : " + " ; ".join(cl[k]))
+    d61 = [float(r["couverture_cotisations_seules_pct"]) for r in lire("qa-d61.csv") if r["couverture_cotisations_seules_pct"]]
+    d62 = [float(r["couverture_hors_CNAM_pct"]) for r in lire("qa-d62.csv")]
+    lignes.append(f"- D.61 cotisations seules {min(d61):.0f}-{max(d61):.0f} % ; D.62 hors CNAM {min(d62):.0f}-{max(d62):.0f} % (2020-2023).")
+    lc = lire("qa-couverture-lignes.csv")
+    nr = sum(1 for r in lc if r["classe"] == "non résolu")
+    lignes.append(f"- Lignes du registre : {len(lc)} chiffrées, {nr} non résolues, "
+                  f"{sum(1 for r in lc if r['classe']=='millésime périmé')} figées sur une année passée.")
+    ecarts = recoupement_tva()
+    if ecarts:
+        lignes.append(f"- Recoupement TVA avec `reconstruire_comptes` (S13) : écart maximal {max(ecarts):.2f} MD sur {len(ecarts)} ans.")
+    return lignes
+
+
+def recoupement_tva() -> list[float]:
+    """Écarts absolus (MD) entre les montants de la sonde et ceux de `reconstruire_comptes`
+    (S13) pour la TVA : même attendu, même reconstruit, donc écart nul attendu."""
+    apu = {r["annee"]: (float(r["ins_md"]), float(r["postes_md"])) for r in csv.DictReader(
+        (RACINE / "precis/fr/compte-apu-residus-series.csv").open(encoding="utf-8"))
+        if r["operation"] == "tva" and r["secteur"] == "S13"}
+    mien = {r["annee"]: (float(r["attendu_MDT"]), float(r["reconstruit_MDT"])) for r in lire("qa-annees.csv")
+            if r["operation"] == "tva" and r["base"] == "2015" and r["etat"] == "complet"}
+    return [max(abs(apu[a][0] - mien[a][0]), abs(apu[a][1] - mien[a][1])) for a in sorted(set(apu) & set(mien))]
+
+
+def verifier() -> list[str]:
+    """Invariants ; renvoie la liste des violations (vide = sain)."""
+    bad = []
+    ann = lire("qa-annees.csv")
+    cles = [(r["base"], r["operation"], r["annee"]) for r in ann]
+    if len(cles) != len(set(cles)):
+        bad.append("qa-annees.csv : lignes en double (base, opération, année)")
+    for r in ann:
+        if r["etat"] == "complet" and r["couverture_pct"] == "":
+            bad.append(f"qa-annees.csv : cellule complète sans couverture ({r['operation']} {r['annee']})")
+            break
+    ec = recoupement_tva()
+    if not ec:
+        bad.append("recoupement TVA : aucune année commune avec reconstruire_comptes")
+    elif max(ec) > 0.2:
+        bad.append(f"recoupement TVA : écart {max(ec):.2f} MD avec reconstruire_comptes (tolérance 0,2)")
+    ess = lire("qa-essais.csv")
+    ids = [r["id"] for r in ess]
+    if len(ids) != len(set(ids)):
+        bad.append("qa-essais.csv : identifiants en double")
+    for r in ess:
+        c = r["commit"]
+        if c and subprocess.run(["git", "cat-file", "-e", f"{c}^{{commit}}"], cwd=RACINE,
+                                capture_output=True).returncode != 0:
+            bad.append(f"qa-essais.csv : commit inconnu {c} ({r['id']})")
+        if r["remplace"] and r["remplace"] not in ids:
+            bad.append(f"qa-essais.csv : {r['id']} remplace {r['remplace']}, absent")
+    return bad
+
+
+def main() -> int:
+    if "--verifier" in sys.argv:
+        bad = verifier()
+        print("\n".join(bad) if bad else "QA : invariants respectés.")
+        return 1 if bad else 0
+    if "--bilan" not in sys.argv:
+        lancer()
+    b = bilan()
+    (DEV / "qa-bilan.md").write_text("# Bilan de la reconstruction QA (engendré par scripts/qa_tout.py)\n\n"
+                                     + "\n".join(b) + "\n", encoding="utf-8")
+    print("\n".join(b))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
