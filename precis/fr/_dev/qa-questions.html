@@ -1,4 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Questions pour le comptable national</title>
 <style>
 :root{--fg:#1d2327;--bg:#fff;--mut:#5b6670;--line:#d7dde2;--card:#f6f8fa;--acc:#0b5cad;--ok:#1a7f4b;--warn:#b25e00;--ask:#a3202f}
@@ -6,6 +7,7 @@
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
 main{max-width:1000px;margin:0 auto;padding:1rem}
 h1{font-size:1.4rem;margin:.2rem 0}.sub{color:var(--mut);margin:0 0 1rem}
+a.rep{display:inline-block;margin-top:.3rem;padding:.25rem .6rem;border:1px solid var(--acc);border-radius:6px;color:var(--acc);text-decoration:none}a.rep:hover{background:var(--acc);color:var(--bg)}
 .bar{position:sticky;top:0;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--line);z-index:3}
 .row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}
 button.chip,select,input[type=search]{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:.25rem .8rem;cursor:pointer}
@@ -40,6 +42,7 @@ const D=["Tous","Comptable / INS","Auteur","Réglée"];const LAB={"Comptable / I
 const state={dest:"Comptable / INS",theme:"",prio:"",q:""};
 const el=id=>document.getElementById(id);
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const REPO="https://github.com/benjello/precis-socio-fiscal-tunisie";
 function chips(box,items,key,fmt){box.innerHTML="";items.forEach(v=>{const b=document.createElement("button");b.className="chip";b.textContent=fmt(v);b.setAttribute("aria-pressed",String(state[key]===v||(!state[key]&&v==="")));b.onclick=()=>{state[key]=v;render()};box.appendChild(b)})}
 function render(){
  chips(el("dest"),D.map(d=>d==="Tous"?"":d),"dest",v=>LAB[v||"Tous"]+" ("+Q.filter(x=>!v||x.dest===v).length+")");
@@ -49,7 +52,8 @@ function render(){
  f.sort((a,b)=>(a.prio-b.prio)||a.id.localeCompare(b.id,undefined,{numeric:true}));
  el("count").textContent=f.length+" question"+(f.length>1?"s":"")+" sur "+Q.length;
  el("list").innerHTML=f.map(x=>{const cl=x.dest==="Réglée"?"ok":x.dest==="Auteur"?"you":"ask";const e=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
- return `<details><summary><span class="id">${e(x.id)}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${e(String(x.prio))}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
+ const rep=x=>REPO+"/issues/new?template=question-comptable.yml&title="+encodeURIComponent(x.id+" — "+x.question.slice(0,90))+"&qid="+encodeURIComponent(x.id);
+ return `<details><summary><span class="id">${e(x.id)}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${e(String(x.prio))}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p><p><a class="rep" href="${rep(x)}" target="_blank" rel="noopener">Répondre sur GitHub</a></p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
  window._f=f}
 el("q").oninput=e=>{state.q=e.target.value;render()};
 el("open").onclick=()=>{const d=[...document.querySelectorAll("details")];const o=d.some(x=>!x.open);d.forEach(x=>x.open=o);el("open").textContent=o?"Tout replier":"Tout déplier"};

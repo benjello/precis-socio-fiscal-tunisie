@@ -299,6 +299,12 @@ if [[ -n "$ONLY_UNIT" ]]; then
   echo "[build] ✓ $ONLY_UNIT rendered."
   exit 0
 fi
+# Page des questions pour le comptable national : fichier autonome, hors menu, sans lien depuis le précis.
+if [[ -f "$PRECIS_DIR/fr/_dev/qa-questions.html" ]]; then
+  mkdir -p "$LOCAL_SITE/qa"
+  cp "$PRECIS_DIR/fr/_dev/qa-questions.html" "$LOCAL_SITE/qa/index.html"
+fi
+
 cat <<EOF > "$LOCAL_SITE/index.html"
 <!DOCTYPE html>
 <html lang="fr">
