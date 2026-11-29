@@ -13,4 +13,4 @@ E11,2026-11-29,toutes années base 2015,"reconstruction année par année, ligne
 E12,2026-11-29,bases 1997 et 1983,"même sonde, attendu des fichiers cnat-secteurs-base1997 et base1983, sans raccord","TVA 99 % (92 % en 2009) ; impôts courants 97-98 % (1983)",retenu,7fed174e,,"décision sur le raccord des bases"
 E13,2026-11-29,consommation finale P.3,"série cnam-comptes-2011-2021 (milliers de dinars) lue comme MD","≈ 1 800 % : anomalie d'unité",à corriger au registre,f2bbea81,,"correction du câblage décidée"
 E14,2026-11-29,recoupement TVA,"montants de la sonde contre compte-apu-residus-series (reconstruire_comptes, S13)","identiques à 0,00 MD sur 2015-2023 ; une première lecture à 4,9 points venait d'un contresens sur `rapport` (INS ÷ postes)",retenu comme invariant,8ca0cbe2,,"changement du registre ou de l'attendu"
-E15,2026-11-29,point d'entrée,"scripts/qa_tout.py : relance, bilan de huit lignes, --verifier (invariants), tests pytest","6 tests ; invariants respectés",retenu,,,
+E15,2026-11-29,point d'entrée,"scripts/qa_tout.py : relance, bilan de huit lignes, --verifier (invariants), tests pytest","6 tests ; invariants respectés",retenu,8ca0cbe2,,
