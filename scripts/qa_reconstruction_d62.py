@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Sonde QA — D.62 prestations sociales en espèces (cas sale), par PROXY.
+
+    uv run python scripts/qa_reconstruction_d62.py
+
+Le rapport du ministère (`minfin-ep-caisses`) ne publie pas les prestations seules : on prend
+« total des charges d'exploitation − charges de personnel » des trois caisses (CNSS, CNRPS,
+CNAM), qui comprend les prestations ET d'autres charges techniques (soins en nature à la
+CNAM, dotations). C'est un MAJORANT, comparé à l'attendu INS D.62 (côté dominant, secteurs de
+premier rang). Honnêteté : un dépassement de 100 % n'est pas une erreur, c'est le périmètre.
+
+Sortie : precis/fr/_dev/qa-d62.csv, precis/fr/dev-qa-d62.qmd (page dev, hors menu).
+"""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+from qa_reconstruction_couverture import attendu_par_operation, fr
+
+RACINE = Path(__file__).resolve().parent.parent
+CACHE = RACINE / "precis" / "_seriescache"
+FR = RACINE / "precis" / "fr"
+CAISSES = ("CNSS", "CNRPS", "CNAM")
+ANNEES = (2020, 2021, 2022, 2023)
+
+
+def main() -> int:
+    ep = {(l["caisse"], int(l["annee"]), l["indicateur"]): (float(l["valeur_md"]), l["statut"])
+          for l in csv.DictReader((CACHE / "minfin-ep-caisses.csv").open(encoding="utf-8"))}
+    rows = []
+    for an in ANNEES:
+        att = attendu_par_operation(an).get("prestations_especes")
+        if not att:
+            continue
+        side = "emplois" if abs(att["emplois"]) >= abs(att["ressources"]) else "ressources"
+        attendu = att[side]
+        parts, st = {}, set()
+        for c in CAISSES:
+            ch = ep.get((c, an, "total des charges d'exploitation"))
+            pe = ep.get((c, an, "charges de personnel"))
+            if ch and pe:
+                parts[c] = ch[0] - pe[0]
+                st.add(ch[1])
+        recon = sum(parts.values())
+        rows.append({"annee": an, "attendu": attendu, **{c: parts.get(c) for c in CAISSES},
+                     "recon": recon, "couv": 100 * recon / attendu, "statuts": "/".join(sorted(st))})
+    with (FR / "_dev" / "qa-d62.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["annee", "attendu_INS_D62_MDT", "CNSS_proxy", "CNRPS_proxy", "CNAM_proxy",
+                    "reconstruit_proxy_MDT", "couverture_pct", "statuts_minfin"])
+        for r in rows:
+            w.writerow([r["annee"], r["attendu"], r["CNSS"], r["CNRPS"], r["CNAM"],
+                        round(r["recon"], 1), round(r["couv"], 1), r["statuts"]])
+    L = ["---", 'title: "QA — D.62 prestations en espèces (proxy)"',
+         'subtitle: "Page de développement : attendu INS contre charges d\'exploitation hors personnel"',
+         "format:", "  html:", "    include-in-header: ../accueil.html", "---", "",
+         "Page **hors menu**, sonde du chantier 1. Les prestations seules ne sont pas publiées par le "
+         "rapport du ministère ; le proxy est le **total des charges d'exploitation moins les charges de "
+         "personnel** de la CNSS, de la CNRPS et de la CNAM. C'est un **majorant** : il comprend les "
+         "soins en nature de la CNAM et d'autres charges techniques.", "",
+         "| Année | Attendu INS | CNSS | CNRPS | CNAM | Proxy | Couverture | Statut (minfin) |",
+         "|---|---:|---:|---:|---:|---:|---:|---|"]
+    for r in rows:
+        L.append(f"| {r['annee']} | {fr(r['attendu'])} | {fr(r['CNSS'])} | {fr(r['CNRPS'])} | "
+                 f"{fr(r['CNAM'])} | {fr(r['recon'])} | {r['couv']:.1f} % | {r['statuts']} |")
+    L += ["", "Montants en millions de dinars courants.", "", "## Nature de l'écart", "",
+          "- **Périmètre, non millésime** : le proxy ne sépare pas prestations en espèces et en nature ; "
+          "la CNAM y met ses soins (D.632 en comptabilité nationale, hors D.62).",
+          "- **Verdict** : D.62 ne se boucle pas avec ces séries. Il faut les prestations seules des "
+          "trois caisses (rapports d'activité) pour classer l'écart ; ne pas conclure sur ce proxy.", ""]
+    (FR / "dev-qa-d62.qmd").write_text("\n".join(L), encoding="utf-8")
+    for r in rows:
+        print(f"{r['annee']} attendu {fr(r['attendu']):>10} proxy {fr(r['recon']):>10} couv {r['couv']:5.1f} % [{r['statuts']}]")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

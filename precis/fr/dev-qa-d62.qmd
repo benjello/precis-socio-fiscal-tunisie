@@ -1,0 +1,23 @@
+---
+title: "QA — D.62 prestations en espèces (proxy)"
+subtitle: "Page de développement : attendu INS contre charges d'exploitation hors personnel"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1. Les prestations seules ne sont pas publiées par le rapport du ministère ; le proxy est le **total des charges d'exploitation moins les charges de personnel** de la CNSS, de la CNRPS et de la CNAM. C'est un **majorant** : il comprend les soins en nature de la CNAM et d'autres charges techniques.
+
+| Année | Attendu INS | CNSS | CNRPS | CNAM | Proxy | Couverture | Statut (minfin) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 2020 | 12 393,3 | 4 534,3 | 6 124,5 | 2 591,1 | 13 249,9 | 106.9 % | sans mention |
+| 2021 | 12 835,6 | 5 009,2 | 6 767,1 | 2 687,7 | 14 464,0 | 112.7 % | réalisé |
+| 2022 | 14 382,7 | 5 381,2 | 6 957,3 | 2 954,7 | 15 293,2 | 106.3 % | réalisé |
+| 2023 | 15 430,4 | 5 843,4 | 7 655,8 | 3 140,6 | 16 639,8 | 107.8 % | estimation/provisoire |
+
+Montants en millions de dinars courants.
+
+## Nature de l'écart
+
+- **Périmètre, non millésime** : le proxy ne sépare pas prestations en espèces et en nature ; la CNAM y met ses soins (D.632 en comptabilité nationale, hors D.62).
+- **Verdict** : D.62 ne se boucle pas avec ces séries. Il faut les prestations seules des trois caisses (rapports d'activité) pour classer l'écart ; ne pas conclure sur ce proxy.
