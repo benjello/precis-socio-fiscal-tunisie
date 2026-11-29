@@ -24,39 +24,39 @@ plans:
     sous_titre: "La séquence des comptes nationaux, structure de l'ouvrage"
     intro: "Les volumes suivent la séquence des comptes nationaux. La somme des sections d'un compte en donnerait l'agrégat : le plan sert l'économiste et le comptable national, et fait voir les cases vides dans la table des matières elle-même."
     parties:
-      - titre: "0. Le cadre"
+      - titre: "Le cadre"
         chapo: "Les grandeurs contre lesquelles se lisent tous les volumes : la population, les comptes de la nation, les finances publiques."
         volumes: [cadre]
         a_venir:
           - "[Le cadre des comptes et des finances publiques]{.a-venir} : la suite du volume de cadre ; il comprendra un chapitre sur l'histoire de la comptabilité nationale, un sur la monnaie et le crédit et un sur les régions, et reprendra les annexes sur [le PIB](annexe-pib.html), [les comptes de la nation](annexe-comptes-nation.html) et [le budget de l'État](annexe-budget-etat.html)."
-      - titre: "I. La production"
-        chapo: "Le compte de production : la valeur ajoutée des branches d'activité, et ce que l'État y verse, y finance ou y tarifie."
+      - titre: "Les activités productives"
+        chapo: "*Le compte de production.* La valeur ajoutée des branches d'activité, et ce que l'État y verse, y finance ou y tarifie."
         volumes: [agriculture, transport, environnement, industrie, energie, logement]
         a_venir:
           - "[Le tourisme et les services]{.a-venir} : à venir."
-      - titre: "II. La formation des revenus"
-        chapo: "Le compte d'exploitation, puis les revenus de la propriété : les salaires, le revenu des entreprises individuelles, et les subventions sur les produits."
+      - titre: "Les revenus du travail et de l'activité"
+        chapo: "*La formation des revenus : compte d'exploitation, puis revenus de la propriété.* Les salaires et les rémunérations publiques, le revenu des entreprises individuelles et de l'informel, et les subventions sur les produits (la compensation)."
         volumes: [marche_travail, remunerations_publiques, informel, compensation]
         voir_aussi: "Voir aussi : les impôts sur les produits et les importations, dans la fiscalité ([la TVA](fiscalite/_tva.html), [les droits de consommation](fiscalite/_droits_consommation.html), [les droits de douane](fiscalite/_droits_douane.html), [le timbre et l'enregistrement](fiscalite/_timbre_enregistrement.html)) ; [les dividendes versés à l'État](entreprises_publiques/_recettes.html), dans les entreprises publiques."
-      - titre: "III. La distribution secondaire du revenu"
-        chapo: "Ce que l'État, les collectivités et les caisses prélèvent sur les revenus, et ce qu'ils servent aux ménages en espèces : impôts sur le revenu et le patrimoine, budgets locaux, cotisations et caisses qui les gèrent, pensions et prestations sociales."
+      - titre: "Impôts, cotisations et prestations"
+        chapo: "*La distribution secondaire du revenu.* Ce que l'État, les collectivités et les caisses prélèvent sur les revenus, et ce qu'ils servent aux ménages en espèces : les impôts sur le revenu et le patrimoine, les impôts et les budgets locaux, les cotisations et les caisses de sécurité sociale qui les gèrent, les retraites et les prestations sociales."
         volumes: [fiscalite, finances_locales, cotisations_sociales, caisses, retraites, prestations_sociales]
-      - titre: "IV. La redistribution en nature"
-        chapo: "Les transferts sociaux en nature : les soins et l'enseignement que l'État fournit ou rembourse."
+      - titre: "Santé et éducation"
+        chapo: "*La redistribution du revenu en nature.* Les transferts sociaux en nature : les soins et l'enseignement que l'État fournit ou rembourse."
         volumes: [sante, education]
         voir_aussi: "Voir aussi : [le droit aux soins](prestations_sociales/_soins.html), dans les prestations sociales."
-      - titre: "V. L'utilisation du revenu"
-        chapo: "Ce que les ménages consomment et épargnent."
+      - titre: "Consommer et épargner"
+        chapo: "*L'utilisation du revenu.* Ce que les ménages consomment et épargnent."
         volumes: [consommation]
-      - titre: "VI. L'accumulation"
-        chapo: "Le compte de capital et le compte financier : l'investissement, et les entités publiques qui détiennent le capital."
+      - titre: "L'investissement et les entreprises publiques"
+        chapo: "*L'accumulation : compte de capital et compte financier.* L'investissement, et les entités publiques qui détiennent le capital."
         volumes: [entreprises_publiques, investissement]
         voir_aussi: "Voir aussi : [les régimes d'incitation à l'investissement](fiscalite/_regimes_incitation.html) et [les donations et les successions](fiscalite/_patrimoine_immobilier.html#sec-pi-donations-successions), dans la fiscalité ; l'annexe sur [la dette publique](annexe-dette-publique.html)."
-      - titre: "VII. Le reste du monde"
-        chapo: "Ce que le pays échange avec l'extérieur."
+      - titre: "Les échanges avec l'étranger"
+        chapo: "*Le reste du monde.* Ce que le pays échange avec l'extérieur."
         volumes: [echanges]
-      - titre: "VIII. La synthèse"
-        chapo: "Où les instruments se rencontrent : la redistribution d'ensemble et l'état de l'art."
+      - titre: "La vue d'ensemble"
+        chapo: "*La synthèse.* Où les instruments se rencontrent : la redistribution d'ensemble et l'état de l'art."
         volumes: [synthese]
 
   # ------------------------------------------------------------------ Plan B

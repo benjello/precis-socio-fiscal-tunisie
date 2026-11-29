@@ -1,6 +1,6 @@
 # Plan : l'accueil en langage courant, structure par les comptes conservée
 
-Statut : plan, **non exécuté** (décision de l'auteur du 29/11/2026 : option b). À valider avant toute modification.
+Statut : **exécuté le 29/11/2026** (option b ; VI = « L'investissement et les entreprises publiques », option a de l'auteur), branche `accueil/langage-courant`, empilée sur `qa/reconstruction-comptes`.
 Il porte sur la page d'accueil de la branche d'intégration (#851, « ne pas fusionner sans accord »), donc dans
 une PR à part, empilée sur elle, et non dans la PR #921.
 
@@ -27,7 +27,7 @@ capital public » ne convient pas). L'ordre de la page porte la séquence ; la p
 | III. La distribution secondaire du revenu | **Impôts, cotisations et prestations** | La distribution secondaire du revenu : impôts d'État et impôts locaux, cotisations et caisses de sécurité sociale, retraites et prestations en espèces | fiscalite, finances_locales, cotisations_sociales, caisses, retraites, prestations_sociales |
 | IV. La redistribution en nature | **Santé et éducation** | La redistribution du revenu en nature : soins et enseignement fournis ou remboursés par l'État | sante, education |
 | V. L'utilisation du revenu | **Consommer et épargner** | L'utilisation du revenu | consommation |
-| VI. L'accumulation | **à choisir** (voir ci-dessous) | L'accumulation : compte de capital et compte financier | entreprises_publiques, investissement |
+| VI. L'accumulation | **L'investissement et les entreprises publiques** (option a, choisie) | L'accumulation : compte de capital et compte financier | entreprises_publiques, investissement |
 | VII. Le reste du monde | **Les échanges avec l'étranger** | Le reste du monde | echanges |
 | VIII. La synthèse | **La vue d'ensemble** | La synthèse : redistribution d'ensemble, soldes, dette, recoupements | synthese |
 
