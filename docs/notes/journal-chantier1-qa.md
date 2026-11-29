@@ -63,6 +63,15 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   D.632) = 86-92 %. Les deux restent sous l'attendu : blocs à chiffrer = autres régimes,
   cotisations imputées, IJ de la CNAM, assistance sociale en espèces.
 
+- **Toutes les années (`scripts/qa_reconstruction_annees.py`, `dev-qa-annees.qmd`, 2015-2025,
+  lignes complètes seulement)** : TVA bouclée sur 11 ans (98-101 %) ; importations de biens 96-99 % ;
+  impôts courants 91-111 % (instable) ; droits sur les importations stables à ~80 % (périmètre) ;
+  prestations en espèces ~80 % et cotisations ~65 % sur les seules années où les deux lignes se
+  recoupent (2019-2020) ; **consommation finale ≈ 1 800 % : anomalie d'unité** (la série CNAM est en
+  milliers de dinars, le registre en MD) ; consommation intermédiaire 2 % et autres transferts
+  courants 4 % : lignes qui ne couvrent qu'un sous-secteur. Exportations et transferts entre
+  administrations : pas d'attendu côté dominant (consolidation).
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année
