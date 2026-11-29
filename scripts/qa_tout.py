@@ -22,7 +22,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DEV = RACINE / "precis" / "fr" / "_dev"
 SONDES = ["qa_reconstruction_tva.py", "qa_reconstruction_couverture.py",
-          "qa_nomenclatures.py", "qa_reconstruction_d61.py", "qa_reconstruction_d62.py", "qa_reconstruction_d62_fin.py", "qa_reconstruction_annees.py"]
+          "qa_nomenclatures.py", "qa_reconstruction_d61.py", "qa_reconstruction_d62.py", "qa_reconstruction_d62_fin.py", "qa_reconstruction_annees.py", "qa_reconstruction_secteurs.py"]
 
 
 def lancer() -> None:
@@ -63,6 +63,13 @@ def bilan() -> list[str]:
     d61 = [float(r["couverture_cotisations_seules_pct"]) for r in lire("qa-d61.csv") if r["couverture_cotisations_seules_pct"]]
     d62 = [float(r["couverture_hors_CNAM_pct"]) for r in lire("qa-d62.csv")]
     lignes.append(f"- D.61 cotisations seules {min(d61):.0f}-{max(d61):.0f} % ; D.62 hors CNAM {min(d62):.0f}-{max(d62):.0f} % (2020-2023).")
+    sec = defaultdict(list)
+    for r in lire("qa-secteurs.csv"):
+        if r["statut_annee_INS"] == "definitif":
+            sec[(r["operation"], r["cote_INS"][:3], r["secteurs"])].append(float(r["couverture_pct"]))
+    bouc = sorted(f"{o} {c}. {s} {sum(v)/len(v):.0f} %" for (o, c, s), v in sec.items()
+                  if classe(v) == "bouclée" or (max(v) - min(v) <= 12 and abs(sum(v) / len(v) - 100) <= 8))
+    lignes.append(f"- Par secteur ({len(sec)} groupes, années définitives) : proches de l'attendu du secteur : " + " ; ".join(bouc) + ".")
     fin = [float(r["couverture_strict_pct"]) for r in lire("qa-d62-fin.csv")]
     lignes.append(f"- D.62 à grain fin (CNSS par branche + CNRPS + CNAM, 2018-2020) : {min(fin):.1f}-{max(fin):.1f} % de la ligne « sécurité sociale » de l'INS.")
     lc = lire("qa-couverture-lignes.csv")

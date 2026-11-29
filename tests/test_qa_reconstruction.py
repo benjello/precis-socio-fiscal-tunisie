@@ -103,3 +103,14 @@ def test_attendu_d41_inclut_la_correction_sifim():
     i = qc.attendu_par_operation(2023)["interets"]
     assert abs(i["emplois"] - 22462.0) < 0.1
     assert abs(i["emplois"] - i["ressources"]) < 0.1
+
+
+def test_reconstruction_par_secteur():
+    """Les intérêts de l'État comparés aux intérêts de l'administration centrale (et non de l'économie
+    totale) doivent être proches de 100 % sur les années définitives (QC28)."""
+    import csv
+    rows = [r for r in qa_tout.lire("qa-secteurs.csv")
+            if r["operation"] == "interets" and r["secteurs"] == "apu_centrale" and r["statut_annee_INS"] == "definitif"]
+    assert rows
+    c = [float(r["couverture_pct"]) for r in rows]
+    assert 95 <= sum(c) / len(c) <= 105
