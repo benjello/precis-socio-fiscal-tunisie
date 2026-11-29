@@ -128,6 +128,8 @@ def verifier() -> list[str]:
             bad.append(f"qa-sources-collectees.csv : ligne illisible ({r.get('serie')} {r.get('annee')})")
         if not r.get("source"):
             bad.append(f"qa-sources-collectees.csv : valeur sans source ({r.get('serie')} {r.get('annee')})")
+    from qa_questions_html import verifier as verifier_questions
+    bad += verifier_questions()
     ess = lire("qa-essais.csv")
     mal = [r.get("id", "?") for r in ess if None in r or any(v is None for v in r.values())]
     if mal:
