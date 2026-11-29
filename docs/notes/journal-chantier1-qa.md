@@ -101,6 +101,15 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   filtre était dans `vues.py` d'origine : `vue-comptes` corrigée en même temps. Les conclusions
   d'avant le 29/11 sur D.41, P.61, P.62, D.73 et D.75 sont à lire avec ce correctif.
 
+- **Caisses (agent S1-S4, 29/11)** : `qa-collecte-caisses-2026-11-29.md`. S1 introuvable : la CNRPS
+  ne publie rien de ventilé après 2020, l'hypothèse C8 (part constante de 2020) reste une hypothèse ;
+  S2 partiel (prestations par régime 2019-2020, charges techniques par branche 2018-2020, charges
+  techniques 2021 calculées 4 694,4 MD = 4 184,0 + 510,4, à 0,6 % de la prévision du budget) ;
+  S3 : indemnités de maladie et de couches 2008-2021 trouvées (hors cache) ; S4 : crédits Amen
+  social 2021-2023 en cache, non câblés. Ambiguïtés à trancher : actions sociales et sanitaires
+  de la CNSS en D.62 ; péréquation CNRPS en D.61 ; pénalités dans les produits techniques CNSS ;
+  contenu de D.632 entre SCN 1993 et 2008.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année
