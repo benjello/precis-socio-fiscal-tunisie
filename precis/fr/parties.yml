@@ -8,13 +8,12 @@
 # Les textes « à-venir » et « voir aussi » sont des lignes de prose, en markdown.
 
 # Les vues engendrées, dans l'ordre du sélecteur commun (en tête de chaque page).
-# Les trois premières sont des TABLES DES MATIÈRES (plans A, B, mixte, niveau volume,
+# Les deux premières sont des TABLES DES MATIÈRES (plans A et B, niveau volume,
 # engendrées par engendrer_plans.py) ; la dernière est un SOMMAIRE au niveau opération,
 # avec couverture, engendré par vues.py depuis le registre des postes et le cache INS.
 vues:
-  - {id: plan-comptes, onglet: "Plan A — table"}
-  - {id: plan-thematique, onglet: "Plan B — table"}
-  - {id: plan-mixte, onglet: "Voie mixte"}
+  - {id: plan-comptes, onglet: "Par les comptes (structure de l'ouvrage)"}
+  - {id: plan-thematique, onglet: "Par thème (aide à la lecture)"}
   - {id: vue-comptes, onglet: "Sommaire par les comptes · couverture"}
 
 plans:
@@ -22,7 +21,7 @@ plans:
   - id: plan-comptes
     onglet: "Par les comptes (A)"
     titre: "L'ouvrage par les comptes"
-    sous_titre: "Plan A — la séquence des comptes nationaux"
+    sous_titre: "La séquence des comptes nationaux, structure de l'ouvrage"
     intro: "Les volumes suivent la séquence des comptes nationaux. La somme des sections d'un compte en donnerait l'agrégat : le plan sert l'économiste et le comptable national, et fait voir les cases vides dans la table des matières elle-même."
     parties:
       - titre: "0. Le cadre"
@@ -62,10 +61,10 @@ plans:
 
   # ------------------------------------------------------------------ Plan B
   - id: plan-thematique
-    onglet: "Thématique (B)"
+    onglet: "Par thème (aide à la lecture)"
     titre: "L'ouvrage par thème"
-    sous_titre: "Plan B — sept parties thématiques"
-    intro: "Les volumes sont rangés selon les questions du lecteur : il trouve « les retraites », « la TVA », « les allocations familiales » là où il les cherche. Presque rien ne bouge sur le disque ; les comptes restent une couche de lecture (encadrés « Dans les comptes », comptes reconstruits)."
+    sous_titre: "Les mêmes volumes, rangés selon les questions du lecteur"
+    intro: "Les volumes sont rangés selon les questions du lecteur : il trouve « les retraites », « la TVA », « les allocations familiales » là où il les cherche. Cette page est une aide à la lecture, non une seconde architecture : la structure de l'ouvrage reste la séquence des comptes nationaux (page d'accueil). Les comptes restent une couche de lecture : encadrés « Dans les comptes », comptes reconstruits, et [le sommaire par les comptes](vue-comptes.html), qui range les sections par opération et affiche, pour chacune, l'attendu de l'INS, ce que l'ouvrage reconstruit et la couverture."
     parties: &parties_b
       - titre: "1. Le cadre"
         chapo: "Les grandeurs communes à tous les thèmes : la population, les comptes de la nation, les finances publiques."
@@ -106,11 +105,3 @@ plans:
           - "[Les comptes reconstruits](compte-secteurs.html) : pages existantes."
           - "[La monnaie et le crédit]{.a-venir} : à venir."
           - "[Le patrimoine public]{.a-venir} : à venir."
-
-  # ------------------------------------------------------------------ Voie mixte
-  - id: plan-mixte
-    onglet: "Voie mixte"
-    titre: "L'ouvrage, voie mixte"
-    sous_titre: "Table des matières thématique, sommaire par les comptes"
-    intro: "La voie mixte garde une seule table des matières — thématique, ci-dessous — et offre les comptes comme **sommaire engendré**, par-dessus, sans déplacer aucun volume : [le sommaire par les comptes](vue-comptes.html) range les sections par opération et affiche, pour chacune, l'attendu de l'INS et ce que l'ouvrage reconstruit. On pourrait en engendrer un troisième, par situation de vie (famille, études, travail, chômage, maladie, retraite, pauvreté, logement)."
-    parties: *parties_b

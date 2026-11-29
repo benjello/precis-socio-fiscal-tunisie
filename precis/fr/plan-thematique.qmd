@@ -1,16 +1,16 @@
 ---
 title: "L'ouvrage par thème"
-subtitle: "Plan B — sept parties thématiques"
+subtitle: "Les mêmes volumes, rangés selon les questions du lecteur"
 format:
   html:
     include-in-header: ../accueil.html
 ---
 
 ::: {.selecteur-plan}
-**Vues de l'ouvrage** (RFC 0001) — [Plan A — table](plan-comptes.html) · **Plan B — table** · [Voie mixte](plan-mixte.html) · [Sommaire par les comptes · couverture](vue-comptes.html)
+**Vues de l'ouvrage** (RFC 0001) — [Par les comptes (structure de l'ouvrage)](plan-comptes.html) · **Par thème (aide à la lecture)** · [Sommaire par les comptes · couverture](vue-comptes.html)
 :::
 
-Les volumes sont rangés selon les questions du lecteur : il trouve « les retraites », « la TVA », « les allocations familiales » là où il les cherche. Presque rien ne bouge sur le disque ; les comptes restent une couche de lecture (encadrés « Dans les comptes », comptes reconstruits).
+Les volumes sont rangés selon les questions du lecteur : il trouve « les retraites », « la TVA », « les allocations familiales » là où il les cherche. Cette page est une aide à la lecture, non une seconde architecture : la structure de l'ouvrage reste la séquence des comptes nationaux (page d'accueil). Les comptes restent une couche de lecture : encadrés « Dans les comptes », comptes reconstruits, et [le sommaire par les comptes](vue-comptes.html), qui range les sections par opération et affiche, pour chacune, l'attendu de l'INS, ce que l'ouvrage reconstruit et la couverture.
 
 ::: {.sommaire-parties}
 

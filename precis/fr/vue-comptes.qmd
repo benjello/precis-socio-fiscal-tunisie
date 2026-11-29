@@ -7,7 +7,7 @@ format:
 ---
 
 ::: {.selecteur-plan}
-**Vues de l'ouvrage** (RFC 0001) — [Plan A — table](plan-comptes.html) · [Plan B — table](plan-thematique.html) · [Voie mixte](plan-mixte.html) · **Sommaire par les comptes · couverture**
+**Vues de l'ouvrage** (RFC 0001) — [Par les comptes (structure de l'ouvrage)](plan-comptes.html) · [Par thème (aide à la lecture)](plan-thematique.html) · **Sommaire par les comptes · couverture**
 :::
 
 Les sections de l'ouvrage, rangées par **case des comptes nationaux** et non par volume. Pour chaque opération : l'**attendu** de l'INS (éd. 2021-2025, année 2023, secteurs résidents et reste du monde), le **reconstruit** (somme des montants des sections documentées), et la **couverture**. La couverture est *indicative* : un montant peut ne couvrir qu'un secteur ou un sous-composant ; au-delà de 100 %, le reconstruit repose sur une base différente de l'INS, et l'écart est l'information utile. Page engendrée par `scripts/vues.py` ; elle vaut ce que vaut le registre, encore partiel (23 opérations documentées).

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Engendre trois pages de PLAN comparables à partir de l'accueil (`index.qmd`).
+"""Engendre deux pages de PLAN à partir de l'accueil (`index.qmd`) : par les comptes (A), par thème (B).
 
     uv run python scripts/engendrer_plans.py
 
-But : comparer, à l'écran, les trois options de table des matières de la RFC 0001
-(plan A par les comptes, plan B thématique, voie mixte) SANS déplacer aucun volume.
+But : offrir, sans déplacer aucun volume, deux entrées dans la table des matières (RFC 0001) :
+le plan A par les comptes, structure de l'ouvrage, et le plan B thématique, aide à la lecture.
+La « voie mixte », qui reprenait la table B avec un lien vers le sommaire par les comptes, a été
+supprimée le 29/11/2026 : ce lien est désormais une phrase de la page B.
 Les descriptions de volume ne sont pas recopiées : on réutilise les BLOCS de l'accueil,
 simplement réordonnés selon `precis/fr/parties.yml`. Le reste du site est identique.
 
 Entrées :
   precis/fr/index.qmd    — source unique des blocs de volume (lien + description) ;
-  precis/fr/parties.yml  — les trois plans : parties ordonnées, volumes, chapôs, à-venir.
+  precis/fr/parties.yml  — les deux plans : parties ordonnées, volumes, chapôs, à-venir.
 Sorties (pages générales, rendues par build.sh) :
-  precis/fr/plan-comptes.qmd, plan-thematique.qmd, plan-mixte.qmd.
+  precis/fr/plan-comptes.qmd, plan-thematique.qmd.
 """
 from __future__ import annotations
 

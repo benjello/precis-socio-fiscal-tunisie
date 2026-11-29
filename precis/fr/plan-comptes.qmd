@@ -1,13 +1,13 @@
 ---
 title: "L'ouvrage par les comptes"
-subtitle: "Plan A — la séquence des comptes nationaux"
+subtitle: "La séquence des comptes nationaux, structure de l'ouvrage"
 format:
   html:
     include-in-header: ../accueil.html
 ---
 
 ::: {.selecteur-plan}
-**Vues de l'ouvrage** (RFC 0001) — **Plan A — table** · [Plan B — table](plan-thematique.html) · [Voie mixte](plan-mixte.html) · [Sommaire par les comptes · couverture](vue-comptes.html)
+**Vues de l'ouvrage** (RFC 0001) — **Par les comptes (structure de l'ouvrage)** · [Par thème (aide à la lecture)](plan-thematique.html) · [Sommaire par les comptes · couverture](vue-comptes.html)
 :::
 
 Les volumes suivent la séquence des comptes nationaux. La somme des sections d'un compte en donnerait l'agrégat : le plan sert l'économiste et le comptable national, et fait voir les cases vides dans la table des matières elle-même.
