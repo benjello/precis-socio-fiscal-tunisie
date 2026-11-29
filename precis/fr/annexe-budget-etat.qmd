@@ -123,11 +123,13 @@ figtools.figure_tabs(
 
 ## La composition des recettes fiscales {#sec-bud-recettes}
 
-Cette section lit la @fig-bud-recettes, qui donne les recettes fiscales de l'État de 1986 à 2025 sous deux angles : leur composition par impôt, en dinars, et leur total rapporté au PIB, la pression fiscale.
+Cette section lit la @fig-bud-recettes, qui donne les recettes fiscales de l'État de 1986 à 2025 sous deux angles : leur composition par impôt, en dinars puis en points de PIB, et leur total rapporté au PIB, la pression fiscale.
 
 La composition se déforme lentement. La figure montre la montée des **impôts directs** — l'impôt sur le revenu des personnes physiques et l'impôt sur les sociétés — et de la **taxe sur la valeur ajoutée**, tandis que les **droits de douane** reculent en part à mesure que s'ouvre le commerce extérieur et que tombent les droits sur les importations. La ligne des impôts directs porte une rupture de champ : avant 1990, elle agrège les anciens impôts cédulaires ; l'impôt sur le revenu des personnes physiques s'y substitue pour les revenus de 1990 (voir [Sources et périmètres](#sec-bud-sources)).
 
 La seconde vue rapporte le total des recettes fiscales au PIB. Cette **pression fiscale** se tient autour de 22 % à la fin des années 1980, fléchit vers 19 % dans les années 1990 et 2000, puis remonte vers 26 % sur la période récente. Comme toute part rapportée au PIB, elle hérite de la **base** des comptes nationaux et se lit par segments de base : un changement de base relève le niveau du PIB et abaisse mécaniquement le ratio (voir l'[annexe sur le PIB](annexe-pib.html#sec-pib-ruptures)).
+
+La troisième vue décompose cette pression fiscale impôt par impôt, en points de PIB. Dans la base 1983 (1986-1996), les droits de douane valent de 3,9 points de PIB en 1986 à 4,7 en 1994, soit l'un des premiers postes avec la TVA (5,4 à 6,1 points). Dans les bases suivantes, les droits de douane passent à 2,9 points en 1998, puis à environ 1 point à partir de 2006. Sur la période de la base 2015 (2010-2024), l'IRPP passe de 3,9 points de PIB en 2010 à 7,2 en 2022 et l'impôt sur les sociétés de 3,7 à 4,8 en 2014, puis 1,7 en 2016, 2,4 en 2018 et 3,1 en 2022 ; la TVA reste entre 5,4 (2016) et 7,3 points. Les niveaux ne se comparent pas d'une base à l'autre : seuls les mouvements à l'intérieur d'une même plage se lisent, et la surface est coupée à chaque changement de base du PIB.
 
 ```{python}
 #| label: fig-bud-recettes
@@ -140,14 +142,17 @@ figtools.figure_tabs(
     annexe_budget.vues_recettes(), annexe_budget.table_recettes(),
     "recettes-fiscales-composition", "denominateurs-depenses-etat-pib",
     slug="fig_bud_recettes",
-    caption=("Les recettes fiscales de l'État : composition en dinars et pression fiscale "
-             "en % du PIB, 1986-2025"),
+    caption=("Les recettes fiscales de l'État : composition en dinars, pression fiscale "
+             "et composition en % du PIB, 1986-2025"),
     note_lecture=(
         "Première vue : chaque bande est un impôt, empilé pour donner le total des recettes "
         "fiscales — on y lit le poids montant des impôts directs (IRPP, IS) et de la TVA, et le "
         "recul des droits de douane à mesure de l'ouverture commerciale. Seconde vue : le total "
         "rapporté au PIB, la pression fiscale, tracée par plage de base car un changement de base "
-        "abaisse mécaniquement le ratio (voir l'[annexe sur le PIB](annexe-pib.html#sec-pib-ruptures))."),
+        "abaisse mécaniquement le ratio (voir l'[annexe sur le PIB](annexe-pib.html#sec-pib-ruptures)). "
+        "Troisième vue : chaque impôt rapporté au PIB de l'année, empilé ; la surface est coupée à "
+        "chaque changement de base du PIB, et la hauteur totale est la pression fiscale de la "
+        "deuxième vue."),
 )
 ```
 
