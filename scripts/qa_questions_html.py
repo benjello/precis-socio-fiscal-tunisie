@@ -51,11 +51,21 @@ def fusion() -> list[dict]:
     return qs
 
 
+def lignes_mal_formees() -> list[str]:
+    """Lignes « | QC… » du tableau dont le nombre de colonnes n'est pas 5 (cellule contenant « | »)."""
+    mal = []
+    for ligne in NOTE.read_text(encoding="utf-8").split("\n"):
+        if ligne.startswith("| QC") and len([x for x in ligne.strip().strip("|").split(" | ")]) != 5:
+            mal.append(ligne.split(" | ")[0].strip("| "))
+    return mal
+
+
 def verifier() -> list[str]:
     ids_md = {q["id"] for q in lire_questions()}
     ids_csv = {r["id"] for r in csv.DictReader(STATUTS.open(encoding="utf-8"))}
     bad = [f"qa-questions-statuts.csv : question absente du tableau {i}" for i in sorted(ids_csv - ids_md)]
     bad += [f"qa-questions-statuts.csv : pas de statut pour {i}" for i in sorted(ids_md - ids_csv)]
+    bad += [f"tableau des questions : colonnes ≠ 5 pour {i}" for i in lignes_mal_formees()]
     return bad
 
 
@@ -105,12 +115,12 @@ function chips(box,items,key,fmt){box.innerHTML="";items.forEach(v=>{const b=doc
 function render(){
  chips(el("dest"),D.map(d=>d==="Tous"?"":d),"dest",v=>LAB[v||"Tous"]+" ("+Q.filter(x=>!v||x.dest===v).length+")");
  chips(el("prio"),["","1","2","3"],"prio",v=>v?"Priorité "+v:"Toutes priorités");
- const th=[...new Set(Q.map(x=>x.theme))];const s=el("theme");if(!s.options.length){s.innerHTML='<option value="">Tous les thèmes</option>'+th.map(t=>`<option>${t}</option>`).join("");s.onchange=()=>{state.theme=s.value;render()}}
+ const th=[...new Set(Q.map(x=>x.theme))];const s=el("theme");if(!s.options.length){s.innerHTML='<option value="">Tous les thèmes</option>'+th.map(t=>`<option>${t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</option>`).join("");s.onchange=()=>{state.theme=s.value;render()}}
  const f=Q.filter(x=>(!state.dest||x.dest===state.dest)&&(!state.theme||x.theme===state.theme)&&(!state.prio||x.prio===state.prio)&&(!state.q||norm(JSON.stringify(x)).includes(norm(state.q))));
  f.sort((a,b)=>(a.prio-b.prio)||a.id.localeCompare(b.id,undefined,{numeric:true}));
  el("count").textContent=f.length+" question"+(f.length>1?"s":"")+" sur "+Q.length;
  el("list").innerHTML=f.map(x=>{const cl=x.dest==="Réglée"?"ok":x.dest==="Auteur"?"you":"ask";const e=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
- return `<details><summary><span class="id">${x.id}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${x.prio}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
+ return `<details><summary><span class="id">${e(x.id)}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${e(String(x.prio))}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
  window._f=f}
 el("q").oninput=e=>{state.q=e.target.value;render()};
 el("open").onclick=()=>{const d=[...document.querySelectorAll("details")];const o=d.some(x=>!x.open);d.forEach(x=>x.open=o);el("open").textContent=o?"Tout replier":"Tout déplier"};
@@ -128,7 +138,7 @@ def main() -> int:
         print("\n".join(bad))
         return 1
     qs = fusion()
-    sortie.write_text(PAGE.replace("__DATA__", json.dumps(qs, ensure_ascii=False)), encoding="utf-8")
+    sortie.write_text(PAGE.replace("__DATA__", json.dumps(qs, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
     from collections import Counter
     print(f"{len(qs)} questions → {sortie} ; " + ", ".join(f"{k} {v}" for k, v in Counter(q['dest'] for q in qs).items()))
     return 0
