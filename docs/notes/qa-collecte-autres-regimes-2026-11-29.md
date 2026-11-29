@@ -7,8 +7,10 @@ valeur n'a été versée au cache, ni à `postes-comptables.csv`.
 > **Correction du 29/11/2026 (tenant de la liste).** « RNSA », dans la demande, était une faute de
 > frappe pour **RSNA** : le régime des salariés non agricoles, un régime de la CNSS (précis,
 > `#sec-rsna` ; séries `cnss-rsna-taux-equilibre`, `rsna-actualisation-salaires`). Il est déjà dans
-> les chiffres de la CNSS et n'est pas un « autre régime ». La gloss « non-salariés agricoles »
-> plus bas est inexacte ; le régime des travailleurs non salariés non agricoles est le RTNS. Le résultat
+> les chiffres de la CNSS et n'est pas un « autre régime ». La glose « non-salariés agricoles »
+> plus bas est inexacte. Le RTNS existe en deux variantes (secteur agricole, décret n° 95-1166 ; secteur non
+> agricole) et le régime des faibles revenus relève de la loi n° 2002-32 (précis, `#sec-cot-rtfr`) : tous
+> sont des régimes de la CNSS, déjà dans ses totaux (`docs/notes/qa-choix-pour-le-comptable-national.md`, C17). Le résultat
 > négatif sur « RNSA » est donc sans portée. « CRCD » reste sans source dans le dépôt.
 
 ## 0. Constat préalable : l'attendu de la sonde porte sur l'économie totale, par construction
