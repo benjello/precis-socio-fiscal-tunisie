@@ -220,6 +220,12 @@ PROV = [
      "source_ligne": "Ministère des Finances, séries des recettes fiscales et des recettes "
                      "non fiscales (réalisations ; dons et privatisation compris dans les "
                      "non fiscales)."},
+    {"id": "budget-recettes-vote-realise",
+     "titre": "Recettes de l'État : LF, LFC et réalisé, fiscales et non fiscales (2012-2026)",
+     "sources": ["minfin-recettes-fiscales", "minfin-recettes-non-fiscales-xls"],
+     "source_ligne": "Ministère des Finances, séries des recettes fiscales et non fiscales "
+                     "(colonnes LF, LFC et réalisé ; non fiscales : dons, privatisation et "
+                     "revenus confisqués compris)."},
     {"id": "budget-vote-realise",
      "titre": "Dépenses par nature : voté (LF), rectifié (LFC) et réalisé (2012-2025)",
      "sources": ["minfin-repartition-depenses-xls"],
@@ -335,7 +341,10 @@ def serie_recettes_totales() -> pd.DataFrame:
 
     Présentation LOB 2004-42 : les DONS EXTÉRIEURS et la PRIVATISATION sont DANS les recettes
     non fiscales (exposés en colonnes propres), alors que le déficit des indicateurs est « hors
-    privatisation et dons » — à dire dans toute lecture croisée.
+    privatisation, dons extérieurs et revenus confisqués » (note (*) des classeurs
+    `indicateurs_fp_*.xls`) — à dire dans toute lecture croisée. Les revenus confisqués
+    (2012-2022) sont une colonne propre ; avec dons et privatisation, ils bouclent l'identité du
+    solde sur les 40 années (test `tests/test_budget_bouclage.py`).
     """
     raw = pd.read_excel(RECETTES_NF_XLS, sheet_name=0, header=None, engine="xlrd")
     cols = _colonnes_realisees(raw, 6)
@@ -348,7 +357,8 @@ def serie_recettes_totales() -> pd.DataFrame:
 
     spec = [("recettes_non_fiscales_MDT", ligne_de("Total")),
             ("dons_exterieurs_MDT", ligne_de("Dons Extérieurs")),
-            ("privatisation_MDT", ligne_de("Privatisation"))]
+            ("privatisation_MDT", ligne_de("Privatisation")),
+            ("revenus_confisques_MDT", ligne_de("Revenus Confisqu"))]
     out = {"annee": sorted(cols)}
     for cle, i in spec:
         out[cle] = [round(float(raw.iloc[i, cols[a]]), 1) if pd.notna(raw.iloc[i, cols[a]])
@@ -412,6 +422,72 @@ def serie_vote_realise() -> pd.DataFrame:
     n_lf = (df.etat == "LF").sum()
     print(f"[budget-vote-realise] {len(df)} lignes, dont {n_lf} LF "
           f"({df[df.etat=='LF'].annee.min()}-{df[df.etat=='LF'].annee.max()})")
+    return df
+
+
+# --- recettes : voté (LF), rectifié (LFC) et réalisé -------------------------------
+RECETTES_F_XLS = TD / "raw" / "minfinances" / "recettes_fiscales.xls"
+
+
+def _etats_recettes(raw: pd.DataFrame) -> list[tuple[int, str, int]]:
+    """(année, état, colonne) d'un classeur de recettes minfin.
+
+    Deux formats d'en-tête (ligne 6) : jusqu'en 2016, « LF » / « L.F.C » sans année puis l'année
+    réalisée (les colonnes LF/LFC précèdent leur année) ; depuis 2017, « LF 2017 », « LFC 2017 »
+    (année dans le libellé, parfois collée : « LF2024 ») et années en texte.
+    """
+    hdr = raw.iloc[6, 2:].tolist()
+    sous = raw.iloc[7, 2:].tolist()  # année des colonnes LF/LFC dans le classeur des non fiscales
+    mapping, pending = [], []
+    for j, h in enumerate(hdr):
+        t = str(h).replace(" ", "").upper()
+        m = re.fullmatch(r"(L\.?F\.?C?)\.?(\d{4})", t)
+        if m:
+            mapping.append((int(m.group(2)), "LFC" if "C" in m.group(1) else "LF", 2 + j))
+            continue
+        etat = t.replace(".", "")
+        if etat in ("LF", "LFC"):
+            try:
+                mapping.append((int(float(str(sous[j]).strip())), etat, 2 + j))
+            except ValueError:
+                pending.append((etat, j))
+            continue
+        try:
+            annee = int(float(t))
+        except ValueError:
+            continue
+        if annee > 1900:
+            for lab, jj in pending:
+                mapping.append((annee, lab, 2 + jj))
+            mapping.append((annee, "realise", 2 + j))
+            pending = []
+    for lab, jj in pending:
+        mapping.append((mapping[-1][0] + 1, lab, 2 + jj))
+    return mapping
+
+
+def serie_recettes_vote_realise() -> pd.DataFrame:
+    """Recettes fiscales et non fiscales sous trois états : LF, LFC, réalisé (2012-2026).
+
+    Même convention que `serie_vote_realise` : les colonnes LF/LFC précèdent leur année
+    (validé : réalisé fiscal 2012 = 14 864,6, identique à `budget-recettes-totales`).
+    Les recettes non fiscales comprennent dons et privatisation (présentation LOB 2004-42).
+    """
+    parts = {}
+    for cle, xls in (("recettes_fiscales_MDT", RECETTES_F_XLS),
+                     ("recettes_non_fiscales_MDT", RECETTES_NF_XLS)):
+        raw = pd.read_excel(xls, sheet_name=0, header=None, engine="xlrd")
+        i = next(i for i in range(7, raw.shape[0]) if str(raw.iloc[i, 1]).strip() == "Total")
+        for y, etat, c in _etats_recettes(raw):
+            v = raw.iloc[i, c]
+            if pd.notna(v):
+                parts.setdefault((y, etat), {})[cle] = round(float(v), 1)
+    out = [{"annee": y, "etat": e, **v} for (y, e), v in parts.items()
+           if len(v) == 2 and y >= 2012]
+    df = pd.DataFrame(out).sort_values(["annee", "etat"])
+    df["recettes_totales_MDT"] = (df["recettes_fiscales_MDT"]
+                                  + df["recettes_non_fiscales_MDT"]).round(1)
+    print(f"[budget-recettes-vote-realise] {len(df)} lignes")
     return df
 
 
@@ -613,6 +689,8 @@ def main() -> None:
     vr.to_csv(CACHE / "budget-vote-realise.csv", index=False)
     rt = serie_recettes_totales()
     rt.to_csv(CACHE / "budget-recettes-totales.csv", index=False)
+    rv = serie_recettes_vote_realise()
+    rv.to_csv(CACHE / "budget-recettes-vote-realise.csv", index=False)
     mi = serie_missions()
     mi.to_csv(CACHE / "budget-missions-vote.csv", index=False)
     ch = serie_chapitres()

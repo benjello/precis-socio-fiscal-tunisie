@@ -75,6 +75,8 @@ _L = {
     "y_pct_rec": {"fr": "recettes fiscales, en % du PIB", "ar": "الجباية، ٪ من الناتج"},
     "v_compo":   {"fr": "composition (millions de dinars)", "ar": "التركيبة (مليون دينار)"},
     "v_pression":{"fr": "pression fiscale (% du PIB)",   "ar": "الضغط الجبائي (٪ من الناتج)"},
+    "v_compo_pib": {"fr": "composition (% du PIB)", "ar": "التركيبة (٪ من الناتج)"},
+    "y_pct_pib_imp": {"fr": "recettes fiscales par impôt, en % du PIB", "ar": "الجباية حسب الأداء، ٪ من الناتج"},
     "irpp":      {"fr": "IRPP",     "ar": "الدخل"},
     "is":        {"fr": "IS",       "ar": "الشركات"},
     "tva":       {"fr": "TVA",      "ar": "الأداء على القيمة المضافة"},
@@ -285,10 +287,46 @@ def fig_recettes_pib():
     return fig
 
 
+def _compo_pib() -> pd.DataFrame:
+    """Chaque impôt rapporté au PIB de l'année, avec la base du PIB (même jointure que `_recettes_pib`)."""
+    cols = [c for c, _, _ in _POSTES]
+    rec = figtools.series(SERIE_RECETTES)[["annee"] + cols]
+    pib = _reel()[["annee", "pib_MDT", "base_pib"]]
+    d = rec.merge(pib, on="annee", how="inner").dropna(subset=["pib_MDT"])
+    d = d.sort_values("annee").copy()
+    for c in cols:
+        d[c.replace("_MDT", "_pct_pib")] = 100 * d[c] / d["pib_MDT"]
+    d["base_cle"] = d["base_pib"].map(_base_cle)
+    return d
+
+
+def fig_recettes_compo_pib():
+    """Empilement des impôts en % du PIB, tracé par plage de base (une rupture de base coupe la surface)."""
+    d = _compo_pib()
+    cols = [c.replace("_MDT", "_pct_pib") for c, _, _ in _POSTES]
+    fig, ax = plt.subplots(figsize=(9.5, 5.2))
+    premier = True
+    for plage in _plages(d):
+        if len(plage) < 2:
+            continue
+        args = {"labels": [_ft(k) for _, k, _ in _POSTES]} if premier else {}
+        ax.stackplot(plage["annee"], *[plage[c] for c in cols],
+                     colors=[c for *_, c in _POSTES], **args)
+        premier = False
+    ax.set_xlabel(_ft("x_annee"))
+    ax.set_ylabel(_ft("y_pct_pib_imp"))
+    ax.set_xlim(d["annee"].min(), d["annee"].max())
+    ax.legend(fontsize=8, loc="upper left", ncol=2)
+    ax.grid(alpha=0.2)
+    fig.tight_layout()
+    return fig
+
+
 def vues_recettes():
     return [
         (_lab("v_compo"), fig_recettes()),
         (_lab("v_pression"), fig_recettes_pib()),
+        (_lab("v_compo_pib"), fig_recettes_compo_pib()),
     ]
 
 
@@ -297,7 +335,11 @@ def table_recettes() -> pd.DataFrame:
     cols = ["annee"] + [c for c, _, _ in _POSTES] + ["total_MDT"]
     out = d[[c for c in cols if c in d.columns]].copy()
     pib = _recettes_pib()[["annee", "pct"]].rename(columns={"pct": "pression_fiscale_pct_pib"})
-    return out.merge(pib, on="annee", how="left").round({"pression_fiscale_pct_pib": 1})
+    out = out.merge(pib, on="annee", how="left")
+    cp = _compo_pib()
+    pct_cols = [c.replace("_MDT", "_pct_pib") for c, _, _ in _POSTES]
+    out = out.merge(cp[["annee"] + pct_cols], on="annee", how="left")
+    return out.round({c: 1 for c in ["pression_fiscale_pct_pib"] + pct_cols})
 
 
 # --- figure 4 : désagrégation des dépenses par nature (vue budgétaire) ---------
