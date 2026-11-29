@@ -14,7 +14,7 @@ Les volumes suivent la séquence des comptes nationaux. La somme des sections d'
 
 ::: {.sommaire-parties}
 
-### 0. Le cadre
+### Le cadre
 
 Les grandeurs contre lesquelles se lisent tous les volumes : la population, les comptes de la nation, les finances publiques.
 
@@ -24,9 +24,9 @@ Les grandeurs contre lesquelles se lisent tous les volumes : la population, les 
 
 - [Le cadre des comptes et des finances publiques]{.a-venir} : la suite du volume de cadre ; il comprendra un chapitre sur l'histoire de la comptabilité nationale, un sur la monnaie et le crédit et un sur les régions, et reprendra les annexes sur [le PIB](annexe-pib.html), [les comptes de la nation](annexe-comptes-nation.html) et [le budget de l'État](annexe-budget-etat.html).
 
-### I. La production
+### Les activités productives
 
-Le compte de production : la valeur ajoutée des branches d'activité, et ce que l'État y verse, y finance ou y tarifie.
+*Le compte de production.* La valeur ajoutée des branches d'activité, et ce que l'État y verse, y finance ou y tarifie.
 
 - [L'agriculture](./agriculture/)
 
@@ -54,9 +54,9 @@ Le compte de production : la valeur ajoutée des branches d'activité, et ce que
 
 - [Le tourisme et les services]{.a-venir} : à venir.
 
-### II. La formation des revenus
+### Les revenus du travail et de l'activité
 
-Le compte d'exploitation, puis les revenus de la propriété : les salaires, le revenu des entreprises individuelles, et les subventions sur les produits.
+*La formation des revenus : compte d'exploitation, puis revenus de la propriété.* Les salaires et les rémunérations publiques, le revenu des entreprises individuelles et de l'informel, et les subventions sur les produits (la compensation).
 
 - [Le marché du travail](./marche_travail/)
 
@@ -76,9 +76,9 @@ Le compte d'exploitation, puis les revenus de la propriété : les salaires, le 
 
 Voir aussi : les impôts sur les produits et les importations, dans la fiscalité ([la TVA](fiscalite/_tva.html), [les droits de consommation](fiscalite/_droits_consommation.html), [les droits de douane](fiscalite/_droits_douane.html), [le timbre et l'enregistrement](fiscalite/_timbre_enregistrement.html)) ; [les dividendes versés à l'État](entreprises_publiques/_recettes.html), dans les entreprises publiques.
 
-### III. La distribution secondaire du revenu
+### Impôts, cotisations et prestations
 
-Ce que l'État, les collectivités et les caisses prélèvent sur les revenus, et ce qu'ils servent aux ménages en espèces : impôts sur le revenu et le patrimoine, budgets locaux, cotisations et caisses qui les gèrent, pensions et prestations sociales.
+*La distribution secondaire du revenu.* Ce que l'État, les collectivités et les caisses prélèvent sur les revenus, et ce qu'ils servent aux ménages en espèces : les impôts sur le revenu et le patrimoine, les impôts et les budgets locaux, les cotisations et les caisses de sécurité sociale qui les gèrent, les retraites et les prestations sociales.
 
 - [La fiscalité](./fiscalite/)
 
@@ -104,9 +104,9 @@ Ce que l'État, les collectivités et les caisses prélèvent sur les revenus, e
 
   Les prestations autres que les pensions, en espèces et en nature : celles que servent les caisses de sécurité sociale, le droit aux soins et sa construction de 1951 à 2004 (assurance maladie, assistance médicale), et celles de l'assistance sociale, attribuées sous condition de ressources.
 
-### IV. La redistribution en nature
+### Santé et éducation
 
-Les transferts sociaux en nature : les soins et l'enseignement que l'État fournit ou rembourse.
+*La redistribution du revenu en nature.* Les transferts sociaux en nature : les soins et l'enseignement que l'État fournit ou rembourse.
 
 - [La santé](./sante/)
 
@@ -118,17 +118,17 @@ Les transferts sociaux en nature : les soins et l'enseignement que l'État fourn
 
 Voir aussi : [le droit aux soins](prestations_sociales/_soins.html), dans les prestations sociales.
 
-### V. L'utilisation du revenu
+### Consommer et épargner
 
-Ce que les ménages consomment et épargnent.
+*L'utilisation du revenu.* Ce que les ménages consomment et épargnent.
 
 - [La consommation et les niveaux de vie](./consommation/)
 
   La consommation finale par famille de produits depuis 2015 ; à venir, la dépense des ménages selon leur niveau de vie. Ce volume, une ébauche, n'existe pour l'instant qu'en français.
 
-### VI. L'accumulation
+### L'investissement et les entreprises publiques
 
-Le compte de capital et le compte financier : l'investissement, et les entités publiques qui détiennent le capital.
+*L'accumulation : compte de capital et compte financier.* L'investissement, et les entités publiques qui détiennent le capital.
 
 - [Les entreprises publiques](./entreprises_publiques/)
 
@@ -140,17 +140,17 @@ Le compte de capital et le compte financier : l'investissement, et les entités 
 
 Voir aussi : [les régimes d'incitation à l'investissement](fiscalite/_regimes_incitation.html) et [les donations et les successions](fiscalite/_patrimoine_immobilier.html#sec-pi-donations-successions), dans la fiscalité ; l'annexe sur [la dette publique](annexe-dette-publique.html).
 
-### VII. Le reste du monde
+### Les échanges avec l'étranger
 
-Ce que le pays échange avec l'extérieur.
+*Le reste du monde.* Ce que le pays échange avec l'extérieur.
 
 - [Les échanges extérieurs](./echanges/)
 
   Exportations et importations selon les comptes nationaux, la douane et la balance des paiements, périmètres déclarés. Ce volume, une ébauche, n'existe pour l'instant qu'en français.
 
-### VIII. La synthèse
+### La vue d'ensemble
 
-Où les instruments se rencontrent : la redistribution d'ensemble et l'état de l'art.
+*La synthèse.* Où les instruments se rencontrent : la redistribution d'ensemble et l'état de l'art.
 
 - [La synthèse](./synthese/)
 
