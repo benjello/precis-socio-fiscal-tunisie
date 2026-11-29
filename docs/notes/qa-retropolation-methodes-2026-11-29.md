@@ -660,3 +660,154 @@ désormais une application JavaScript au lieu des tableaux HTML (constat du 29/1
   mesure l'erreur d'un raccord pour le PIB et ses emplois ; pour les opérations de répartition, rien
   de comparable n'existe tant que les tableaux 4.x des Nations unies et le CD de la base 1997 n'ont
   pas été récupérés.
+
+---
+
+## 10. Pistes : CD de la base 1997 et UNdata (passe du 29 novembre 2026, après-midi)
+
+Ajout demandé après la décision de l'auteur (QC6, réponse c) : chercher les deux pistes du § 7
+avant d'interroger le comptable national. Les sections 1 à 9 ne sont pas modifiées. Les
+recoupements faits ici corrigent le § 7.3 et le § 9 (« la série 100 transmise aux Nations unies,
+PIB dans l'entrepôt ; opérations de répartition à récupérer »).
+
+### 10.1 Le CD de la base 1997 : introuvable avec les recherches faites
+
+- **Ce que l'on sait** **[lu]** : édition 2005-2009 (volume n° 15, déc. 2010), p. 3 : « le CD
+  accompagnant ce volume contient la série des comptes 1997-2007 élaborées selon le nouveau
+  système SCNT97 inspiré du SCN93 des Nations Unies, avec le même format du présent volume ». Le
+  « format du présent volume » est donné par sa table des matières (p. 4-6) : chapitre I, ressources
+  et emplois de biens et services aux prix courants et de l'année précédente, PIB par l'approche des
+  revenus, agrégats et ratios, « opérations agrégées », production, valeur ajoutée et FBCF par
+  secteur d'activité et par secteur institutionnel, consommation des ménages, importations,
+  exportations ; chapitre II, « Les opérations de répartition » : comptes des sociétés non
+  financières, des sociétés financières, des administrations publiques, des ménages, des opérations
+  avec l'extérieur, rémunération des salariés par secteur d'activité, impôts nets de subventions,
+  revenus de la propriété, « cotisations et prestations sociales et transferts sociaux en nature ».
+  Que le CD porte exactement ces tableaux pour 1997-2007 est une **déduction** de la phrase de
+  l'INS, non vérifiée : le CD n'a pas été vu.
+- **Recherches faites** (29/11/2026) : entrepôt `tunisia-data` (grep « CD », « 1997-2007 » dans
+  `sources/` et `docs/` ; texte des éditions 2005-2009, 2006-2010, 2007-2011 : seule l'édition
+  2005-2009 mentionne le CD) ; liste des fichiers archivés par l'archive du web sous
+  `ins.tn/sites/default/files-ftp3/files/publication/pdf/`, `ins.nat.tn/sites/default/files/` et
+  `www.ins.nat.tn/` (4 791 adresses) : éditions `cnat_2001_2005.pdf` à `CNAT 2013-2017.pdf`,
+  rapports de la base 2015, aucun fichier `.zip`, `.xls` ou `.mdb` des comptes 1997-2007, aucun nom
+  évoquant une série rétrospective (`cnat.pdf`, seul nom générique, est une note trimestrielle de
+  2019) ; deux recherches sur le web. Non cherché : catalogues de bibliothèques (BnF, WorldCat,
+  bibliothèque de la Banque mondiale ou du FMI), demande à l'INS.
+- **Ce qui le remplace en partie** : les tableaux 4.x des Nations unies en série 100 (§ 10.2), qui
+  sont la réponse de l'INS au questionnaire des Nations unies et commencent en 1999 dans les
+  annuaires lus.
+
+### 10.2 UNdata : les annuaires « Main Aggregates and Detailed Tables » donnent les tableaux 4.x
+
+- **Voies d'accès essayées** :
+  - API SDMX des Nations unies (`https://data.un.org/ws/rest/…`, redirigée vers
+    `data.un.org/legacy/ws/rest/…`) : quinze flux ; le flux `ESTAT,NASEC_IDCNFSA_A,1.9` (comptes
+    non financiers annuels) contient 130 séries tunisiennes, secteurs S.1, S.11, S.12, S.13, opérations
+    B.1g à B.9, D.1, D.2, D.21, D.29, D.3, D.4, D.5, D.61, D.62, D.7, D.9, P.1 à P.7 ; **base 2015
+    seulement** (PIB 89 802,2 ; 95 286,9 ; 102 011,5… : 2015-2023, neuf valeurs) ; le champ
+    `TIME_PERIOD` est vide dans les réponses CSV et XML (défaut du service, constaté le 29/11/2026),
+    l'année se déduit de l'ordre et des valeurs. Fichier
+    `data/raw/dbnomics-undata/undata_sdmx_NASEC_IDCNFSA_A_TN_2026-11-29.csv`.
+  - DBnomics, fournisseur `UNDATA` : mêmes flux (`NASEC_IDCNFSA_A`, 139 séries tunisiennes ;
+    `NA_MAIN`, agrégats seulement, sans opération de répartition) ; l'API renvoie une erreur 500 dès
+    qu'on demande les observations de `NASEC_IDCNFSA_A`. Fichier
+    `data/raw/dbnomics-undata/dbnomics_undata_NA_MAIN_TN_2026-11-29.json`.
+  - Base « Analysis of Main Aggregates » (AMA) : estimations de l'ONU, sans séries par base ni
+    opérations de répartition ; non retenue.
+  - **Annuaires *National Accounts Statistics: Main Aggregates and Detailed Tables*** (MADT), archives
+    zip sur `unstats.un.org/unsd/nationalaccount/sdpubs/` (repérées par l'archive du web, servies en
+    direct) : **c'est la voie qui marche.** Éditions 2009 à 2012 déposées sous
+    `data/raw/undata-madt/` ; chapitre « Tunisia » de la partie V.
+- **Contenu** **[lu]** (chapitre Tunisia, tableaux 4.1 « Total Economy (S.1) » à 4.6 « Households
+  (S.14) », plus 4.7 à 4.9 dans l'édition 2009) :
+
+  | Édition | Série | Système | Années des tableaux 4.x | Unité |
+  |---|---|---|---|---|
+  | MADT 2009 | 30 | « 1968 SNA, Tunisian dinar » | 1998-2008 (2009 en « … ») | millions de dinars |
+  | MADT 2010 | 100 | « 1993 SNA, Tunisian Dinar » | 1999-2009 | millions de dinars |
+  | MADT 2011 | 100 (tableaux 4.x) ; 30 (deux tableaux du chap. 2) | id. | non relevé en détail | id. |
+  | MADT 2012 | 100 | « 1993 SNA » | 2001-2011 | millions de dinars |
+
+  Les tableaux 4.x suivent le questionnaire des Nations unies, présenté dans les codes du SCN 1993
+  même pour la série 30 (« 1968 SNA ») : opérations D.1, D.2 (D.21, D.29), D.3 (D.31, D.39), D.4
+  (**total des revenus de la propriété, sans D.41**), D.5, D.61, D.62, D.7, B.5, B.6, B.8, et, au
+  tableau 4.5 (S.13), les mêmes lignes pour les administrations. **Ni D.41 (intérêts) ni D.211 (TVA)
+  n'y figurent** ; D.21 (impôts sur les produits) oui.
+- **Recoupement avec la sonde** **[calculé]** : D.5 de S.1 en 2005 = 2 947,3 (série 30) et 2 960,7
+  (série 100), D.61 = 2 908,4 et 2 939,0, identiques aux attendus base 1983 et base 1997 de
+  `qa-annees.csv`. Les tableaux des Nations unies reprennent donc les chiffres des éditions de l'INS.
+- **Correction à porter dans l'entrepôt** : `tunisia-data/docs/cnat-approche-revenus.md` (l. 50)
+  écrit « l'ONU ne ventile pas par secteur » ; les annuaires MADT donnent les tableaux 4.3 à 4.6 par
+  secteur (S.11, S.12, S.13, S.14) en séries 30 et 100. Non corrigé ici (autre dépôt, autre
+  session) : à verser au backlog de `tunisia-data`.
+
+### 10.3 Recouvrement base 1983 / base 1997 : huit années, 1999-2006
+
+- Années communes aux tableaux 4.x des séries 30 (MADT 2009) et 100 (MADT 2010) : 1999-2008. Années
+  définitives dans les deux bases, d'après les statuts de l'INS : **1999-2006** (base 1983 : 2007
+  semi-définitive, 2008 provisoire ; base 1997 : 1999-2004 rétropolées par l'INS, 2005-2006
+  définitives). Huit années, contre deux dans la sonde.
+- Rapport série 100 / série 30, S.1 (ressources ; D.1 côté emplois du compte d'exploitation)
+  **[calculé]**, script `…/scratchpad/ratio.py`, non versionné :
+
+  | Opération | 1999 | 2000 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 |
+  |---|---|---|---|---|---|---|---|---|
+  | D.1 rémunération des salariés | 1,093 | 1,084 | 1,090 | 1,096 | 1,105 | 1,099 | 1,020 | 1,010 |
+  | D.21 impôts sur les produits | 0,986 | 1,003 | 0,998 | 1,000 | 0,999 | 0,999 | 1,032 | 1,006 |
+  | D.4 revenus de la propriété | 1,101 | 1,054 | 1,083 | 1,064 | 1,065 | 1,045 | 1,071 | 1,040 |
+  | D.5 impôts courants | 0,963 | 1,000 | 0,973 | 0,987 | 1,005 | 1,005 | 1,005 | 1,002 |
+  | D.61 cotisations sociales | 1,013 | 1,009 | 1,009 | 1,008 | 1,010 | 1,006 | 1,011 | 1,014 |
+  | D.62 prestations sociales autres que transferts en nature | 0,877 | 0,880 | 0,866 | 0,862 | 0,835 | 0,828 | 0,829 | 0,834 |
+  | D.7 autres transferts courants | 1,016 | 0,976 | 1,180 | 1,230 | 1,215 | 1,237 | 1,212 | 1,214 |
+
+  Même calcul pour S.13 (tableau 4.5) : D.1 0,995 à 1,000 ; D.5 0,963 à 1,005 ; D.61 1,000 à 1,013 ;
+  D.62 0,802 à 0,857.
+- Lecture, sans conclusion de méthode : D.61 garde un rapport à 1 % près sur huit ans ; D.5 et D.21
+  sont à 1 près à partir de 2002-2003 ; D.62 dérive (0,88 → 0,83) ; D.1 change de niveau entre 2004
+  et 2005 (1,10 → 1,02), c'est-à-dire à la jonction entre les années rétropolées de la base 1997
+  et ses années compilées. Les deux années de recouvrement de la sonde (2005-2006) n'auraient pas
+  montré cette rupture. En 2008, plusieurs rapports sautent (D.61 1,19 ; D.62 1,08 ; S.13 D.7 1,88) :
+  années non définitives, et changement de contenu possible de la série 100 à partir de 2008, non
+  établi.
+- Réserves : la série 30 est en SCN 1968 recodée par le questionnaire des Nations unies (le contenu de
+  D.62 ou de D.7 n'est pas forcément celui du SCN 1993) ; les annuaires sont des relais des chiffres
+  de l'INS, de la famille « rapport extérieur », à rapprocher des éditions de l'INS quand elles
+  existent (2001-2008 pour la base 1983, 2005 et après pour la base 1997) ; les millésimes diffèrent
+  d'une édition à l'autre pour les années récentes (D.1 2008 en série 100 : 19 574,8 dans MADT 2010,
+  19 974,8 dans MADT 2012).
+
+### 10.4 Ce que cela permet (question 3 de la consigne)
+
+| Paire de bases | Années définitives communes | Opérations testables | Source |
+|---|---|---|---|
+| 1983 / 1997 | **1999-2006 (8 ans)** | D.1, D.21, D.4 (total), D.5, D.61, D.62, D.7, B.5, B.6, B.8, pour S.1 et par secteur (S.11, S.12, S.13, S.14, S.2) | MADT 2009 (série 30) et 2010 (série 100) |
+| 1983 / 1997 | 2005-2006 (2 ans) | en plus D.41 (intérêts) et D.211 (TVA), absents des tableaux 4.x | éditions de l'INS (sonde) |
+| 1997 / 2015 | **2015 seulement** pour les opérations de répartition | aucun test de stabilité possible pour D.1, D.41, D.5, D.61, D.62, D.211 | éditions de l'INS ; le flux SDMX ne couvre que la base 2015 |
+| 1997 / 2015 | 2010-2014 (5 ans, base 2015 rétropolée par l'INS) | PIB, consommation finale, FBCF, exportations, importations | classeur du 15 août 2021 (§ 6.4) |
+
+Le test « au moins trois années définitives communes » est donc possible pour le passage de la base
+1983 à la base 1997, sur les opérations de répartition des tableaux 4.x, sauf D.41 et D.211. Il ne
+l'est pour aucune opération de répartition entre la base 1997 et la base 2015 avec les sources
+réunies. Reste à poser à l'INS : le CD 1997-2007 ; une éventuelle rétropolation de la base 2015 au-delà
+du PIB ; le statut des années 2016-2017 de la base 1997 (jamais rendues définitives).
+
+### 10.5 À verser (complément du § 8)
+
+Collectés le 29 novembre 2026, sous `~/projets/tunisia-data/data/raw/`.
+
+| Fichier | URL d'origine | SHA-256 |
+|---|---|---|
+| `undata-madt/madt-2009.zip` | https://unstats.un.org/unsd/nationalaccount/sdpubs/madt-2009.zip | 1a0b532e5a139342459d6096d24d6b6476f2e93a7578c004957c635e8fefc077 |
+| `undata-madt/madt-2010.zip` | https://unstats.un.org/unsd/nationalaccount/sdpubs/madt-2010.zip | f324366cba8a4f83573492dd39d81b6817715aa133a905b1535b126f475b9346 |
+| `undata-madt/madt-2011.zip` | https://unstats.un.org/unsd/nationalaccount/sdPubs/MADT-2011.zip | 8badbf7065d9a3921f1aab388baabe2768842e2079f4c823b314f0120e78c35a |
+| `undata-madt/madt-2012.zip` | https://unstats.un.org/unsd/nationalaccount/sdPubs/MADT-2012.zip | 00ccbf806fadd75255bfa8245b25c82354f5ac68da8f190adb69641d0ff88c05 |
+| `dbnomics-undata/undata_sdmx_NASEC_IDCNFSA_A_TN_2026-11-29.csv` | https://data.un.org/legacy/ws/rest/data/ESTAT,NASEC_IDCNFSA_A,1.9/A..TN............... (en-tête `Accept: application/vnd.sdmx.data+csv;version=1.0.0`) | f5368dbbb15dd6021b41d2d5cbe1298dbce038eda09f2e233b576638654553a6 |
+| `dbnomics-undata/dbnomics_undata_NA_MAIN_TN_2026-11-29.json` | https://api.db.nomics.world/v22/series/UNDATA/NA_MAIN?dimensions={"REF_AREA":["TN"]}&limit=1000&observations=1 | 0b9b007b16f9b53f65b4ef7076c368a37bd8bce7d54e0b50719c84914bab54ab |
+
+Au playbook `sources/chercher-des-donnees-tunisie.md` : les tableaux 4.x de l'ONU par secteur et
+par série se lisent dans les annuaires MADT (zip de cinq PDF par édition, chapitre « Tunisia » de la
+partie V), éditions 2004 à 2018 sous `unstats.un.org/unsd/nationalaccount/sdpubs/madt-AAAA.zip`
+(liste dans l'archive du web), 2019 et après en PDF unique ; l'API SDMX de `data.un.org` ne sert que
+la base 2015 et laisse `TIME_PERIOD` vide. Index à créer dans `bct-archives.md` ou une fiche voisine :
+« MADT AAAA, partie V, Tunisia, tableaux 4.1 à 4.6 ».
