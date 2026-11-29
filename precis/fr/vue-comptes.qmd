@@ -7,7 +7,7 @@ format:
 ---
 
 ::: {.selecteur-plan}
-**Vues de l'ouvrage** (RFC 0001) — [Par les comptes (structure de l'ouvrage)](plan-comptes.html) · [Par thème (aide à la lecture)](plan-thematique.html) · **Sommaire par les comptes · couverture**
+**Vues de l'ouvrage** (RFC 0001) — [Par les comptes (structure de l'ouvrage)](plan-comptes.html) · [Par thème (aide à la lecture)](plan-thematique.html) · **Vue par opération · couverture**
 :::
 
 Les sections de l'ouvrage, rangées par **case des comptes nationaux** et non par volume. Pour chaque opération : l'**attendu** de l'INS (éd. 2021-2025, année 2023, secteurs résidents et reste du monde), le **reconstruit** (somme des montants des sections documentées), et la **couverture**. La couverture est *indicative* : un montant peut ne couvrir qu'un secteur ou un sous-composant ; au-delà de 100 %, le reconstruit repose sur une base différente de l'INS, et l'écart est l'information utile. Page engendrée par `scripts/vues.py` ; elle vaut ce que vaut le registre, encore partiel (23 opérations documentées).
@@ -96,7 +96,7 @@ attendu INS **16 774,9 MD** · reconstruit **16 030,8 MD** (2/2 sections chiffr�
 
 ### D.61 · Cotisations sociales
 
-attendu INS **16 594,3 MD** · reconstruit **12 200,7 MD** (3/6 sections chiffrées, dont 3 figées sur une année antérieure) · couverture **74 %**
+attendu INS **16 594,3 MD** · reconstruit **0,0 MD** (+ 12 200,7 MD figés sur une autre année, hors couverture) (3/6 sections chiffrées, dont 3 figées sur une année antérieure) · couverture **0 %**
 
 - [sec-cot-rendement](cotisations_sociales/_bilan.html#sec-cot-rendement) · cotisations_sociales · menages → apu_secu · 3 430,0 MD (figé) · source cnss-chiffres
 - [sec-cot-pensions-longue-periode](cotisations_sociales/_pensions.html#sec-cot-pensions-longue-periode) · cotisations_sociales · menages;apu_centrale → apu_secu · 5 245,5 MD (figé) · source cnrps-etats-financiers
@@ -107,7 +107,7 @@ attendu INS **16 594,3 MD** · reconstruit **12 200,7 MD** (3/6 sections chiffr�
 
 ### D.62 · Prestations sociales en espece
 
-attendu INS **15 430,4 MD** · reconstruit **9 862,9 MD** (2/6 sections chiffrées, dont 2 figées sur une année antérieure) · couverture **64 %**
+attendu INS **15 430,4 MD** · reconstruit **0,0 MD** (+ 9 862,9 MD figés sur une autre année, hors couverture) (2/6 sections chiffrées, dont 2 figées sur une année antérieure) · couverture **0 %**
 
 - [sec-vue-ensemble](retraites/_secteur_prive.html#sec-vue-ensemble) · retraites · apu_secu → menages · 4 013,6 MD (figé) · source cnss-chiffres
 - [sec-pf-longue-periode](prestations_sociales/_prestations_familiales.html#sec-pf-longue-periode) · prestations_sociales · apu_secu → menages · non chiffré
@@ -138,7 +138,7 @@ attendu INS **13 548,9 MD** · reconstruit **7 655,7 MD** (1/1 section chiffrée
 
 ### P.3 · Dépense de consommation finale
 
-attendu INS **146 510,2 MD** · reconstruit **2 094,3 MD** (1/3 sections chiffrée, dont 1 figée sur une année antérieure) · couverture **1 %**
+attendu INS **146 510,2 MD** · reconstruit **0,0 MD** (+ 2 094,3 MD figés sur une autre année, hors couverture) (1/3 sections chiffrée, dont 1 figée sur une année antérieure) · couverture **0 %**
 
 - [sec-sante-couverture](sante/_couverture.html#sec-sante-couverture) · sante · apu_centrale;apu_secu → — · non chiffré
 - [sec-educ-depense](education/_depense.html#sec-educ-depense) · education · apu_centrale → — · non chiffré

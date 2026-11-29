@@ -147,7 +147,8 @@ def main() -> int:
             attendu = a.get(side, 0.0)
             chiffres = [p["_valeur"] for p in recon[o] if p["_valeur"] is not None]
             n_fige = sum(1 for p in recon[o] if p["_etat"] == "figé")
-            reconstruit = sum(chiffres)
+            reconstruit = sum(p["_valeur"] for p in recon[o] if p["_valeur"] is not None and p["_etat"] != "figé")
+            fige = sum(p["_valeur"] for p in recon[o] if p["_etat"] == "figé")
             if attendu:
                 pct = 100 * reconstruit / attendu
                 badge = f"couverture **{pct:.0f} %**"
@@ -161,7 +162,7 @@ def main() -> int:
             n_tot = len(recon[o])
             out.append(
                 f"### {code} · {lib}\n\n"
-                f"{att_txt} · reconstruit **{fr(reconstruit)} MD** "
+                f"{att_txt} · reconstruit **{fr(reconstruit)} MD**{f' (+ {fr(fige)} MD figés sur une autre année, hors couverture)' if n_fige else ''} "
                 f"({n_ch}/{n_tot} section{'s' if n_tot > 1 else ''} chiffrée{'s' if n_ch > 1 else ''}"
                 f"{f', dont {n_fige} figée' + ('s' if n_fige > 1 else '') + ' sur une année antérieure' if n_fige else ''}) · {badge}\n"
             )
