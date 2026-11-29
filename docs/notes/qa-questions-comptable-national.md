@@ -1,0 +1,80 @@
+# Questions pour le comptable national : reconstruction QA des comptes
+
+Statut : 29 novembre 2026. Liste unique, tirée de la sonde (`scripts/qa_tout.py`), de la note des choix
+(`docs/notes/qa-choix-pour-le-comptable-national.md`) et des quatre notes de collecte
+(`qa-collecte-*-2026-11-29.md`). Chaque question dit ce qui a été mesuré et ce que la réponse changerait.
+Les questions de fond déjà dans le cahier `docs/notes/questions-expert-comptabilite-nationale.md` y
+gardent leur numéro (A22 à A26 ajoutées le 29/11). Montants en millions de dinars (MD) courants, base 2015
+sauf mention. Priorité : 1 = bloque la reconstruction, 2 = change un chiffre, 3 = précision.
+
+## A. Lecture de l'attendu
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC1 | Une opération est-elle bien la somme des secteurs de premier rang (`snf`, `sf`, `apu`, `menages`, `rdm`), côté dominant ? (A22) | Reproduit à 0,00 MD le pipeline `reconstruire_comptes.py` pour la TVA 2015-2023 | Valide la comparaison pour toutes les opérations | 1 |
+| QC2 | La ligne `sous_ligne` 1 de l'INS est-elle une ligne d'opération, ou un « dont » ? | 49 cases sur 280 en 2023 n'ont que la ligne 1 (intérêts des administrations et des ménages, exportations) ; jamais les deux lignes pour une même case ; intérêts : emplois 22 554,1 contre ressources 22 461 | Si « dont », l'attendu D.41, P.61, P.62 est faux | 1 |
+| QC3 | La « Correction SIFIM » (−92,1 en 2023 pour les administrations) s'ajoute-t-elle aux intérêts D.41 ? | Opération distincte dans le cache, non ajoutée | Attendu D.41 : 22 554,1 ou 22 462,0 | 2 |
+| QC4 | Les années provisoires entrent-elles dans le verdict ? (A26) | Mesuré : une année définitive ne bouge plus ; révisions maximales sur S13 : D.62 12,9 % puis 7,2 %, D.61 8,1 % puis 3,9 %, TVA, D.5, D.1, FBCF au plus 2,7 % | Seuil d'âge d'une année pour conclure | 2 |
+| QC5 | Quelle est la source de la révision de S1314 en 2022-2023 dans l'édition 2020-2024 ? | Les plus fortes révisions de D.61 et D.62 sont toutes dans les comptes de la sécurité sociale, avec les mêmes libellés | Savoir si c'est une révision ou une rupture | 2 |
+| QC6 | Les bases 2015, 1997 et 1983 se raccordent-elles, et avec quel coefficient ? (A25) | Aucun raccord fait ; recouvrement 2015-2017 des bases 2015 et 1997 non comparé | Séries longues reconstruites | 3 |
+| QC7 | L'INS a-t-il publié les comptes des secteurs 2016-2018 en base 1997 ? | Éditions 2014-2018, 2015-2019 et 2016-2020 de la base 1997 absentes en PDF sur ins.tn (catalogue, requêtes directes, archive Wayback) | Années 2016-2018 en base 1997 | 3 |
+
+## B. Nomenclature
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC8 | Quand le libellé d'une opération change, le contenu change-t-il ? | 43 couples (base, opération) à libellés INS différents « à examiner » (11 sur 17 en base 2015) ; codes SCN stables. Cas : « Aides à l'investissement » devenues « Subventions d'investissement » (D.92) ; « Loyers des terrains et gisements » / « Loyers nets des terres et redevances » (D.45) ; « Impôts directs » / « Impôts courants sur les revenus et le patrimoine » (D.5) | Quelles années se comparent sans rupture | 2 |
+| QC9 | Le libellé « Compte de production » rattaché à l'opération de titres (`actions_opc`, F.5) en base 2015 est-il une erreur de la publication ? | Une ligne, années 2015-2024 | Correction du cache | 3 |
+| QC10 | D.632 (prestations sociales en nature) a-t-il le même contenu en SCN 1993 et en SCN 2008 ? | La CNAM est exclue de D.62 pour cette raison (soins en nature) | Frontière D.62 / D.632 par période | 2 |
+
+## C. Cotisations et prestations sociales (D.61, D.62)
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC11 | Comment l'INS estime-t-il les cotisations sociales imputées (D.612) et leur répartition par secteur ? (A23) | Publiées pour l'économie totale : 680,1 (2015) à 1 692,3 (2023), 7 à 10 % de D.61 ; égales aux prestations directes d'employeur ; répartition par secteur estimée ici par identité comptable (3 à 4 % de D.61 des administrations) ; méthode non trouvée après deux recherches | Statut de la part imputée dans D.61 | 1 |
+| QC12 | La péréquation de la CNRPS (contributions « des affiliés » et des employeurs au titre de la majoration des pensions) est-elle une cotisation effective (D.61) ? | Cotisations seules = 78,5 % des recettes techniques en 2020 ; sans la péréquation D.61 couvert à 91-96 %, avec elle à 101-106 % | D.61 de la CNRPS de 21,5 % en plus ou en moins | 1 |
+| QC13 | Quels régimes autres que CNSS, CNRPS et CNAM (régimes spéciaux, mutuelles, caisses complémentaires, assurances de personnes) entrent dans D.61 et D.62 ? (A23) | INS : assurance sociale des assureurs 204,0 (2015) à 457,7 (2023), assurance directe d'employeur 680,1 à 1 692,3 ; mutuelles et régimes spéciaux non isolables ; les premières lignes du CGA 2021 recoupent | Périmètre de l'écart résiduel de 2,4 % sur D.62 | 2 |
+| QC14 | Les actions sociales et sanitaires de la CNSS (18 à 32 MD par an) et la protection sociale des travailleurs entrent-elles en D.62 ? | Variante large contre stricte : 0,3 à 0,5 point de couverture | Définition de D.62 pour la CNSS | 3 |
+| QC15 | Les dépenses du régime général de la CNRPS sont-elles toutes des prestations en espèces ? | Dépenses totales 5 489,0 (2019), 5 849,3 (2020) ; la part de pensions et d'allocations n'est pas isolée | Couverture de D.62 | 2 |
+| QC16 | Les pénalités comprises dans les produits techniques de la CNSS entrent-elles en D.61 ? | Environ 20 MD en 2017 (note 5 des états financiers) | Majorant de D.61 | 3 |
+| QC17 | Comment s'explique l'écart entre les recettes techniques du ministère et les recettes du régime de la CNRPS ? | +138 à +197 MD en 2016-2020, non décomposé | Choix de la série de référence | 3 |
+| QC18 | Comment l'INS classe-t-il l'assistance sociale en espèces de l'État (programmes sociaux, Amen social, transferts non contributifs) : D.62 ou D.7 ? | Crédits Amen social 2021-2023 en cache, non câblés ; autres prestations sociales en espèces de l'INS : 533,1 (2015) à 690,8 (2023) | Bloc d'environ 5 % de D.62 | 2 |
+
+## D. Fiscalité
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC19 | La TVA des comptes (D.211) est-elle nette des restitutions de crédits, et quel décalage de calendrier ? (A4) | Bouclée à 98-101 % sur 2015-2025, base 1997 à 99 % ; écart maximal +255,3 en 2022 | Part du décalage caisse / droits constatés | 2 |
+| QC20 | Que contient D.212 au-delà des droits de douane du budget ? (A1) | Couverture stable à 80 % (2 293,5 contre 1 849,0 en 2023) | Rattachement de D.212 à ses dispositifs | 1 |
+| QC21 | Comment les « autres impôts indirects » du budget se répartissent-ils entre D.214, D.29 et D.2 ? (A2) | D.2 : couverture de 27 % ; D.214 : 65 % ; instable | Lignes à ajouter | 2 |
+| QC22 | Les impôts courants (D.5) sont-ils en droits constatés ? (A3) | Couverture de 91 à 111 % ; l'écart change de signe | Chiffrage du décalage | 2 |
+
+## E. Revenus de la propriété, subventions, capital
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC23 | Pourquoi la redevance de gazoduc du ministère diffère-t-elle du D.45 de l'administration centrale en 2018 et 2022 ? | Égalité au dixième près neuf années sur onze (2018, 2022 écartés) ; en 2022 l'INS ne reprend ni le réalisé (1 828,7), ni la loi de finances complémentaire (1 527), ni la balance des paiements (1 807,4) | Série D.45 de l'administration centrale | 2 |
+| QC24 | D.45 de l'administration centrale contient-il les « revenus pétroliers » ? | Non, d'après l'égalité ; ces revenus font 150,0 (2015), 609,5 (2017), 922,0 (2022) | Où les ranger (D.45, D.4 ou ailleurs) | 2 |
+| QC25 | Quel est le D.45 des administrations locales, et comment passer des articles budgétaires au D.45 ? | Attendu 246 (2015) puis 84, 93, 103, 114, 97, 110, 151, 163 (2023) : le saut de 2015 est une anomalie à confirmer ; aucune combinaison des candidats de la DGCT ne retrouve 246 | D.45 des collectivités locales | 2 |
+| QC26 | La compensation (D.31) couvre 80 à 121 % de l'attendu : est-ce un décalage de calendrier ? | 11 479,5 contre 11 926,3 en 2023 (96 %) | Rapprochement des subventions | 2 |
+| QC27 | Quelles rubriques du titre II du budget passent en P.51g de l'administration centrale ? | Investissements directs seuls : 54 à 69 % ; avec emprunts extérieurs : 68 à 109 %, instable ; FBCF centrale INS : 4 156 à 5 086 | Composantes de la FBCF de l'État | 2 |
+| QC28 | Les intérêts (D.41) : le reconstruit ne porte que la dette de l'État, quels autres composants ajouter ? | Couverture de 26 % de 22 554,1 ; intérêts versés par les banques (sf crédit : 10 888,0), les ménages (1 419,2) et les sociétés non financières (3 566,1) non reconstruits | Périmètre de D.41 | 2 |
+
+## F. Opérations extérieures
+
+| N° | Question | Mesuré | Ce que la réponse change | Prio |
+|---|---|---|---|---|
+| QC29 | Pourquoi les importations de services dépassent-elles l'attendu (108 à 120 %) ? | Présentation MBP5 puis MBP6 de la balance des paiements ; règles par base pour P.62 et P.72 | Passage de la balance des paiements à P.72 | 2 |
+| QC30 | Pourquoi la rémunération reçue du reste du monde est-elle cinq fois plus faible dans les comptes que dans la balance des paiements ? (A17) | Voir le cahier | Poste D.1 reçu | 3 |
+
+## G. À ne pas poser au comptable (pour mémoire)
+
+- Sens de « CRCD » et « RNSA » dans la demande initiale : introuvables dans le précis, le glossaire, `tunisia-data` et le JORT ; question pour l'auteur.
+- Câblage de la consommation finale (série CNAM en milliers de dinars, registre en MD), `montant_reference` figés sur 2020 : corrections du registre, décision de l'auteur.
+- Accès à l'information auprès de la CNRPS (cotisations et prestations seules 2021-2023) : démarche à décider.
+
+## Où trouver les chiffres
+
+`precis/fr/_dev/qa-annees.csv` (couverture par opération et année), `qa-attendu-decompose.csv`,
+`qa-d61.csv`, `qa-d62.csv`, `qa-d62-fin.csv`, `qa-nomenclatures.csv`, `qa-sources-collectees.csv` ;
+bilan en huit lignes : `uv run python scripts/qa_tout.py --bilan`.
