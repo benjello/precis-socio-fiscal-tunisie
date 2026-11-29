@@ -36,16 +36,22 @@ def main() -> int:
             for a in communes:
                 if (o, a) in an_n and (o, a) in an_a:
                     vn, vo = an_n[(o, a)][0], an_a[(o, a)][0]
+                    # Décision QC4 : seules les années définitives dans LES DEUX bases comptent ; les
+                    # années provisoires d'une base ancienne sont révisées, pas comparables (impôts
+                    # courants 2017 : 7 650,1 imprimé en base 1997, provisoire, contre 8 650,1 en base 2015).
+                    definitif = an_n[(o, a)][1] == "definitif" and an_a[(o, a)][1] == "definitif"
                     if vo:
-                        rows.append([nouv, anc, o, a, round(vn, 1), round(vo, 1), round(vn / vo, 4)])
+                        rows.append([nouv, anc, o, a, round(vn, 1), round(vo, 1), round(vn / vo, 4), "definitif" if definitif else "non définitif"])
     with (FR / "_dev" / "qa-raccord-bases.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["base_recente", "base_ancienne", "operation", "annee", "attendu_recente_MD", "attendu_ancienne_MD", "rapport"])
+        w.writerow(["base_recente", "base_ancienne", "operation", "annee", "attendu_recente_MD", "attendu_ancienne_MD", "rapport", "statut_commun"])
         w.writerows(rows)
 
     def lecture(rs):
         r = [x[6] for x in rs]
         moy, amp = sum(r) / len(r), max(r) - min(r)
+        if len(r) < 3:
+            return ("non testable : moins de trois années définitives communes" + (f" (rapport {moy:.3f})" if len(r) else ""), moy, amp)
         if abs(moy - 1) <= 0.02 and amp <= 0.02:
             return "raccord possible : bases quasi identiques", moy, amp
         if amp <= 0.03:
@@ -60,12 +66,18 @@ def main() -> int:
          "sur les années où les deux bases publient. Montants en millions de dinars courants.", ""]
     resume = []
     for nouv, anc in PAIRES:
-        sel = [x for x in rows if x[0] == nouv and x[1] == anc]
+        tous = [x for x in rows if x[0] == nouv and x[1] == anc]
+        sel = [x for x in tous if x[7] == "definitif"]
+        annees_def = sorted({x[3] for x in sel})
+        annees_all = sorted({x[3] for x in tous})
+        L += [f"## Base {nouv} contre base {anc}", "",
+              f"Années communes : {', '.join(str(a) for a in annees_all)} ; **définitives dans les deux bases : "
+              f"{', '.join(str(a) for a in annees_def) or 'aucune'}**. Le rapport n'est interprété que sur ces dernières ; "
+              f"avec moins de trois années, la stabilité d'un rapport n'est **pas testable**.", ""]
         if not sel:
             continue
-        annees = sorted({x[3] for x in sel})
-        L += [f"## Base {nouv} contre base {anc}, années {annees[0]}-{annees[-1]}", "",
-              "| Opération | " + " | ".join(str(a) for a in annees) + " | Moyenne | Amplitude | Lecture |",
+        annees = annees_def
+        L += ["| Opération | " + " | ".join(str(a) for a in annees) + " | Moyenne | Amplitude | Lecture |",
               "|---|" + "---:|" * len(annees) + "---:|---:|---|"]
         for o in sorted({x[2] for x in sel}):
             rs = [x for x in sel if x[2] == o]

@@ -110,6 +110,8 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   de la CNSS en D.62 ; péréquation CNRPS en D.61 ; pénalités dans les produits techniques CNSS ;
   contenu de D.632 entre SCN 1993 et 2008.
 
+- **Rétropolation (agent, 29/11)** : `qa-retropolation-methodes-2026-11-29.md` (FMI 2017 chap. 5-6, FMI 2001, projet ONU 2018, SCN 2008 § 18, DQAF 2012, ESS 2018, INSEE, ANSD Sénégal, Statistique Canada ; 14 fichiers rangés sous `tunisia-data/data/raw/`). Constats : la rétropolation 2010-2014 de l'INS n'est pas à coefficient constant ; sa méthode n'est décrite nulle part ; aucune rétropolation de l'INS dans l'entrepôt pour D.1, D.5, D.61, D.62 ; pistes : suite du tableau 4.1 d'UNdata (séries 30 et 100, 1997-2008) et CD de la base 1997. Ma première mesure de l'écart entre bases était faussée par les années provisoires : corrigée (C21, E31).
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année
