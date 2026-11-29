@@ -25,7 +25,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_courants | 2/2 | 97 % | 100 % | 99 % | 91 % | 110 % | 104 % | 105 % | 106 % | 96 % | 102 % * | 111 % * |
 | impots_importations | 1/1 | 80 % | 73 % | 78 % | 85 % | 81 % | 82 % | 80 % | 81 % | 81 % | 79 % * | 80 % * |
 | impots_production_importations | 1/1 | 29 % | 29 % | 27 % | 26 % | 27 % | 25 % | 25 % | 27 % | 28 % | 30 % * | 29 % * |
-| interets | 2/2 | — | — | — | 20 % | 19 % | 25 % | 25 % | 26 % | 26 % | — | — |
+| interets | 2/2 | — | — | — | 20 % | 20 % | 25 % | 25 % | 26 % | 26 % | — | — |
 | loyers | 1/1 | 7 % | 40 % | 59 % | 58 % | 35 % | 35 % | 42 % | 62 % | 69 % | 59 % * | 59 % * |
 | prestations_especes | 2/2 | — | — | — | — | 79 % | 80 % | — | — | — | — | — |
 | remuneration_salaries | 5/5 | — | — | — | — | 43 % | 45 % | 43 % | 42 % | 39 % | — | — |
@@ -51,7 +51,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_courants | 9 | 101 % | 19 pts | instable : problème de série ou de base |
 | impots_importations | 9 | 80 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
 | impots_production_importations | 9 | 27 % | 5 pts | stable mais éloignée : écart de périmètre à classer |
-| interets | 6 | 23 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
+| interets | 6 | 23 % | 7 pts | stable mais éloignée : écart de périmètre à classer |
 | loyers | 9 | 45 % | 62 pts | instable : problème de série ou de base |
 | prestations_especes | 2 | 79 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
 | remuneration_salaries | 5 | 42 % | 6 pts | stable mais éloignée : écart de périmètre à classer |

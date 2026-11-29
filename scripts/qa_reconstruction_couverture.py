@@ -42,6 +42,11 @@ RANG1 = {"snf", "sf", "apu", "menages", "rdm"}
 # sur 280 en 2023 (intérêts des APU et des ménages, exportations…) n'ont QUE la ligne 1. Filtrer sur 0
 # seul les retirait de l'attendu. Convention du dépôt : ("0", "1") (couverture_comptes.py).
 SOUS_LIGNES_OPERATION = ("0", "1")
+# La « Correction SIFIM » est une ligne de D.41 : le total imprimé par l'INS des intérêts versés par les
+# administrations (22 462,0 MD en 2023, p. 35) la contient, et emplois = ressources à 0,1 MD près
+# seulement avec elle (agent de lecture, 29/11 ; vérifié sur cnat-secteurs.csv). Elle est donc comptée
+# avec l'opération « interets » dans l'attendu.
+ALIAS_OPERATION = {"correction_sifim": "interets"}
 BASE = "2015"
 
 # Étiquetage grossier de la base d'une série (aspect budgétaire vs comptabilité nationale).
@@ -157,7 +162,7 @@ def attendu_par_operation(an_cible: int):
     att = defaultdict(lambda: {"emplois": 0.0, "ressources": 0.0, "code": "", "lib": ""})
     for l in cache:
         if l["secteur"] in RANG1 and l["code_scn2008"]:
-            o = l["operation"]
+            o = ALIAS_OPERATION.get(l["operation"], l["operation"])
             att[o][l["cote"]] += float(l["valeur"])
             att[o]["code"] = l["code_scn2008"]
             att[o]["lib"] = att[o]["lib"] or l["libelle_ins"]

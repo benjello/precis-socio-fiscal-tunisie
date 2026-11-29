@@ -18,7 +18,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from qa_reconstruction_couverture import SOUS_LIGNES_OPERATION, RANG1, charger_annuel, fr
+from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, RANG1, charger_annuel, fr
 
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "precis" / "_seriescache"
@@ -45,7 +45,7 @@ def attendu_toutes_annees(base: str = "2015"):
         a = int(l["annee"])
         if l["edition"] != ed[a]:
             continue
-        acc[(l["operation"], a)][l["cote"]] += float(l[colv])
+        acc[(ALIAS_OPERATION.get(l["operation"], l["operation"]), a)][l["cote"]] += float(l[colv])
         stat[a] = l["statut_annee"]
     out = {}
     for (o, a), d in acc.items():

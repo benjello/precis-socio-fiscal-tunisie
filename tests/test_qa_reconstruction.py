@@ -95,3 +95,11 @@ def test_series_speciales_reproduisent_le_registre():
         s = qc.charger_annuel(serie, colonne)
         assert s, (serie, colonne)
         assert any(abs(v - fige) <= 0.05 for v in s.values()), (serie, fige)
+
+
+def test_attendu_d41_inclut_la_correction_sifim():
+    """Total imprimé par l'INS (p. 35, éd. 2021-2025) : 22 462,0 MD en 2023, emplois = ressources."""
+    import qa_reconstruction_couverture as qc
+    i = qc.attendu_par_operation(2023)["interets"]
+    assert abs(i["emplois"] - 22462.0) < 0.1
+    assert abs(i["emplois"] - i["ressources"]) < 0.1

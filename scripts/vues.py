@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 from engendrer_plans import construire_selecteur
-from qa_reconstruction_couverture import SOUS_LIGNES_OPERATION, charger_annuel
+from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_annuel
 
 RACINE = Path(__file__).resolve().parent.parent
 FR = RACINE / "precis" / "fr"
@@ -80,7 +80,7 @@ def main() -> int:
     att = defaultdict(lambda: {"emplois": 0.0, "ressources": 0.0, "lib": "", "code": "", "compte": ""})
     for l in lig:
         if l["secteur"] in RANG1 and l["code_scn2008"]:
-            o = l["operation"]
+            o = ALIAS_OPERATION.get(l["operation"], l["operation"])
             att[o][l["cote"]] += float(l["valeur"])
             att[o]["lib"] = att[o]["lib"] or l["libelle_ins"]
             att[o]["code"] = l["code_scn2008"]

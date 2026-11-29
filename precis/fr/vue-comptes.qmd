@@ -25,13 +25,13 @@ attendu INS **126 610,6 MD** · reconstruit **2 576,2 MD** (2/2 sections chiffr�
 
 ### D.1 · Rémunération des salariés
 
-attendu INS **66 291,3 MD** · reconstruit **25 767,8 MD** (5/5 sections chiffrées, dont 1 figée sur une année antérieure) · couverture **39 %**
+attendu INS **66 291,3 MD** · reconstruit **25 995,7 MD** (5/5 sections chiffrées) · couverture **39 %**
 
 - [sec-ri-reperes-budgetaires](remunerations_publiques/_regime_indiciaire.html#sec-ri-reperes-budgetaires) · remunerations_publiques · apu_centrale → menages · 21 696,6 MD (2023) · source minfin-repartition-depenses-xls
 - [sec-echanges-d1-recue](echanges/index.html#sec-echanges-d1-recue) · echanges · rdm → menages · 1 265,6 MD (2023) · source bct-balance-paiements
 - [sec-echanges-d1-versee](echanges/index.html#sec-echanges-d1-versee) · echanges · snf;sf;apu_centrale → rdm · 53,8 MD (2023) · source bct-balance-paiements
 - [sec-fl-budg-comptes-remunerations](finances_locales/_budgets.html#sec-fl-budg-comptes-remunerations) · finances_locales · apu_locale → menages · 689,4 MD (2023) · source dgct-donnees-ouvertes
-- [sec-ep-comptes](entreprises_publiques/_emploi_comptes.html#sec-ep-comptes) · entreprises_publiques · snf → menages · 2 062,4 MD (figé) · source minfin-ep-2022;minfin-ep-2024;minfin-ep-2025
+- [sec-ep-comptes](entreprises_publiques/_emploi_comptes.html#sec-ep-comptes) · entreprises_publiques · snf → menages · 2 290,3 MD (2023) · source minfin-ep-2022;minfin-ep-2024;minfin-ep-2025
 
 ### D.29 · Autres Impôts sur la production
 
@@ -68,22 +68,22 @@ attendu INS **5 621,2 MD** · reconstruit **3 809,4 MD** (1/1 section chiffrée)
 
 ### D.31 · Subventions sur les produits
 
-attendu INS **-11 926,3 MD** · reconstruit **-4 486,0 MD** (1/1 section chiffrée, dont 1 figée sur une année antérieure) · couverture **38 %**
+attendu INS **-11 926,3 MD** · reconstruit **-11 479,5 MD** (1/1 section chiffrée) · couverture **96 %**
 
-- [sec-compensation-longue-periode](compensation/_depense.html#sec-compensation-longue-periode) · compensation · apu_centrale → snf;menages · -4 486,0 MD (figé) · source bct-ra-1965
+- [sec-compensation-longue-periode](compensation/_depense.html#sec-compensation-longue-periode) · compensation · apu_centrale → snf;menages · -11 479,5 MD (2023) · source bct-ra-1965
 
-### D.41 · Intérêts
+### D.41 · Correction SIFIM
 
-attendu INS **22 554,1 MD** · reconstruit **5 856,1 MD** (2/2 sections chiffrées) · couverture **26 %**
+attendu INS **22 462,0 MD** · reconstruit **5 856,1 MD** (2/2 sections chiffrées) · couverture **26 %**
 
 - [sec-dette-service](annexe-dette-publique.html#sec-dette-service) · annexe-dette-publique · apu_centrale → sf;rdm;menages · 5 830,5 MD (2023) · source minfin-service-dette-xls
 - [sec-fl-budg-comptes-interets](finances_locales/_budgets.html#sec-fl-budg-comptes-interets) · finances_locales · apu_locale → sf · 25,6 MD (2023) · source dgct-donnees-ouvertes
 
 ### D.45 · Loyers nets des terres et redevances
 
-attendu INS **2 990,4 MD** · reconstruit **332,2 MD** (1/1 section chiffrée, dont 1 figée sur une année antérieure) · couverture **11 %**
+attendu INS **2 990,4 MD** · reconstruit **2 064,6 MD** (1/1 section chiffrée) · couverture **69 %**
 
-- [sec-echanges-redevance-gaz](echanges/index.html#sec-echanges-redevance-gaz) · echanges · rdm → apu_centrale · 332,2 MD (figé) · source minfin-recettes-non-fiscales-xls
+- [sec-echanges-redevance-gaz](echanges/index.html#sec-echanges-redevance-gaz) · echanges · rdm → apu_centrale · 2 064,6 MD (2023) · source minfin-recettes-non-fiscales-xls
 
 ## Compte de distribution secondaire du revenu
 
