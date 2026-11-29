@@ -66,7 +66,7 @@ Un compte ne s'équilibre pas déjà : il est **construit** pour que ses deux co
 | **Emplois** — ce qui est versé (gauche) | **Ressources** — ce qui est reçu (droite) |
 |---|---|
 | | *solde du compte précédent, reporté* |
-| les opérations versées (impôts acquittés, cotisations payées, prestations servies…) | les opérations reçues (impôts encaïssés, cotisations perçues, prestations touchées…) |
+| les opérations versées (impôts acquittés, cotisations payées, prestations servies…) | les opérations reçues (impôts encaissés, cotisations perçues, prestations touchées…) |
 | **= solde du compte** (le chiffre qui égalise les deux colonnes) | |
 | **Total** | **Total** (identique) |
 
@@ -76,7 +76,7 @@ Ainsi la valeur ajoutée du compte de production (son solde) devient la ressourc
 
 ## La séquence des comptes {#sec-cn-sequence}
 
-La forme d'un compte connue, la comptabilité nationale enchaîne ces T pour raconter la **vie de la valeur**, étape par étape, comme un récit en plusieurs chapitres. Chaque chapitre est un compte, et chaque compte répond à une question simple : d'où vient le revenu, qui le reçoit, qu'en fait-il ? Chaque compte se referme sur un **solde**, reporté en tête du compte suivant ; c'est ce chaînage, et non les chiffres pris un à un, qui fait la cohérence de l'ensemble.
+La forme d'un compte connue, la comptabilité nationale enchaîne ces T en suivant la valeur étape par étape. Chaque étape est un compte, et chaque compte répond à une question simple : d'où vient le revenu, qui le reçoit, qu'en fait-il ? Chaque compte se referme sur un **solde**, reporté en tête du compte suivant ; c'est ce chaînage, et non les chiffres pris un à un, qui fait la cohérence de l'ensemble.
 
 Les comptes de la nation ne sont donc pas un stock d'agrégats juxtaposés, mais « une séquence de six comptes courants et de deux comptes d'accumulation » [@ins-scnt97-presentation, p. 13]. Chaque compte est fermé par un solde : « le solde d'un compte est reporté dans le compte suivant et assure l'articulation de la séquence » [@ins-scnt97-presentation, p. 4]. Chaque solde peut être calculé **brut** ou **net**, selon qu'on déduit ou non la consommation de capital fixe, c'est-à-dire les amortissements [@ins-scnt97-presentation, p. 16].
 
