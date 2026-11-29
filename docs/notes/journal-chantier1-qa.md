@@ -1,0 +1,62 @@
+# Journal de décisions — Chantier 1 (QA reconstruction comptable)
+
+> But du fichier : garder trace des choix faits en autonomie pendant une session longue, pour
+> pouvoir **rembobiner**. Chaque décision porte sa justification et l'alternative écartée.
+> Branche de travail : `integration/option-d` dans le worktree `precis-wt-integration`.
+> Tous les ajouts sont **additifs** (fichiers neufs) ; aucun fichier de lecture ni du fil non
+> committé n'est modifié. Le précis *lu* reste intact.
+
+## Décisions
+
+**D1 — « reconstruit » = série résolue à l'année de l'attendu, pas le `montant_reference` figé.**
+La vue de couverture (`vues.py`) somme des `montant_reference` mis en cache. On a montré qu'ils
+sont périmés. Décision : la sonde QA recalcule le reconstruit en résolvant chaque ligne sur SA
+série à l'année de l'attendu INS (2023). *Alternative écartée* : garder le figé et déclarer « ne
+boucle pas » — ce serait mentir sur la nature de l'écart (millésime, pas manque).
+
+**D2 — ne modifier ni `postes-comptables.csv` ni `vues.py`.** Ce sont du travail non committé
+d'un autre fil et ils relèvent d'une revue de l'auteur. La sonde **diagnostique**, elle ne
+corrige pas. *Alternative écartée* : réaligner le registre tout de suite — rejeté (isolation,
+réversibilité, revue humaine due).
+
+**D3 — page dev hors menu.** `dev-qa-tva.qmd` et `dev-qa-couverture.qmd` ne sont reliées à aucun
+`_quarto`/menu. Masquage propre repoussé au Chantier 2 (décision Q9 de la note de plan).
+
+**D4 — tenir deux axes de « nature de l'écart » séparés : MILLÉSIME et BASE.** Le millésime
+(figé sur une vieille année) est réalignable ; la base (budgétaire/caisse vs comptabilité
+nationale INS) ne l'est pas et se documente. Les confondre donnerait de fausses conclusions.
+*Choix fait car l'auteur a demandé de « garder un œil sur l'aspect budgétaire ».*
+
+**D5 — commits multiples, staging sélectif.** Sur consigne explicite de l'auteur (« multiplie
+les commits »), on commite par incréments, en ne stageant QUE les fichiers neufs de la sonde,
+jamais les `M`/`??` de l'autre fil. Rembobinage = `git revert`/`reset` des commits ciblés.
+
+## Constats chiffrés (vérifiés par le calcul)
+
+- **TVA (D.211), 2023** : attendu INS 10 404,7 MD ; reconstruit aligné 10 464,0 MD ; écart
+  irréductible **−59,3 MD (−0,6 %)** = base compta-nat vs budgétaire. **Les comptes se bouclent.**
+  Le « 69 % » était un `montant_reference` figé sur **2020** (7 200,9).
+- **Défaut systémique** : **12 des 31 lignes chiffrées** du registre figent la valeur 2020.
+  Réalignées à 2023, les couvertures affichées par `vue-comptes.qmd` changent fortement :
+  TVA 69→101 %, D.5 72→96 %, D.2 18→28 %, D.212 54→81 %, D.214 51→68 %, D.41 25→38 %,
+  D.1 35→39 %, P.51g 31→39 %. (D.61/D.62 : réalignement partiel, autres lignes non résolues.)
+- **18 lignes « non résolu »** (colonne à sélecteur `|` ou série sans axe annuel simple) : la
+  sonde ne tranche pas leur millésime — honnêteté, pas bug.
+
+## Reports / à trancher par l'auteur (backlog)
+
+1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année
+   de l'attendu, soit réaligner les `montant_reference` du registre. Préférence de l'analyste :
+   **calcul à l'année** (un `montant_reference` restera toujours une photo qui vieillit).
+2. **Vérifier les 18 lignes non résolues** : certaines cachent peut-être un millésime périmé
+   derrière un sélecteur de colonne.
+3. **Base budgétaire** : documenter, dispositif par dispositif, l'écart irréductible caisse vs
+   droits constatés (fait pour la TVA ; à étendre).
+4. **Ne pas surconclure** : TVA = cas le plus propre. Le bouclage n'est pas prouvé sur les
+   comptes sales (cotisations D.61, prestations D.62) au mapping multi-lignes.
+
+## Livrables (fichiers neufs)
+
+- `scripts/qa_reconstruction_tva.py` → `precis/fr/dev-qa-tva.qmd` (+ `.html`), `_dev/qa-tva.csv`.
+- `scripts/qa_reconstruction_couverture.py` → `precis/fr/dev-qa-couverture.qmd` (+ `.html`),
+  `_dev/qa-couverture-lignes.csv`, `_dev/qa-couverture-operations.csv`.
