@@ -30,3 +30,13 @@ def test_solde_boucle_sur_toutes_les_annees():
                   - _f(dep[a]["total_hors_dette_MDT"]) - _f(dette[a]["interets_MDT"])
                   - _f(solde[a]["deficit_MDT"]))
         assert abs(residu) <= 1.0, f"{a} : résidu {residu:.1f} MD"
+
+
+def test_recettes_realisees_vote_realise_egales_recettes_totales():
+    """Le réalisé de `budget-recettes-vote-realise` reprend `budget-recettes-totales`."""
+    tot = _lire("budget-recettes-totales")
+    with (CACHE / "budget-recettes-vote-realise.csv").open(encoding="utf-8") as f:
+        lignes = [r for r in csv.DictReader(f) if r["etat"] == "realise"]
+    assert len(lignes) >= 14
+    for r in lignes:
+        assert abs(float(r["recettes_totales_MDT"]) - float(tot[r["annee"]]["recettes_totales_MDT"])) <= 0.2, r["annee"]

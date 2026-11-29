@@ -30,7 +30,7 @@ crossref:
      #fig-bud-pib, #sec-bud-recettes, #fig-bud-recettes, #sec-bud-bouclage, #tbl-bud-confisques, #sec-bud-pivot-1986, #sec-bud-sources, #sec-bud-lire,
      #sec-bud-desagregation, #fig-bud-desag-budgetaire, #fig-bud-dispositifs, #tbl-bud-correspondance,
      #fig-bud-desag-comptanat, #sec-bud-solde, #fig-bud-solde, #fig-bud-service-dette,
-     #sec-bud-execution, #fig-bud-execution, #fig-bud-recettes-totales,
+     #sec-bud-execution, #fig-bud-execution, #sec-bud-recettes-execution, #tbl-bud-recettes-execution, #fig-bud-recettes-totales,
      #sec-bud-missions, #fig-bud-missions, #fig-bud-chapitres, #fig-bud-missions-execute. -->
 
 ## Pourquoi cette annexe {#sec-bud-pourquoi}
@@ -453,6 +453,29 @@ figtools.figure_tabs(
         "quand elles existent, sont dans l'onglet des données."),
 )
 ```
+
+### Les recettes : le voté et le réalisé {#sec-bud-recettes-execution}
+
+Le même classeur du ministère des Finances donne les recettes sous trois états : la loi de finances initiale (LF), la loi de finances complémentaire (LFC) quand il y en a une, et le réalisé [@minfin-recettes-non-fiscales-xls]. Les recettes réalisées s'écartent du voté dans les deux sens. Le total est en deçà de la LF de 6 % en 2015, 2016 et 2023, de 15 % en 2020 (année de la LFC de crise), et au-dessus de 5 à 6 % en 2018, 2019 et 2022. Les recettes fiscales se tiennent à moins de 10 % du voté hors 2020. Les recettes non fiscales s'écartent bien davantage, jusqu'à +58 % en 2022 : elles comprennent les dons extérieurs, la privatisation et les revenus confisqués, dont le montant dépend d'opérations ponctuelles.
+
+| Année | LF (voté) | LFC (rectifié) | Réalisé | Réalisé − LF (%) | Fiscales − LF (%) | Non fiscales − LF (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2014 | 20 287 | 20 331 | 20 360 | +0,4 | +4,3 | -29,4 |
+| 2015 | 21 595 | 21 152 | 20 186 | -6,5 | -6,4 | -7,6 |
+| 2016 | 22 656 | 21 461 | 21 245 | -6,2 | -9,2 | +23,7 |
+| 2017 | 23 820 | 24 125 | 23 891 | +0,3 | -2,0 | +23,2 |
+| 2018 | 26 415 | — | 27 942 | +5,8 | +4,3 | +17,3 |
+| 2019 | 30 719 | 33 009 | 32 367 | +5,4 | +6,7 | -4,8 |
+| 2020 | 35 979 | 30 400 | 30 653 | -14,8 | -14,5 | -16,9 |
+| 2021 | 33 209 | 34 599 | 33 765 | +1,7 | +1,9 | -0,7 |
+| 2022 | 38 768 | 41 280 | 41 244 | +6,4 | +1,0 | +57,6 |
+| 2023 | 46 624 | 45 560 | 43 496 | -6,7 | -6,2 | -10,3 |
+| 2024 | 49 360 | — | 47 314 | -4,1 | -5,3 | +5,3 |
+| 2025 | 50 228 | — | 49 908 | -0,6 | -1,1 | +3,6 |
+
+: Recettes totales de l'État, voté et réalisé, 2014-2025 (millions de dinars courants) {#tbl-bud-recettes-execution}
+
+Lecture : l'écart est le réalisé rapporté à la LF. Les colonnes LF et LFC précèdent leur année dans le classeur ; la LF de 2026 (52 760 MD) n'a pas encore de réalisé. Aucune LFC n'existe dans la série pour 2018, 2024 et 2025. Série : `budget-recettes-vote-realise`.
 
 ## Le solde, la dette et son service {#sec-bud-solde}
 
