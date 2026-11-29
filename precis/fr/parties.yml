@@ -14,7 +14,7 @@
 vues:
   - {id: plan-comptes, onglet: "Par les comptes (structure de l'ouvrage)"}
   - {id: plan-thematique, onglet: "Par thème (aide à la lecture)"}
-  - {id: vue-comptes, onglet: "Sommaire par les comptes · couverture"}
+  - {id: vue-comptes, onglet: "Vue par opération · couverture"}
 
 plans:
   # ------------------------------------------------------------------ Plan A

@@ -114,7 +114,7 @@ def main() -> int:
 
     out = []
     out.append("---")
-    out.append('title: "Le sommaire par les comptes"')
+    out.append('title: "La vue par opération des comptes"')
     out.append('subtitle: "Chaque opération : l\'attendu de l\'INS, ce que l\'ouvrage reconstruit, la couverture"')
     out.append("format:")
     out.append("  html:")
