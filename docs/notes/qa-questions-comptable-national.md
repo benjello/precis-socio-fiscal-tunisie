@@ -13,7 +13,8 @@ sauf mention. Priorité : 1 = bloque la reconstruction, 2 = change un chiffre, 3
 |---|---|
 | **Tranchée par la norme** (SCN 2008, texte local `tunisia-data/data/raw/normes/SNA2008FR.pdf`) | QC18 : l'assistance sociale en espèces est une prestation d'assistance sociale, donc dans D.62 (§ 8.110) |
 | **En cours : agents de collecte** (réponse par les normes et la pratique de l'INS, notes `qa-reponses-*-2026-11-29.md`) | QC3, QC10, QC11, QC12, QC14, QC16 (cotisations) ; QC3, QC23, QC24, QC28, QC29 (propriété, extérieur) ; QC1, QC2, QC8, QC9, QC31 (lecture des PDF de l'INS) ; QC19 à QC22, QC26 (impôts, compensation) |
-| **À l'auteur** (décision de méthode ou lecture d'une pièce déjà rassemblée) | QC4, QC6, QC13, QC15, QC27 |
+| **Tranchée par l'auteur** | QC4 : verdict sur les années définitives seulement, les autres affichées avec une étoile (29/11) |
+| **À l'auteur** (décision de méthode ou lecture d'une pièce déjà rassemblée) | QC6, QC13, QC15, QC27 |
 | **Au comptable ou à l'INS seulement** (information interne que ni les normes ni les publications ne donnent) | QC5, QC7, QC17, QC25, QC30 ; plus, après le retour des agents, les questions qu'ils n'auront pas pu trancher |
 
 Règle : une question quitte cette liste quand une norme ou une publication la tranche, avec la citation
@@ -26,7 +27,7 @@ dans la note de l'agent. Ce qui reste à la fin va au comptable, groupé par th�
 | QC1 | Une opération est-elle bien la somme des secteurs de premier rang (`snf`, `sf`, `apu`, `menages`, `rdm`), côté dominant ? (A22) | Reproduit à 0,00 MD le pipeline `reconstruire_comptes.py` pour la TVA 2015-2023 | Valide la comparaison pour toutes les opérations | 1 |
 | QC2 | La ligne `sous_ligne` 1 de l'INS est-elle une ligne d'opération, ou un « dont » ? | 49 cases sur 280 en 2023 n'ont que la ligne 1 (intérêts des administrations et des ménages, exportations) ; jamais les deux lignes pour une même case ; intérêts : emplois 22 554,1 contre ressources 22 461 | Si « dont », l'attendu D.41, P.61, P.62 est faux | 1 |
 | QC3 | La « Correction SIFIM » (−92,1 en 2023 pour les administrations) s'ajoute-t-elle aux intérêts D.41 ? | Opération distincte dans le cache, non ajoutée | Attendu D.41 : 22 554,1 ou 22 462,0 | 2 |
-| QC4 | Les années provisoires entrent-elles dans le verdict ? (A26) | Mesuré : une année définitive ne bouge plus ; révisions maximales sur S13 : D.62 12,9 % puis 7,2 %, D.61 8,1 % puis 3,9 %, TVA, D.5, D.1, FBCF au plus 2,7 % | Seuil d'âge d'une année pour conclure | 2 |
+| QC4 | ~~Les années provisoires entrent-elles dans le verdict ?~~ **Tranchée par l'auteur le 29/11 : non, années définitives seulement.** (A26) | Mesuré : une année définitive ne bouge plus ; révisions maximales sur S13 : D.62 12,9 % puis 7,2 %, D.61 8,1 % puis 3,9 %, TVA, D.5, D.1, FBCF au plus 2,7 % | Seuil d'âge d'une année pour conclure | 2 |
 | QC5 | Quelle est la source de la révision de S1314 en 2022-2023 dans l'édition 2020-2024 ? | Les plus fortes révisions de D.61 et D.62 sont toutes dans les comptes de la sécurité sociale, avec les mêmes libellés | Savoir si c'est une révision ou une rupture | 2 |
 | QC6 | Les bases 2015, 1997 et 1983 se raccordent-elles, et avec quel coefficient ? (A25) | Aucun raccord fait ; recouvrement 2015-2017 des bases 2015 et 1997 non comparé | Séries longues reconstruites | 3 |
 | QC7 | L'INS a-t-il publié les comptes des secteurs 2016-2018 en base 1997 ? | Éditions 2014-2018, 2015-2019 et 2016-2020 de la base 1997 absentes en PDF sur ins.tn (catalogue, requêtes directes, archive Wayback) | Années 2016-2018 en base 1997 | 3 |

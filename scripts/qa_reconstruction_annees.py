@@ -54,8 +54,11 @@ def attendu_toutes_annees(base: str = "2015"):
     return out, sorted(ed)
 
 
-def classe(pivot, annees, o):
-    cs = [pivot[(o, a)] for a in annees if (o, a) in pivot]
+def classe(pivot, annees, o, statuts=None):
+    """Classement sur les années DÉFINITIVES seulement (décision de l'auteur, 29/11 : les années
+    provisoires et semi-définitives sont affichées, jamais comptées dans le verdict). Sans `statuts`,
+    toutes les années sont prises."""
+    cs = [pivot[(o, a)] for a in annees if (o, a) in pivot and (statuts is None or statuts.get(a) == "definitif")]
     if not cs:
         return None
     moy, ecart = sum(cs) / len(cs), max(cs) - min(cs)
@@ -70,7 +73,7 @@ def classe(pivot, annees, o):
 
 def analyser(base, ops, series_par_op):
     att, annees = attendu_toutes_annees(base)
-    res, pivot = [], {}
+    res, pivot, statuts = [], {}, {}
     for o, series in series_par_op.items():
         for a in annees:
             if (o, a) not in att or not series:
@@ -85,7 +88,8 @@ def analyser(base, ops, series_par_op):
                         round(cov, 1) if cov is not None else "", statut])
             if complet and cov is not None:
                 pivot[(o, a)] = cov
-    return res, pivot, annees
+                statuts[a] = statut
+    return res, pivot, annees, statuts
 
 
 def main() -> int:
@@ -115,28 +119,30 @@ def main() -> int:
          "de l'opération existent cette année-là ; un tiret signale une année non reconstruite. Montants en "
          "dinars courants ; les bases ne sont **pas** raccordées entre elles. Une couverture stable proche de "
          "100 % désigne une bonne source ; stable mais éloignée, un écart de périmètre ; qui bouge, un "
-         "problème de série. Choix commentés : `docs/notes/qa-choix-pour-le-comptable-national.md`.", ""]
+         "problème de série. Une étoile (*) marque une année non définitive de l'INS (semi-définitive ou provisoire) : "
+         "elle est affichée mais **exclue du classement** (révisions mesurées sur les administrations publiques, base 2015 : "
+         "jusqu'à 13 % pour D.62 et 8 % pour D.61 d'une édition à l'autre ; au plus 2,7 % pour la TVA, D.5, D.1 et la FBCF). Choix commentés : `docs/notes/qa-choix-pour-le-comptable-national.md`.", ""]
     for base in ("2015", "1997", "1983"):
-        res, pivot, annees = analyser(base, ops, series_par_op)
+        res, pivot, annees, statuts = analyser(base, ops, series_par_op)
         tout += res
         L += [f"## Base {base}, années {annees[0]}-{annees[-1]}", ""]
         L.append("| Opération | Lignes résolubles | " + " | ".join(str(a) for a in annees) + " |")
         L.append("|---|---:|" + "---:|" * len(annees))
         for o in sorted(ops):
-            cells = [f"{pivot[(o, a)]:.0f} %" if (o, a) in pivot else "—" for a in annees]
+            cells = [(f"{pivot[(o, a)]:.0f} %" + ("" if statuts.get(a) == "definitif" else " *")) if (o, a) in pivot else "—" for a in annees]
             if any(c != "—" for c in cells):
                 n, tot = resolubles[o]
                 L.append(f"| {o} | {n}/{tot} | " + " | ".join(cells) + " |")
         L += ["", f"### Lecture automatique, base {base}", "",
               "| Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |", "|---|---:|---:|---:|---|"]
         for o in sorted(ops):
-            c = classe(pivot, annees, o)
+            c = classe(pivot, annees, o, statuts)
             if c:
                 L.append(f"| {o} | {c[3]} | {c[1]:.0f} % | {c[2]:.0f} pts | {c[0]} |")
         L.append("")
         print(f"== base {base} : {len(pivot)} cellules complètes, {annees[0]}-{annees[-1]}")
         for o in sorted(ops):
-            c = classe(pivot, annees, o)
+            c = classe(pivot, annees, o, statuts)
             if c:
                 cs = " ".join(f"{pivot[(o, a)]:.0f}" if (o, a) in pivot else "-" for a in annees)
                 print(f"  {o:32s} {c[0][:22]:22s} moy {c[1]:4.0f}  amp {c[2]:3.0f} | {cs}")

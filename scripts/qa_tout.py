@@ -48,14 +48,15 @@ def classe(cs):
 
 
 def bilan() -> list[str]:
-    an = [r for r in lire("qa-annees.csv") if r["base"] == "2015" and r["etat"] == "complet" and r["couverture_pct"]]
+    an = [r for r in lire("qa-annees.csv") if r["base"] == "2015" and r["etat"] == "complet" and r["couverture_pct"]
+          and r["statut_annee_INS"] == "definitif"]
     par = defaultdict(list)
     for r in an:
         par[r["operation"]].append(float(r["couverture_pct"]))
     cl = defaultdict(list)
     for o, cs in sorted(par.items()):
         cl[classe(cs)].append(f"{o} {sum(cs)/len(cs):.0f} %")
-    lignes = [f"Base 2015, {len(an)} cellules complètes, {len(par)} opérations reconstruites."]
+    lignes = [f"Base 2015, {len(an)} cellules complètes sur années définitives, {len(par)} opérations reconstruites (années non définitives exclues du verdict)."]
     for k in ("bouclée", "stable", "instable", "anomalie"):
         if cl[k]:
             lignes.append(f"- {k} : " + " ; ".join(cl[k]))
