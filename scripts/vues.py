@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 from engendrer_plans import construire_selecteur
-from qa_reconstruction_couverture import charger_annuel
+from qa_reconstruction_couverture import SOUS_LIGNES_OPERATION, charger_annuel
 
 RACINE = Path(__file__).resolve().parent.parent
 FR = RACINE / "precis" / "fr"
@@ -74,7 +74,7 @@ def main() -> int:
     defin = [l for l in cache if l["statut_annee"] == "definitif"]
     ed = max(l["edition"] for l in defin)
     an = max(int(l["annee"]) for l in defin if l["edition"] == ed)
-    lig = [l for l in cache if l["edition"] == ed and int(l["annee"]) == an and l["sous_ligne"] == "0"]
+    lig = [l for l in cache if l["edition"] == ed and int(l["annee"]) == an and l["sous_ligne"] in SOUS_LIGNES_OPERATION]
 
     # Attendu INS par opération : secteurs de premier rang, côté dominant.
     att = defaultdict(lambda: {"emplois": 0.0, "ressources": 0.0, "lib": "", "code": "", "compte": ""})

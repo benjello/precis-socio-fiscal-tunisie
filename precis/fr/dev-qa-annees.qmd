@@ -17,16 +17,19 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | consommation_finale | 1/1 | 2217 % | 1733 % | 1547 % | 2122 % | 1807 % | 1832 % | 1538 % | — | — | — | — |
 | consommation_intermediaire | 2/2 | 2 % | 2 % | 2 % | 2 % | 2 % | 3 % | 2 % | 2 % | 2 % | — | — |
 | cotisations_sociales | 2/3 | — | — | — | — | 65 % | 65 % | — | — | — | — | — |
+| exportations_biens | 1/1 | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 99 % | 101 % | 100 % | — |
+| exportations_services | 1/1 | 97 % | 96 % | 98 % | 98 % | 104 % | 95 % | 101 % | 105 % | 101 % | 105 % | — |
 | fbcf | 1/1 | 25 % | 28 % | 28 % | 27 % | 26 % | 38 % | 42 % | 36 % | 39 % | 41 % | 37 % |
 | importations_biens | 1/1 | 97 % | 96 % | 97 % | 98 % | 98 % | 98 % | 98 % | — | 99 % | 99 % | — |
 | importations_services | 1/1 | 120 % | 120 % | 119 % | 116 % | 108 % | 111 % | 107 % | 110 % | 109 % | 113 % | — |
 | impots_courants | 2/2 | 97 % | 100 % | 99 % | 91 % | 110 % | 104 % | 105 % | 106 % | 96 % | 102 % | 111 % |
 | impots_importations | 1/1 | 80 % | 73 % | 78 % | 85 % | 81 % | 82 % | 80 % | 81 % | 81 % | 79 % | 80 % |
 | impots_production_importations | 1/1 | 29 % | 29 % | 27 % | 26 % | 27 % | 25 % | 25 % | 27 % | 28 % | 30 % | 29 % |
-| interets | 2/2 | — | — | — | 27 % | 28 % | 40 % | 38 % | 40 % | 38 % | — | — |
+| interets | 2/2 | — | — | — | 20 % | 19 % | 25 % | 25 % | 26 % | 26 % | — | — |
 | prestations_especes | 2/2 | — | — | — | — | 79 % | 80 % | — | — | — | — | — |
 | remuneration_salaries | 4/5 | — | — | — | — | 39 % | 41 % | 39 % | 38 % | 36 % | — | — |
-| transferts_courants_divers | 1/1 | — | — | — | — | 56 % | 70 % | 80 % | 76 % | 71 % | 80 % | — |
+| transferts_courants_divers | 1/1 | — | — | — | — | 43 % | 52 % | 65 % | 62 % | 57 % | 61 % | — |
+| transferts_entre_administrations | 1/1 | — | — | — | 20 % | 21 % | 22 % | 9 % | 11 % | 10 % | — | — |
 | tva | 1/1 | 101 % | 100 % | 99 % | 99 % | 98 % | 100 % | 100 % | 98 % | 101 % | 99 % | 100 % |
 
 ### Lecture automatique, base 2015
@@ -38,16 +41,19 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | consommation_finale | 7 | 1828 % | 679 pts | anomalie d'unité ou de périmètre |
 | consommation_intermediaire | 9 | 2 % | 1 pts | anomalie d'unité ou de périmètre |
 | cotisations_sociales | 2 | 65 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
+| exportations_biens | 10 | 100 % | 1 pts | bouclée : source à garder |
+| exportations_services | 10 | 100 % | 10 pts | stable mais éloignée : écart de périmètre à classer |
 | fbcf | 11 | 33 % | 16 pts | instable : problème de série ou de base |
 | importations_biens | 9 | 98 % | 3 pts | bouclée : source à garder |
 | importations_services | 10 | 113 % | 13 pts | instable : problème de série ou de base |
 | impots_courants | 11 | 102 % | 20 pts | instable : problème de série ou de base |
 | impots_importations | 11 | 80 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
 | impots_production_importations | 11 | 27 % | 5 pts | stable mais éloignée : écart de périmètre à classer |
-| interets | 6 | 35 % | 13 pts | instable : problème de série ou de base |
+| interets | 6 | 23 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
 | prestations_especes | 2 | 79 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
 | remuneration_salaries | 5 | 38 % | 5 pts | stable mais éloignée : écart de périmètre à classer |
-| transferts_courants_divers | 6 | 72 % | 25 pts | instable : problème de série ou de base |
+| transferts_courants_divers | 6 | 57 % | 23 pts | instable : problème de série ou de base |
+| transferts_entre_administrations | 6 | 16 % | 13 pts | instable : problème de série ou de base |
 | tva | 11 | 99 % | 3 pts | bouclée : source à garder |
 
 ## Base 1997, années 2005-2017
@@ -57,6 +63,8 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | autres_impots_produits | 1/1 | 65 % | 70 % | 70 % | 64 % | 65 % | 62 % | 61 % | 61 % | 58 % | 59 % | 59 % | 61 % | 63 % |
 | consommation_finale | 1/1 | — | — | — | — | — | — | 2373 % | 2667 % | 2682 % | 2488 % | 2296 % | 1794 % | 1603 % |
 | consommation_intermediaire | 2/2 | — | — | — | — | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % |
+| exportations_biens | 1/1 | 100 % | 100 % | 100 % | — | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % |
+| exportations_services | 1/1 | 98 % | 98 % | 98 % | — | 101 % | 101 % | 99 % | 99 % | 102 % | 104 % | 106 % | 104 % | 102 % |
 | fbcf | 1/1 | 28 % | 26 % | 24 % | — | 28 % | 28 % | 34 % | 30 % | 27 % | 29 % | 29 % | 31 % | 32 % |
 | importations_biens | 1/1 | 99 % | 100 % | 100 % | — | 99 % | 99 % | 100 % | 100 % | 100 % | 99 % | 99 % | 99 % | 99 % |
 | importations_services | 1/1 | 112 % | 111 % | 112 % | — | 113 % | 113 % | 112 % | 113 % | 112 % | 117 % | 120 % | 120 % | 119 % |
@@ -72,6 +80,8 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | autres_impots_produits | 13 | 63 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
 | consommation_finale | 7 | 2272 % | 1078 pts | anomalie d'unité ou de périmètre |
 | consommation_intermediaire | 9 | 2 % | 0 pts | anomalie d'unité ou de périmètre |
+| exportations_biens | 12 | 100 % | 0 pts | bouclée : source à garder |
+| exportations_services | 12 | 101 % | 8 pts | stable mais éloignée : écart de périmètre à classer |
 | fbcf | 12 | 29 % | 9 pts | stable mais éloignée : écart de périmètre à classer |
 | importations_biens | 12 | 99 % | 1 pts | bouclée : source à garder |
 | importations_services | 12 | 114 % | 9 pts | stable mais éloignée : écart de périmètre à classer |
@@ -85,7 +95,11 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | Opération | Lignes résolubles | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 | 2008 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | consommation_intermediaire | 2/2 | — | — | — | — | — | — | — | 2 % |
+| exportations_biens | 1/1 | 100 % | 99 % | 100 % | 99 % | 100 % | 100 % | 100 % | 100 % |
+| exportations_services | 1/1 | 97 % | 99 % | 99 % | 101 % | 99 % | 99 % | 99 % | 97 % |
 | fbcf | 1/1 | 31 % | 31 % | 32 % | 32 % | 30 % | 27 % | 25 % | 26 % |
+| importations_biens | 1/1 | 94 % | 94 % | 93 % | 94 % | 94 % | 94 % | 94 % | 94 % |
+| importations_services | 1/1 | 171 % | 176 % | 192 % | 185 % | 178 % | 177 % | 188 % | 193 % |
 | impots_courants | 2/2 | 97 % | 97 % | 98 % | 97 % | 98 % | 97 % | 98 % | 98 % |
 | impots_production_importations | 1/1 | 18 % | 20 % | 19 % | 19 % | 20 % | 22 % | 22 % | 21 % |
 
@@ -94,16 +108,17 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |
 |---|---:|---:|---:|---|
 | consommation_intermediaire | 1 | 2 % | 0 pts | anomalie d'unité ou de périmètre |
+| exportations_biens | 8 | 100 % | 1 pts | bouclée : source à garder |
+| exportations_services | 8 | 99 % | 4 pts | bouclée : source à garder |
 | fbcf | 8 | 29 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
+| importations_biens | 8 | 94 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
+| importations_services | 8 | 183 % | 22 pts | instable : problème de série ou de base |
 | impots_courants | 8 | 98 % | 2 pts | bouclée : source à garder |
 | impots_production_importations | 8 | 20 % | 4 pts | stable mais éloignée : écart de périmètre à classer |
 
 ## Opérations sans aucune année reconstruite, toutes bases
 
 - **autres_impots_production** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)
-- **exportations_biens** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)
-- **exportations_services** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)
 - **loyers** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
 - **subventions_produits** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
 - **transferts_capital** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)
-- **transferts_entre_administrations** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)

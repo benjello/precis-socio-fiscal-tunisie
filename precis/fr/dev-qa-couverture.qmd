@@ -66,16 +66,19 @@ Ces lignes figent une **vieille année** de leur propre série ; la vue de couve
 | D.212 | impots_importations ⚠ | 2 293,5 | 54 % | **81 %** | budgétaire/caisse |
 | D.214 | autres_impots_produits ⚠ | 5 621,2 | 51 % | **68 %** | budgétaire/caisse |
 | D.31 | subventions_produits | -11 926,3 | 38 % | **38 %** | budgétaire/caisse |
-| D.41 | interets ⚠ | 15 215,0 | 25 % | **38 %** | budgétaire/caisse |
+| D.41 | interets ⚠ | 22 554,1 | 17 % | **26 %** | budgétaire/caisse |
 | D.45 | loyers | 2 990,4 | 11 % | **11 %** | budgétaire/caisse |
 | D.5 | impots_courants ⚠ | 16 774,9 | 72 % | **96 %** | budgétaire/caisse |
 | D.61 | cotisations_sociales ⚠ | 16 594,3 | 74 % | **74 %** | budgétaire/caisse |
 | D.62 | prestations_especes ⚠ | 15 430,4 | 64 % | **64 %** | budgétaire/caisse |
 | D.7 | autres_transferts_courants ⚠ | 23 051,3 | 2 % | **4 %** | budgétaire/caisse |
-| D.75 | transferts_courants_divers ⚠ | 10 827,0 | 47 % | **71 %** | budgétaire/caisse |
+| D.73 | transferts_entre_administrations ⚠ | 5 872,0 | 8 % | **10 %** | budgétaire/caisse |
+| D.75 | transferts_courants_divers ⚠ | 13 548,9 | 38 % | **57 %** | budgétaire/caisse |
 | P.2 | consommation_intermediaire ⚠ | 126 610,6 | 2 % | **2 %** | budgétaire/caisse |
 | P.3 | consommation_finale | 146 510,2 | 1 % | **1 %** | budgétaire/caisse |
 | P.51g | fbcf ⚠ | 23 537,2 | 31 % | **39 %** | budgétaire/caisse |
+| P.61 | exportations_biens ⚠ | 62 824,1 | 62 % | **101 %** | budgétaire/caisse |
+| P.62 | exportations_services ⚠ | 16 593,8 | 38 % | **101 %** | budgétaire/caisse |
 | P.71 | importations_biens ⚠ | 77 435,9 | 63 % | **99 %** | budgétaire/caisse |
 | P.72 | importations_services ⚠ | 11 041,1 | 54 % | **109 %** | budgétaire/caisse |
 

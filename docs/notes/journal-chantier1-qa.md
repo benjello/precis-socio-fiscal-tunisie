@@ -93,6 +93,14 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   l'édition 2009-2013, ressources des APU décalées d'un an ; colonne 2010 reprise de 2007-2011) ; ils
   expliquent très probablement le creux de la TVA en base 1997 en 2008-2009 (E18). Cache non modifié.
 
+- **Défaut de la sonde corrigé (signalé par l'agent S7-S10, vérifié le 29/11)** : le filtre
+  `sous_ligne == "0"` retirait de l'attendu les cases qui n'ont que la ligne 1 (49 sur 280 en 2023).
+  D.41 passe de 15 215,0 à 22 554,1 MD et s'équilibre (emplois 22 554 / ressources 22 461) ; les
+  exportations de biens et de services deviennent reconstruites à 100 %. La couverture des intérêts
+  baisse de 38 % à 26 % : le reconstruit ne porte que la dette de l'État (périmètre partiel). Le même
+  filtre était dans `vues.py` d'origine : `vue-comptes` corrigée en même temps. Les conclusions
+  d'avant le 29/11 sur D.41, P.61, P.62, D.73 et D.75 sont à lire avec ce correctif.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année

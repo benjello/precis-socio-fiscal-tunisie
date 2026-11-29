@@ -18,7 +18,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from qa_reconstruction_couverture import RANG1, charger_annuel, fr
+from qa_reconstruction_couverture import SOUS_LIGNES_OPERATION, RANG1, charger_annuel, fr
 
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "precis" / "_seriescache"
@@ -34,7 +34,7 @@ def attendu_toutes_annees(base: str = "2015"):
     """{(operation, annee): (attendu, statut)} — dernière édition par année, côté dominant."""
     fichier, colv = FICHIERS_BASE[base]
     rows = [l for l in csv.DictReader((CACHE / fichier).open(encoding="utf-8"))
-            if str(l["base"]) == base and l["sous_ligne"] == "0" and l["secteur"] in RANG1 and l["code_scn2008"]]
+            if str(l["base"]) == base and l["sous_ligne"] in SOUS_LIGNES_OPERATION and l["secteur"] in RANG1 and l["code_scn2008"]]
     ed = {}
     for l in rows:
         a = int(l["annee"])

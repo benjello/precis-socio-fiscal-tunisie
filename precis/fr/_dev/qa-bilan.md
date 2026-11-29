@@ -1,9 +1,9 @@
 # Bilan de la reconstruction QA (engendré par scripts/qa_tout.py)
 
-Base 2015, 128 cellules complètes, 16 opérations reconstruites.
-- bouclée : importations_biens 98 % ; tva 99 %
-- stable : cotisations_sociales 65 % ; impots_importations 80 % ; impots_production_importations 27 % ; prestations_especes 79 % ; remuneration_salaries 38 %
-- instable : autres_impots_produits 65 % ; fbcf 33 % ; importations_services 113 % ; impots_courants 102 % ; interets 35 % ; transferts_courants_divers 72 %
+Base 2015, 154 cellules complètes, 19 opérations reconstruites.
+- bouclée : exportations_biens 100 % ; importations_biens 98 % ; tva 99 %
+- stable : cotisations_sociales 65 % ; exportations_services 100 % ; impots_importations 80 % ; impots_production_importations 27 % ; interets 23 % ; prestations_especes 79 % ; remuneration_salaries 38 %
+- instable : autres_impots_produits 65 % ; fbcf 33 % ; importations_services 113 % ; impots_courants 102 % ; transferts_courants_divers 57 % ; transferts_entre_administrations 16 %
 - anomalie : autres_transferts_courants 4 % ; consommation_finale 1828 % ; consommation_intermediaire 2 %
 - D.61 cotisations seules 83-87 % ; D.62 hors CNAM 86-92 % (2020-2023).
 - Lignes du registre : 31 chiffrées, 4 non résolues, 26 figées sur une année passée.

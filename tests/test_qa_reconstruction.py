@@ -71,3 +71,13 @@ def test_registre_mal_forme_signale_sans_planter(tmp_path, monkeypatch):
     monkeypatch.setattr(qa_tout, "DEV", tmp_path)
     ess = qa_tout.lire("qa-essais.csv")
     assert any(v is None for r in ess for v in r.values())
+
+
+def test_attendu_inclut_les_sous_lignes_1():
+    """`sous_ligne` = 1 est la seule ligne de 49 cases (intérêts des APU, exportations…) : l'attendu
+    doit les compter, et les intérêts doivent s'équilibrer entre emplois et ressources."""
+    import qa_reconstruction_couverture as qc
+    att = qc.attendu_par_operation(2023)
+    assert att["exportations_biens"]["emplois"] > 0
+    i = att["interets"]
+    assert abs(i["emplois"] - i["ressources"]) / i["emplois"] < 0.02

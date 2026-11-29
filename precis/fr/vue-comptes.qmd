@@ -74,7 +74,7 @@ attendu INS **-11 926,3 MD** · reconstruit **-4 486,0 MD** (1/1 section chiffr�
 
 ### D.41 · Intérêts
 
-attendu INS **15 215,0 MD** · reconstruit **5 856,1 MD** (2/2 sections chiffrées) · couverture **38 %**
+attendu INS **22 554,1 MD** · reconstruit **5 856,1 MD** (2/2 sections chiffrées) · couverture **26 %**
 
 - [sec-dette-service](annexe-dette-publique.html#sec-dette-service) · annexe-dette-publique · apu_centrale → sf;rdm;menages · 5 830,5 MD (2023) · source minfin-service-dette-xls
 - [sec-fl-budg-comptes-interets](finances_locales/_budgets.html#sec-fl-budg-comptes-interets) · finances_locales · apu_locale → sf · 25,6 MD (2023) · source dgct-donnees-ouvertes
@@ -122,17 +122,17 @@ attendu INS **23 051,3 MD** · reconstruit **944,6 MD** (1/1 section chiffrée) 
 
 - [sec-echanges-d7-versee](echanges/index.html#sec-echanges-d7-versee) · echanges · snf;sf;menages → rdm · 944,6 MD (2023) · source bct-balance-paiements
 
-### D.75 · Autres transferts courants divers
+### D.73 · Transferts courants entre admini. publiques
 
-attendu INS **10 827,0 MD** · reconstruit **7 655,7 MD** (1/1 section chiffrée) · couverture **71 %**
-
-- [sec-echanges-d75-recue](echanges/index.html#sec-echanges-d75-recue) · echanges · rdm → menages · 7 655,7 MD (2023) · source bct-balance-paiements
-
-### D.73 · transferts entre administrations
-
-attendu INS **—** · reconstruit **599,1 MD** (1/1 section chiffrée) · couverture **—** (attendu INS non disponible sur cette base)
+attendu INS **5 872,0 MD** · reconstruit **599,1 MD** (1/1 section chiffrée) · couverture **10 %**
 
 - [sec-fl-transferts](finances_locales/_transferts.html#sec-fl-transferts) · finances_locales · apu_centrale → apu_locale · 599,1 MD (2023) · source dgct-donnees-ouvertes
+
+### D.75 · Autres transferts courants divers
+
+attendu INS **13 548,9 MD** · reconstruit **7 655,7 MD** (1/1 section chiffrée) · couverture **57 %**
+
+- [sec-echanges-d75-recue](echanges/index.html#sec-echanges-d75-recue) · echanges · rdm → menages · 7 655,7 MD (2023) · source bct-balance-paiements
 
 ## Compte d'utilisation du revenu disponible
 
@@ -158,21 +158,19 @@ attendu INS **23 537,2 MD** · reconstruit **9 147,0 MD** (1/1 section chiffrée
 
 - [sec-invest-etat](investissement/index.html#sec-invest-etat) · investissement · apu_centrale → — · 9 147,0 MD (2023) · source minfin-repartition-depenses-xls
 
-## Compte extérieur des biens et services
+## Compte extérieur Biens & Services
 
-### P.61 · exportations biens
+### P.61 · Exportation de biens
 
-attendu INS **—** · reconstruit **63 181,6 MD** (1/1 section chiffrée) · couverture **—** (attendu INS non disponible sur cette base)
+attendu INS **62 824,1 MD** · reconstruit **63 181,6 MD** (1/1 section chiffrée) · couverture **101 %**
 
 - [sec-echanges-p61](echanges/index.html#sec-echanges-p61) · echanges · rdm → — · 63 181,6 MD (2023) · source bct-balance-paiements
 
-### P.62 · exportations services
+### P.62 · Exportation de services
 
-attendu INS **—** · reconstruit **16 703,4 MD** (1/1 section chiffrée) · couverture **—** (attendu INS non disponible sur cette base)
+attendu INS **16 593,8 MD** · reconstruit **16 703,4 MD** (1/1 section chiffrée) · couverture **101 %**
 
 - [sec-echanges-p62](echanges/index.html#sec-echanges-p62) · echanges · rdm → — · 16 703,4 MD (2023) · source bct-balance-paiements
-
-## Compte extérieur Biens & Services
 
 ### P.71 · Importation de biens
 

@@ -38,6 +38,10 @@ FR = RACINE / "precis" / "fr"
 CACHE = RACINE / "precis" / "_seriescache"
 DEV = FR / "_dev"
 RANG1 = {"snf", "sf", "apu", "menages", "rdm"}
+# `sous_ligne` vaut 0 ou 1 et jamais les deux pour une même case (opération, secteur, côté) : 49 cases
+# sur 280 en 2023 (intérêts des APU et des ménages, exportations…) n'ont QUE la ligne 1. Filtrer sur 0
+# seul les retirait de l'attendu. Convention du dépôt : ("0", "1") (couverture_comptes.py).
+SOUS_LIGNES_OPERATION = ("0", "1")
 BASE = "2015"
 
 # Étiquetage grossier de la base d'une série (aspect budgétaire vs comptabilité nationale).
@@ -120,7 +124,7 @@ def annee_du_fige(serie_annuelle: dict[int, float], fige: float) -> int | None:
 def attendu_par_operation(an_cible: int):
     """Réplique l'attendu de vues.py : somme RANG1, côté dominant, à l'année cible."""
     cache = [l for l in csv.DictReader((CACHE / "cnat-secteurs.csv").open(encoding="utf-8"))
-             if l["base"] == BASE and int(l["annee"]) == an_cible and l["sous_ligne"] == "0"]
+             if l["base"] == BASE and int(l["annee"]) == an_cible and l["sous_ligne"] in SOUS_LIGNES_OPERATION]
     att = defaultdict(lambda: {"emplois": 0.0, "ressources": 0.0, "code": "", "lib": ""})
     for l in cache:
         if l["secteur"] in RANG1 and l["code_scn2008"]:

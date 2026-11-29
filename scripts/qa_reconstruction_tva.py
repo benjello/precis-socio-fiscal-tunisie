@@ -26,6 +26,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from qa_reconstruction_couverture import SOUS_LIGNES_OPERATION
+
 ICI = Path(__file__).resolve().parent
 RACINE = ICI.parent
 FR = RACINE / "precis" / "fr"
@@ -68,7 +70,7 @@ def attendu_ins() -> dict[int, float]:
     with (CACHE / "cnat-secteurs.csv").open(encoding="utf-8") as fh:
         for l in csv.DictReader(fh):
             if (l["base"] == BASE and l["code_scn2008"] == CODE_SCN
-                    and l["sous_ligne"] == "0" and l["secteur"] in RESIDENTS):
+                    and l["sous_ligne"] in SOUS_LIGNES_OPERATION and l["secteur"] in RESIDENTS):
                 att[int(l["annee"])] = att.get(int(l["annee"]), 0.0) + float(l["valeur"])
     return att
 
@@ -89,7 +91,7 @@ def main() -> int:
     statut: dict[int, str] = {}
     with (CACHE / "cnat-secteurs.csv").open(encoding="utf-8") as fh:
         for l in csv.DictReader(fh):
-            if l["base"] == BASE and l["code_scn2008"] == CODE_SCN and l["secteur"] == "apu" and l["sous_ligne"] == "0":
+            if l["base"] == BASE and l["code_scn2008"] == CODE_SCN and l["secteur"] == "apu" and l["sous_ligne"] in SOUS_LIGNES_OPERATION:
                 statut[int(l["annee"])] = l["statut_annee"]
 
     att = attendu_ins()
