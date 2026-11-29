@@ -64,3 +64,10 @@ def test_remplace_accepte_une_liste():
     ids = {r["id"] for r in ess}
     liste = [c for r in ess for c in r["remplace"].split(";") if c]
     assert all(c in ids for c in liste)
+
+
+def test_registre_mal_forme_signale_sans_planter(tmp_path, monkeypatch):
+    (tmp_path / "qa-essais.csv").write_text("id,date,commit,remplace\nE1,2026,abc\n", encoding="utf-8")
+    monkeypatch.setattr(qa_tout, "DEV", tmp_path)
+    ess = qa_tout.lire("qa-essais.csv")
+    assert any(v is None for r in ess for v in r.values())

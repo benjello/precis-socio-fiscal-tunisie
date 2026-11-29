@@ -84,6 +84,15 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   `precis/fr/_dev/qa-attendu-decompose.csv`, identités contrôlées par `--verifier`. Corrige la
   lecture du bilan du 29/11 matin (« blocs manquants ») : le manque était de périmètre de l'attendu.
 
+- **Éditions antérieures et révisions (agent S9, 29/11)** : note `qa-collecte-editions-anterieures-2026-11-29.md`.
+  Réponse à A26 : une année définitive (colonne n-2 de l'édition « …-n ») ne bouge plus. Révisions
+  maximales observées sur S13, base 2015 : provisoire → semi-définitif 12,9 % (D.62) et 8,1 % (D.61) ;
+  semi-définitif → définitif 7,2 % (D.62) et 3,9 % (D.61) ; TVA, D.5, D.1 et FBCF au plus 2,7 %.
+  Conséquence pour le verdict : ne pas conclure sur D.61 et D.62 à partir d'années non définitives.
+  Deux défauts du cache `cnat-secteurs-base1997.csv` signalés (en-tête d'années mal imprimé p. 101 de
+  l'édition 2009-2013, ressources des APU décalées d'un an ; colonne 2010 reprise de 2007-2011) ; ils
+  expliquent très probablement le creux de la TVA en base 1997 en 2008-2009 (E18). Cache non modifié.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année

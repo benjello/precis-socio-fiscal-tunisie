@@ -112,6 +112,10 @@ def verifier() -> list[str]:
         if abs(float(r["D61_imputees"]) - float(r["D62_assurance_directe_employeur"])) > 0.05:
             bad.append(f"qa-attendu-decompose.csv : imputées ≠ assurance directe d'employeur en {r['annee']}")
     ess = lire("qa-essais.csv")
+    mal = [r.get("id", "?") for r in ess if None in r or any(v is None for v in r.values())]
+    if mal:
+        bad.append(f"qa-essais.csv : ligne(s) mal formée(s) (colonnes manquantes ou en trop) : {mal}")
+        return bad
     ids = [r["id"] for r in ess]
     if len(ids) != len(set(ids)):
         bad.append("qa-essais.csv : identifiants en double")
