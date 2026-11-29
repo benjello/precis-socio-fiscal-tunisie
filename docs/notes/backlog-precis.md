@@ -53,6 +53,7 @@ extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances
   sept constats, tous traités sauf les liens arabes de l'index (non urgent, en attente de la traduction de l'index).
   `verifier.sh` contrôle désormais `plan-comptes`, `plan-thematique` et `vue-comptes`. La PR vise
   `integration/option-d` et ne doit pas être fusionnée sans l'accord de l'auteur.
+- [ ] **Sources des choix de la reconstruction** : `docs/notes/qa-choix-sources.md` (27 lignes) : 3 vérifiés, 14 partiels, 10 non vérifiés ; sans source : C3, C9, C11, C13, C20 ; à corriger ou justifier : section finale du fichier. À rattacher à la liste du comptable avant tout envoi.
 - Décision attendue (QC6) : avec le comptable national. Voir `docs/notes/qa-retropolation-methodes-2026-11-29.md`
   et `docs/notes/qa-questions-comptable-national.md`.
 
