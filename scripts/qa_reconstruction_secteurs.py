@@ -21,7 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from qa_reconstruction_annees import classe
-from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_annuel, fr
+from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_poste, fr
 
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "precis" / "_seriescache"
@@ -63,7 +63,7 @@ def main() -> int:
     for p in postes:
         if not (p["montant_reference"] and p["serie"] and p["colonne"]):
             continue
-        s = charger_annuel(p["serie"], p["colonne"])
+        s = charger_poste(p)
         if not s:
             continue
         cote, secs = secteurs_de(p)

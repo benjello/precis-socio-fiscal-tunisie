@@ -17,8 +17,8 @@ Année de l'attendu INS (dernière définitive) : **2023**. Lignes chiffrées du
 | Classe de la ligne | Nombre | Sens |
 |---|---:|---|
 | à jour | 0 | figé = valeur de la série en 2023 ✔ |
-| **millésime périmé** | **29** | figé collé à une autre année → **réalignable**, bug de pin |
-| hors série | 1 | figé = sous-composant / base différente (pas un bug d'année) |
+| **millésime périmé** | **30** | figé collé à une autre année → **réalignable**, bug de pin |
+| hors série | 0 | figé = sous-composant / base différente (pas un bug d'année) |
 | non résolu | 1 | série sans colonne simple ou sans axe annuel |
 
 ## Lignes à millésime périmé — le défaut TVA n'est pas isolé
@@ -41,6 +41,7 @@ Ces lignes figent une **vieille année** de leur propre série ; la vue de couve
 | D.62 · prestations_especes | `sec-vue-ensemble` | 4 013,6 | **2020** | — | — |
 | D.73 · transferts_entre_administrations | `sec-fl-transferts` | 490,1 | **2020** | 599,1 | **109,0** |
 | P.2 · consommation_intermediaire | `sec-bud-desagregation` | 2 262,2 | **2020** | 2 273,7 | **11,5** |
+| P.3 · consommation_finale | `sec-soins-vue` | 2 094,3 | **2020** | — | — |
 | D.61 · cotisations_sociales | `sec-cot-pensions-longue-periode` | 5 245,5 | **2020** | — | — |
 | D.62 · prestations_especes | `sec-cnrps-equilibre` | 5 849,3 | **2020** | — | — |
 | P.61 · exportations_biens | `sec-echanges-p61` | 38 705,9 | **2020** | 63 181,6 | **24 475,7** |
@@ -78,7 +79,7 @@ Ces lignes figent une **vieille année** de leur propre série ; la vue de couve
 | D.73 | transferts_entre_administrations ⚠ | 5 872,0 | 8 % | **10 %** | budgétaire/caisse |
 | D.75 | transferts_courants_divers ⚠ | 13 548,9 | 38 % | **57 %** | budgétaire/caisse |
 | P.2 | consommation_intermediaire ⚠ | 126 610,6 | 2 % | **2 %** | budgétaire/caisse |
-| P.3 | consommation_finale | 146 510,2 | 1 % | **1 %** | budgétaire/caisse |
+| P.3 | consommation_finale ⚠ | 146 510,2 | 1 % | **1 %** | budgétaire/caisse |
 | P.51g | fbcf ⚠ | 23 537,2 | 31 % | **39 %** | budgétaire/caisse |
 | P.61 | exportations_biens ⚠ | 62 824,1 | 62 % | **101 %** | budgétaire/caisse |
 | P.62 | exportations_services ⚠ | 16 593,8 | 38 % | **101 %** | budgétaire/caisse |
@@ -97,7 +98,7 @@ Le millésime et la base sont **orthogonaux** : réaligner l'année corrige le p
 
 ## Verdict de la passe
 
-Le `montant_reference` périmé **n'est pas** propre à la TVA : **29 ligne(s)** du registre figent une vieille année et faussent la couverture affichée. La question utile que pose `vue-comptes.qmd` n'est pas « couvre-t-on ? » mais « **compare-t-on la même année et la même base ?** ». Correctif de fond (hors de cette sonde, à l'auteur) : faire calculer le reconstruit à l'année de l'attendu, ou réaligner les `montant_reference`. *Cette page ne modifie rien.*
+Le `montant_reference` périmé **n'est pas** propre à la TVA : **30 ligne(s)** du registre figent une vieille année et faussent la couverture affichée. La question utile que pose `vue-comptes.qmd` n'est pas « couvre-t-on ? » mais « **compare-t-on la même année et la même base ?** ». Correctif de fond (hors de cette sonde, à l'auteur) : faire calculer le reconstruit à l'année de l'attendu, ou réaligner les `montant_reference`. *Cette page ne modifie rien.*
 
 ---
 *Engendré par `scripts/qa_reconstruction_couverture.py`. Lecture seule sur les données ; sidecars : `_dev/qa-couverture-lignes.csv`, `_dev/qa-couverture-operations.csv`.*

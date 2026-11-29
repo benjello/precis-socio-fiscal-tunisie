@@ -18,7 +18,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, RANG1, charger_annuel, fr
+from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, RANG1, charger_poste, fr
 
 RACINE = Path(__file__).resolve().parent.parent
 CACHE = RACINE / "precis" / "_seriescache"
@@ -103,7 +103,7 @@ def main() -> int:
         for p in ps:
             if not (p.get("montant_reference") and p.get("serie") and p.get("colonne")):
                 continue
-            s = charger_annuel(p["serie"], p["colonne"])
+            s = charger_poste(p)
             if s:
                 series.append((p["ancre"], s))
         series_par_op[o] = series

@@ -117,6 +117,19 @@ def _charger_special(serie: str, colonne: str) -> dict[int, float] | None:
     return out or None
 
 
+def charger_poste(poste: dict) -> dict[int, float] | None:
+    """Série d'une ligne du registre, EN MD : applique la colonne `facteur` du registre (0,001 pour une
+    série en milliers de dinars, comme le fait `reconstruire_comptes.py`). Sans elle, la ligne
+    « soins-assurance-maladie » (série CNAM en milliers) ressortait à 1 800 % de l'attendu."""
+    if not (poste.get("serie") and poste.get("colonne")):
+        return None
+    s = charger_annuel(poste["serie"], poste["colonne"])
+    f = poste.get("facteur")
+    if s and f:
+        s = {a: v * float(f) for a, v in s.items()}
+    return s
+
+
 def charger_annuel(serie: str, colonne: str) -> dict[int, float] | None:
     """{annee: valeur} si la série a un axe 'annee' ET la colonne existe telle quelle ; sinon None."""
     spec = _charger_special(serie, colonne)
@@ -187,7 +200,7 @@ def main() -> int:
             continue
         fige = float(mr)
         serie, colonne = p.get("serie", ""), p.get("colonne", "")
-        ann = charger_annuel(serie, colonne) if serie and colonne else None
+        ann = charger_poste(p)
         an_fige = annee_du_fige(ann, fige) if ann else None
         val_cible = ann.get(AN) if ann else None
         if ann is None:

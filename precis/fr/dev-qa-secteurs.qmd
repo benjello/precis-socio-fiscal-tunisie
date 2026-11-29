@@ -12,7 +12,7 @@ Page **hors menu**, sonde du chantier 1 (décision de l'auteur du 29/11, QC28). 
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | autres_impots_produits | ressources | apu_centrale | 61 % | 64 % | 66 % | 67 % | 66 % | 67 % | 68 % | 69 % | 69 % | 74 % * | 69 % * | stable mais éloignée |
 | autres_transferts_courants | ressources | rdm | — | — | — | — | 92 % | 88 % | 122 % | 104 % | 89 % | 57 % * | — | instable |
-| consommation_finale | emplois | apu_secu | 106815 % | 87624 % | 80369 % | 118677 % | 102835 % | 99153 % | 82153 % | — | — | — | — | anomalie d'unité ou de périmètre |
+| consommation_finale | emplois | apu_secu | 107 % | 88 % | 80 % | 119 % | 103 % | 99 % | 82 % | — | — | — | — | instable |
 | consommation_intermediaire | emplois | apu_centrale | 57 % | 56 % | 53 % | 49 % | 55 % | 72 % | 62 % | 61 % | 66 % | 68 % * | 68 % * | instable |
 | consommation_intermediaire | emplois | apu_locale | 91 % | 94 % | 94 % | 86 % | 96 % | 95 % | 96 % | 96 % | 76 % | — | — | instable |
 | cotisations_sociales | ressources | apu_secu | — | — | — | — | 74 % | 74 % | — | — | — | — | — | stable mais éloignée |

@@ -29,7 +29,7 @@ from pathlib import Path
 import yaml
 
 from engendrer_plans import construire_selecteur
-from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_annuel
+from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_poste
 
 RACINE = Path(__file__).resolve().parent.parent
 FR = RACINE / "precis" / "fr"
@@ -94,7 +94,7 @@ def main() -> int:
         mr = p["montant_reference"]
         p["_valeur"], p["_etat"] = None, "non chiffré"
         if mr:
-            ann = charger_annuel(p.get("serie", ""), p.get("colonne", "")) if p.get("serie") and p.get("colonne") else None
+            ann = charger_poste(p)
             if ann and an in ann:
                 p["_valeur"], p["_etat"] = ann[an], f"{an}"
             else:

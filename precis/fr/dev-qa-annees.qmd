@@ -14,7 +14,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | autres_impots_produits | 1/1 | 59 % | 61 % | 64 % | 64 % | 63 % | 65 % | 67 % | 67 % | 68 % | 71 % * | 66 % * |
 | autres_transferts_courants | 1/1 | — | — | — | — | 4 % | 3 % | 4 % | 4 % | 4 % | 4 % * | — |
-| consommation_finale | 1/1 | 2217 % | 1733 % | 1547 % | 2122 % | 1807 % | 1832 % | 1538 % | — | — | — | — |
+| consommation_finale | 1/1 | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | — | — | — | — |
 | consommation_intermediaire | 2/2 | 2 % | 2 % | 2 % | 2 % | 2 % | 3 % | 2 % | 2 % | 2 % | — | — |
 | cotisations_sociales | 2/3 | — | — | — | — | 65 % | 65 % | — | — | — | — | — |
 | exportations_biens | 1/1 | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 99 % | 101 % | 100 % * | — |
@@ -40,7 +40,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 |---|---:|---:|---:|---|
 | autres_impots_produits | 9 | 64 % | 9 pts | stable mais éloignée : écart de périmètre à classer |
 | autres_transferts_courants | 5 | 4 % | 1 pts | anomalie d'unité ou de périmètre |
-| consommation_finale | 7 | 1828 % | 679 pts | anomalie d'unité ou de périmètre |
+| consommation_finale | 7 | 2 % | 1 pts | anomalie d'unité ou de périmètre |
 | consommation_intermediaire | 9 | 2 % | 1 pts | anomalie d'unité ou de périmètre |
 | cotisations_sociales | 2 | 65 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
 | exportations_biens | 9 | 100 % | 1 pts | bouclée : source à garder |
@@ -65,7 +65,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | Opération | Lignes résolubles | 2005 | 2006 | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | autres_impots_produits | 1/1 | 65 % | 70 % | 70 % | 64 % | 65 % | 62 % | 61 % | 61 % | 58 % | 59 % | 59 % | 61 % * | 63 % * |
-| consommation_finale | 1/1 | — | — | — | — | — | — | 2373 % | 2667 % | 2682 % | 2488 % | 2296 % | 1794 % * | 1603 % * |
+| consommation_finale | 1/1 | — | — | — | — | — | — | 2 % | 3 % | 3 % | 2 % | 2 % | 2 % * | 2 % * |
 | consommation_intermediaire | 2/2 | — | — | — | — | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % * | 2 % * |
 | exportations_biens | 1/1 | 100 % | 100 % | 100 % | — | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % * | 100 % * |
 | exportations_services | 1/1 | 98 % | 98 % | 98 % | — | 101 % | 101 % | 99 % | 99 % | 102 % | 104 % | 106 % | 104 % * | 102 % * |
@@ -84,7 +84,7 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |
 |---|---:|---:|---:|---|
 | autres_impots_produits | 11 | 63 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
-| consommation_finale | 5 | 2501 % | 386 pts | anomalie d'unité ou de périmètre |
+| consommation_finale | 5 | 3 % | 0 pts | anomalie d'unité ou de périmètre |
 | consommation_intermediaire | 7 | 2 % | 0 pts | anomalie d'unité ou de périmètre |
 | exportations_biens | 10 | 100 % | 0 pts | bouclée : source à garder |
 | exportations_services | 10 | 101 % | 8 pts | stable mais éloignée : écart de périmètre à classer |

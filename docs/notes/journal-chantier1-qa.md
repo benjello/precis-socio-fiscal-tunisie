@@ -112,6 +112,13 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
 
 - **Rétropolation (agent, 29/11)** : `qa-retropolation-methodes-2026-11-29.md` (FMI 2017 chap. 5-6, FMI 2001, projet ONU 2018, SCN 2008 § 18, DQAF 2012, ESS 2018, INSEE, ANSD Sénégal, Statistique Canada ; 14 fichiers rangés sous `tunisia-data/data/raw/`). Constats : la rétropolation 2010-2014 de l'INS n'est pas à coefficient constant ; sa méthode n'est décrite nulle part ; aucune rétropolation de l'INS dans l'entrepôt pour D.1, D.5, D.61, D.62 ; pistes : suite du tableau 4.1 d'UNdata (séries 30 et 100, 1997-2008) et CD de la base 1997. Ma première mesure de l'écart entre bases était faussée par les années provisoires : corrigée (C21, E31).
 
+- **Correction de deux constats (29/11, en préparant le correctif du registre)** : (1) « 26 montants figés sur 2020 »
+  n'est pas un défaut du registre : `reconstruire_comptes.py` écrit `montant_reference` à l'année de
+  `annee-reference.yml` (2020, décision de l'auteur du 25/11) ; le défaut était dans la vue d'origine, qui comparait
+  2020 à 2023 ; (2) « consommation finale mal câblée » est un défaut de ma sonde : le registre porte `facteur`
+  = 0,001, que `reconstruire_comptes.py` applique et que ma sonde ignorait. Sonde corrigée (`charger_poste`).
+  **Aucune correction du registre n'est nécessaire.**
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année

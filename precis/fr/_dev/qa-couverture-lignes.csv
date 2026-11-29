@@ -13,7 +13,7 @@ cotisations_sociales,D.61,sec-cot-rendement,cnss-cotisations,budgétaire/caisse,
 prestations_especes,D.62,sec-vue-ensemble,cnss-pensions-versees,budgétaire/caisse,4013.6,2020,,millésime périmé
 transferts_entre_administrations,D.73,sec-fl-transferts,finances-locales-communes-agregats,budgétaire/caisse,490.1,2020,599.1,millésime périmé
 consommation_intermediaire,P.2,sec-bud-desagregation,budget-desagregation-nature,budgétaire/caisse,2262.2,2020,2273.7,millésime périmé
-consommation_finale,P.3,sec-soins-vue,cnam-comptes-2011-2021,budgétaire/caisse,2094.3,,,hors série
+consommation_finale,P.3,sec-soins-vue,cnam-comptes-2011-2021,budgétaire/caisse,2094.3,2020,,millésime périmé
 cotisations_sociales,D.61,sec-cot-pensions-longue-periode,cnrps-regime-general-finances,budgétaire/caisse,5245.5,2020,,millésime périmé
 prestations_especes,D.62,sec-cnrps-equilibre,cnrps-regime-general-finances,budgétaire/caisse,5849.3,2020,,millésime périmé
 cotisations_sociales,D.61,sec-cot-maladie-comptes,minfin-ep-caisses,budgétaire/caisse,3525.2,,,non résolu
