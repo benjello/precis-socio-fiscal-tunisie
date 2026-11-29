@@ -8,7 +8,7 @@ impots_courants,D.5,sec-impot-societes,recettes-fiscales-composition,budgétaire
 remuneration_salaries,D.1,sec-ri-reperes-budgetaires,budget-desagregation-nature,budgétaire/caisse,19200.0,2020,21696.6,millésime périmé
 fbcf,P.51g,sec-invest-etat,budget-desagregation-nature,budgétaire/caisse,7207.3,2020,9147.0,millésime périmé
 interets,D.41,sec-dette-service,budget-service-dette,budgétaire/caisse,3736.2,2020,5830.5,millésime périmé
-subventions_produits,D.31,sec-compensation-longue-periode,compensation-parts,budgétaire/caisse,-4486.0,,,non résolu
+subventions_produits,D.31,sec-compensation-longue-periode,compensation-parts,budgétaire/caisse,-4486.0,2020,-11479.5,millésime périmé
 cotisations_sociales,D.61,sec-cot-rendement,cnss-cotisations,budgétaire/caisse,3430.0,2020,,millésime périmé
 prestations_especes,D.62,sec-vue-ensemble,cnss-pensions-versees,budgétaire/caisse,4013.6,2020,,millésime périmé
 transferts_entre_administrations,D.73,sec-fl-transferts,finances-locales-communes-agregats,budgétaire/caisse,490.1,2020,599.1,millésime périmé
@@ -23,10 +23,10 @@ exportations_services,P.62,sec-echanges-p62,bct-bdp-postes-s2,budgétaire/caisse
 importations_services,P.72,sec-echanges-p72,bct-bdp-postes-s2,budgétaire/caisse,5949.3,2020,12004.5,millésime périmé
 remuneration_salaries,D.1,sec-echanges-d1-recue,bct-bdp-postes-s2,budgétaire/caisse,1279.8,2020,1265.6,millésime périmé
 remuneration_salaries,D.1,sec-echanges-d1-versee,bct-bdp-postes-s2,budgétaire/caisse,21.4,2020,53.8,millésime périmé
-loyers,D.45,sec-echanges-redevance-gaz,minfin-recettes-non-fiscales,budgétaire/caisse,332.2,,,non résolu
+loyers,D.45,sec-echanges-redevance-gaz,minfin-recettes-non-fiscales,budgétaire/caisse,332.2,2020,2064.6,millésime périmé
 remuneration_salaries,D.1,sec-fl-budg-comptes-remunerations,finances-locales-communes-agregats,budgétaire/caisse,619.1,2020,689.4,millésime périmé
 consommation_intermediaire,P.2,sec-fl-budg-comptes-moyens,finances-locales-communes-agregats,budgétaire/caisse,275.1,2020,302.5,millésime périmé
 interets,D.41,sec-fl-budg-comptes-interets,finances-locales-communes-agregats,budgétaire/caisse,21.2,2020,25.6,millésime périmé
 autres_transferts_courants,D.7,sec-echanges-d7-versee,bct-bdp-postes-s2,budgétaire/caisse,489.3,2020,944.6,millésime périmé
 transferts_courants_divers,D.75,sec-echanges-d75-recue,bct-bdp-postes-s2,budgétaire/caisse,5105.1,2020,7655.7,millésime périmé
-remuneration_salaries,D.1,sec-ep-comptes,entreprises-publiques-effectifs-par-entreprise,budgétaire/caisse,2062.4,,,non résolu
+remuneration_salaries,D.1,sec-ep-comptes,entreprises-publiques-effectifs-par-entreprise,budgétaire/caisse,2062.4,2020,2290.3,millésime périmé

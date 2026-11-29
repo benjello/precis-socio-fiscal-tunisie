@@ -81,3 +81,17 @@ def test_attendu_inclut_les_sous_lignes_1():
     assert att["exportations_biens"]["emplois"] > 0
     i = att["interets"]
     assert abs(i["emplois"] - i["ressources"]) / i["emplois"] < 0.02
+
+
+def test_series_speciales_reproduisent_le_registre():
+    """Les trois séries à forme particulière doivent redonner le montant que le registre fige."""
+    import csv
+    reg = {(r["serie"], r["colonne"]): float(r["montant_reference"])
+           for r in csv.DictReader((SCRIPTS.parent / "precis/fr/postes-comptables.csv").open(encoding="utf-8"))
+           if r["montant_reference"] and r["serie"] in ("compensation-parts", "minfin-recettes-non-fiscales",
+                                                         "entreprises-publiques-effectifs-par-entreprise")}
+    assert len(reg) == 3
+    for (serie, colonne), fige in reg.items():
+        s = qc.charger_annuel(serie, colonne)
+        assert s, (serie, colonne)
+        assert any(abs(v - fige) <= 0.05 for v in s.values()), (serie, fige)

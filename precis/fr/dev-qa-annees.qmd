@@ -26,8 +26,10 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_importations | 1/1 | 80 % | 73 % | 78 % | 85 % | 81 % | 82 % | 80 % | 81 % | 81 % | 79 % | 80 % |
 | impots_production_importations | 1/1 | 29 % | 29 % | 27 % | 26 % | 27 % | 25 % | 25 % | 27 % | 28 % | 30 % | 29 % |
 | interets | 2/2 | — | — | — | 20 % | 19 % | 25 % | 25 % | 26 % | 26 % | — | — |
+| loyers | 1/1 | 7 % | 40 % | 59 % | 58 % | 35 % | 35 % | 42 % | 62 % | 69 % | 59 % | 59 % |
 | prestations_especes | 2/2 | — | — | — | — | 79 % | 80 % | — | — | — | — | — |
-| remuneration_salaries | 4/5 | — | — | — | — | 39 % | 41 % | 39 % | 38 % | 36 % | — | — |
+| remuneration_salaries | 5/5 | — | — | — | — | 43 % | 45 % | 43 % | 42 % | 39 % | — | — |
+| subventions_produits | 1/1 | 100 % | 101 % | 93 % | 87 % | 88 % | 121 % | 98 % | 80 % | 96 % | 98 % | 115 % |
 | transferts_courants_divers | 1/1 | — | — | — | — | 43 % | 52 % | 65 % | 62 % | 57 % | 61 % | — |
 | transferts_entre_administrations | 1/1 | — | — | — | 20 % | 21 % | 22 % | 9 % | 11 % | 10 % | — | — |
 | tva | 1/1 | 101 % | 100 % | 99 % | 99 % | 98 % | 100 % | 100 % | 98 % | 101 % | 99 % | 100 % |
@@ -50,8 +52,10 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_importations | 11 | 80 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
 | impots_production_importations | 11 | 27 % | 5 pts | stable mais éloignée : écart de périmètre à classer |
 | interets | 6 | 23 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
+| loyers | 11 | 48 % | 62 pts | instable : problème de série ou de base |
 | prestations_especes | 2 | 79 % | 1 pts | stable mais éloignée : écart de périmètre à classer |
-| remuneration_salaries | 5 | 38 % | 5 pts | stable mais éloignée : écart de périmètre à classer |
+| remuneration_salaries | 5 | 42 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
+| subventions_produits | 11 | 98 % | 41 pts | instable : problème de série ou de base |
 | transferts_courants_divers | 6 | 57 % | 23 pts | instable : problème de série ou de base |
 | transferts_entre_administrations | 6 | 16 % | 13 pts | instable : problème de série ou de base |
 | tva | 11 | 99 % | 3 pts | bouclée : source à garder |
@@ -71,6 +75,8 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_courants | 2/2 | 97 % | 97 % | 97 % | 93 % | 87 % | 94 % | 100 % | 96 % | 102 % | 105 % | 97 % | 100 % | 112 % |
 | impots_importations | 1/1 | 88 % | 86 % | 86 % | 89 % | 73 % | 79 % | 81 % | 83 % | 81 % | 82 % | 80 % | 73 % | 76 % |
 | impots_production_importations | 1/1 | 20 % | 22 % | 22 % | 20 % | 20 % | 23 % | 24 % | 24 % | 26 % | 26 % | 29 % | 29 % | 26 % |
+| loyers | 1/1 | 55 % | 43 % | 43 % | 80 % | 43 % | 62 % | 65 % | 55 % | 35 % | 36 % | 10 % | 43 % | 65 % |
+| subventions_produits | 1/1 | 100 % | 100 % | 104 % | 165 % | 76 % | 80 % | 80 % | 81 % | 124 % | 119 % | 100 % | 101 % | 101 % |
 | tva | 1/1 | 100 % | 99 % | 100 % | 97 % | 92 % | 100 % | 99 % | 102 % | 99 % | 100 % | 101 % | 100 % | 99 % |
 
 ### Lecture automatique, base 1997
@@ -88,6 +94,8 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 | impots_courants | 13 | 98 % | 25 pts | instable : problème de série ou de base |
 | impots_importations | 13 | 81 % | 16 pts | instable : problème de série ou de base |
 | impots_production_importations | 13 | 24 % | 10 pts | stable mais éloignée : écart de périmètre à classer |
+| loyers | 13 | 49 % | 69 pts | instable : problème de série ou de base |
+| subventions_produits | 13 | 102 % | 89 pts | instable : problème de série ou de base |
 | tva | 13 | 99 % | 10 pts | stable mais éloignée : écart de périmètre à classer |
 
 ## Base 1983, années 2001-2008
@@ -119,6 +127,4 @@ Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 
 ## Opérations sans aucune année reconstruite, toutes bases
 
 - **autres_impots_production** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)
-- **loyers** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
-- **subventions_produits** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
 - **transferts_capital** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)

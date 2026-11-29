@@ -1,11 +1,11 @@
 # Bilan de la reconstruction QA (engendré par scripts/qa_tout.py)
 
-Base 2015, 154 cellules complètes, 19 opérations reconstruites.
+Base 2015, 176 cellules complètes, 21 opérations reconstruites.
 - bouclée : exportations_biens 100 % ; importations_biens 98 % ; tva 99 %
-- stable : cotisations_sociales 65 % ; exportations_services 100 % ; impots_importations 80 % ; impots_production_importations 27 % ; interets 23 % ; prestations_especes 79 % ; remuneration_salaries 38 %
-- instable : autres_impots_produits 65 % ; fbcf 33 % ; importations_services 113 % ; impots_courants 102 % ; transferts_courants_divers 57 % ; transferts_entre_administrations 16 %
+- stable : cotisations_sociales 65 % ; exportations_services 100 % ; impots_importations 80 % ; impots_production_importations 27 % ; interets 23 % ; prestations_especes 79 % ; remuneration_salaries 42 %
+- instable : autres_impots_produits 65 % ; fbcf 33 % ; importations_services 113 % ; impots_courants 102 % ; loyers 48 % ; subventions_produits 98 % ; transferts_courants_divers 57 % ; transferts_entre_administrations 16 %
 - anomalie : autres_transferts_courants 4 % ; consommation_finale 1828 % ; consommation_intermediaire 2 %
 - D.61 cotisations seules 83-87 % ; D.62 hors CNAM 86-92 % (2020-2023).
-- Lignes du registre : 31 chiffrées, 4 non résolues, 26 figées sur une année passée.
+- Lignes du registre : 31 chiffrées, 1 non résolues, 29 figées sur une année passée.
 - Nomenclature : 43 couples (base, opération) aux libellés INS qui changent de sens ou de mots à examiner (`qa-nomenclatures.csv`) ; les codes SCN restent stables.
 - Recoupement TVA avec `reconstruire_comptes` (S13) : écart maximal 0.00 MD sur 9 ans.

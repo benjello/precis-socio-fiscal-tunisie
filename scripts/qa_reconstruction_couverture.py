@@ -63,10 +63,11 @@ def base_de(serie: str) -> str:
 def _charger_long(rd, colonne: str) -> dict[int, float] | None:
     """Série au format long (annee + indicateur|variable + valeur) : la colonne du registre
     désigne l'indicateur (égalité, sinon préfixe unique). Sélecteurs `|` : non résolus."""
-    if colonne.startswith("|") or "valeur" not in (rd.fieldnames or []):
+    if colonne.startswith("|"):
         return None
-    cle = next((c for c in ("indicateur", "variable") if c in rd.fieldnames), None)
-    if cle is None:
+    colv = next((c for c in ("valeur", "valeur_md") if c in (rd.fieldnames or [])), None)
+    cle = next((c for c in ("indicateur", "variable", "rubrique") if c in (rd.fieldnames or [])), None)
+    if colv is None or cle is None:
         return None
     lignes = list(rd)
     noms = {l[cle] for l in lignes}
@@ -80,14 +81,42 @@ def _charger_long(rd, colonne: str) -> dict[int, float] | None:
     for l in lignes:
         if l[cle] in choisi:
             try:
-                out[int(l["annee"])] = float(l["valeur"])
+                out[int(l["annee"])] = float(l[colv])
             except (ValueError, TypeError):
                 pass
     return out or None
 
 
+def _charger_special(serie: str, colonne: str) -> dict[int, float] | None:
+    """Deux séries du cache n'ont pas la forme « une colonne par année » ; leur lecture est écrite
+    ici, vérifiée contre le montant du registre (compensation 2020 : 4 486,0 ; entreprises
+    publiques 2020 : 2 062,4)."""
+    p = CACHE / f"{serie}.csv"
+    if not p.exists():
+        return None
+    with p.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    out: dict[int, float] = {}
+    if serie == "compensation-parts" and colonne == "total":
+        # famille « budget », poste « total » ; le registre porte la subvention en ressource négative
+        for l in rows:
+            if l["famille"] == "budget" and l["poste"] == "total" and l["valeur_MDT"]:
+                out[int(l["annee"])] = -float(l["valeur_MDT"])
+    elif serie == "entreprises-publiques-effectifs-par-entreprise" and colonne.startswith("charges_personnel_md|"):
+        # somme des entités listées, dernière édition de chaque exercice, relevé arabe (seul chiffré)
+        ents = set(colonne.split("|", 1)[1].split(";"))
+        for l in rows:
+            if l["entite"] in ents and l["derniere_edition"] == "True" and l["charges_personnel_md"]:
+                a = int(l["exercice"])
+                out[a] = out.get(a, 0.0) + float(l["charges_personnel_md"])
+    return out or None
+
+
 def charger_annuel(serie: str, colonne: str) -> dict[int, float] | None:
     """{annee: valeur} si la série a un axe 'annee' ET la colonne existe telle quelle ; sinon None."""
+    spec = _charger_special(serie, colonne)
+    if spec:
+        return spec
     p = CACHE / f"{serie}.csv"
     if not p.exists():
         return None
