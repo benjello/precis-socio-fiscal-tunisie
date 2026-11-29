@@ -87,7 +87,7 @@ dans la note de l'agent. Ce qui reste à la fin va au comptable, groupé par th�
 
 ## G. À ne pas poser au comptable (pour mémoire)
 
-- Sens de « CRCD » dans la demande initiale : introuvable dans le précis, le glossaire, `tunisia-data` et le JORT ; question pour l'auteur. « RNSA » était une faute de frappe pour RSNA (régime des salariés non agricoles de la CNSS, déjà compté). Régimes de la CNSS rappelés par l'auteur le 29/11 : RTNS secteur agricole (décret n° 95-1166 du 3 juillet 1995) ; régime des catégories à faibles revenus (loi n° 2002-32 : exploitants d'au plus 5 ha en sec ou 1 ha en irrigué, cotisation de 7,5 % des deux tiers du SMIG ou du SMAG).
+- « RNSA », cité dans la demande initiale, était une faute de frappe pour RSNA (régime des salariés non agricoles de la CNSS, déjà compté). Un second sigle, « CRCD », y figurait par erreur : l'auteur ne le connaît pas et il ne sert à aucun calcul ; retiré (29/11). Régimes de la CNSS rappelés par l'auteur : RTNS secteur agricole (décret n° 95-1166 du 3 juillet 1995) ; régime des catégories à faibles revenus (loi n° 2002-32 : exploitants d'au plus 5 ha en sec ou 1 ha en irrigué, cotisation de 7,5 % des deux tiers du SMIG ou du SMAG).
 - Câblage de la consommation finale (série CNAM en milliers de dinars, registre en MD), `montant_reference` figés sur 2020 : corrections du registre, décision de l'auteur.
 - Accès à l'information auprès de la CNRPS (cotisations et prestations seules 2021-2023) : démarche à décider.
 

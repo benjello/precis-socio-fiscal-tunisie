@@ -11,7 +11,7 @@ valeur n'a été versée au cache, ni à `postes-comptables.csv`.
 > plus bas est inexacte. Le RTNS existe en deux variantes (secteur agricole, décret n° 95-1166 ; secteur non
 > agricole) et le régime des faibles revenus relève de la loi n° 2002-32 (précis, `#sec-cot-rtfr`) : tous
 > sont des régimes de la CNSS, déjà dans ses totaux (`docs/notes/qa-choix-pour-le-comptable-national.md`, C17). Le résultat
-> négatif sur « RNSA » est donc sans portée. « CRCD » reste sans source dans le dépôt.
+> négatif sur « RNSA » est donc sans portée. « CRCD », cité par erreur dans la demande initiale, est retiré : l'auteur ne le connaît pas et il ne sert à aucun calcul (29/11/2026).
 
 ## 0. Constat préalable : l'attendu de la sonde porte sur l'économie totale, par construction
 
