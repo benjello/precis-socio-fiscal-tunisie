@@ -23,12 +23,13 @@ Sortie : precis/fr/vue-comptes.qmd (page générale, rendue par build.sh).
 from __future__ import annotations
 
 import csv
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import yaml
 
-from engendrer_plans import construire_selecteur
+from engendrer_plans import construire_selecteur, verifier
 from qa_reconstruction_couverture import ALIAS_OPERATION, SOUS_LIGNES_OPERATION, charger_poste
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -179,4 +180,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--verifier" in sys.argv:
+        raise SystemExit(verifier([FR / "vue-comptes.qmd"], main))
     raise SystemExit(main())

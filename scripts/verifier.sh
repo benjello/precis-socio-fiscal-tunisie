@@ -117,6 +117,7 @@ etape "Les comptes des secteurs reconstruits sont à jour" uv run python scripts
 etape "La reconstruction QA est cohérente (invariants)" uv run python scripts/qa_tout.py --verifier
 etape "Le TEE par secteur est à jour" uv run python scripts/comptes_tee.py --verifier
 etape "Le sommaire par les comptes est à jour" uv run python scripts/sommaire_comptes.py --verifier
+etape "Les plans et la vue par opération sont à jour" bash -c "uv run python scripts/engendrer_plans.py --verifier && uv run python scripts/vues.py --verifier"
 avertir "Vocabulaire de comptabilité nationale (avertissement)" uv run python scripts/check_vocabulaire_comptes.py --detail
 etape "Les liens entre volumes mènent à une page et une ancre (fr)" uv run python scripts/verifier_liens_entre_volumes.py --langue fr
 etape "Les liens entre volumes mènent à une page et une ancre (ar)" uv run python scripts/verifier_liens_entre_volumes.py --langue ar

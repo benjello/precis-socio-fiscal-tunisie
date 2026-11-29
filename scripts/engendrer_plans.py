@@ -138,5 +138,23 @@ def main() -> int:
     return 0
 
 
+def verifier(cibles: list[Path], moteur) -> int:
+    """Régénère `cibles` par `moteur`, compare à l'état précédent, restaure ; 1 si une page est périmée."""
+    avant = {c: c.read_bytes() if c.exists() else None for c in cibles}
+    try:
+        moteur()
+        perimees = [c for c in cibles if c.read_bytes() != avant[c]]
+    finally:
+        for c, b in avant.items():
+            if b is not None:
+                c.write_bytes(b)
+    for c in perimees:
+        print(f"périmée : {c.relative_to(RACINE)} (relancer le script qui l'engendre)")
+    return 1 if perimees else 0
+
+
 if __name__ == "__main__":
+    if "--verifier" in sys.argv:
+        conf = yaml.safe_load(PARTIES.read_text(encoding="utf-8"))
+        raise SystemExit(verifier([FR / f"{p['id']}.qmd" for p in conf["plans"]], main))
     raise SystemExit(main())
