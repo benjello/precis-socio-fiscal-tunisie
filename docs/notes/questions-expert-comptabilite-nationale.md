@@ -246,3 +246,39 @@ Résolue le 25/11/2026 pour les six termes que la table de vocabulaire classait 
   - (c) l'INS ne part pas de la balance des paiements pour ces opérations (question D4).
 - Recommandation : garder le poste D.7 versé aux non-résidents (ressources de S2), seul tiré de la balance des paiements, et ne pas poser de poste sur D.7 + D.5 reçus tant que l'écart n'est pas expliqué ; poser A17 et A21 ensemble à l'INS, avec la demande de la note d'élaboration des comptes du reste du monde en base 2015.
 - Priorité 2.
+
+## A22. L'attendu d'une opération est-il bien la somme des secteurs de premier rang, du côté dominant ?
+
+- Observé : la sonde de reconstruction année par année (`scripts/qa_reconstruction_annees.py`, `docs/notes/qa-choix-pour-le-comptable-national.md`, choix C2) prend, pour une opération, la somme de `snf`, `sf`, `apu`, `menages` et `rdm` du côté qui porte le plus gros montant (emplois ou ressources). La TVA, les importations de biens et les droits sur les importations s'y lisent sans ambiguïté ; les exportations, les transferts entre administrations et plusieurs opérations de consolidation n'ont pas d'attendu de ce côté.
+- Déjà testé : le côté dominant reproduit à 0,00 MD le pipeline `reconstruire_comptes.py` sur la TVA (S13, 2015-2023).
+- La réponse dirait si cette lecture est celle de l'INS pour les impôts sur les produits et pour les opérations extérieures, ou si un secteur doit être exclu.
+- Priorité 2.
+
+## A23. Quels régimes et quelles cotisations imputées complètent D.61 au-delà de la CNSS, de la CNRPS et de la CNAM ?
+
+- Observé : la somme des recettes techniques des trois caisses (rapport du ministère sur les entreprises publiques) vaut 92 à 96 % de D.61 sur 2020-2023 ; ramenée aux cotisations seules du CNRPS (mesurées en 2019-2020, hypothèse de part constante ensuite), 83 à 87 %. Le reste, de 13 à 17 % de l'attendu, est de l'ordre de 2 à 3 milliards de dinars (`precis/fr/_dev/qa-d61.csv`).
+- Déjà testé : le millésime est écarté (la couverture est stable d'une année à l'autre) ; la péréquation du CNRPS (17 % des recettes en 2020) explique la différence entre recettes techniques et cotisations seules.
+- Hypothèses : (a) régimes hors des trois caisses (régimes spéciaux, mutuelles, assurances) ; (b) cotisations sociales imputées des employeurs publics ; (c) cotisations de l'État employeur enregistrées à l'ordre de la CNRPS. Complète A18.
+- La réponse dirait quelles sources chercher et dans quel ordre de grandeur.
+- Priorité 1.
+
+## A24. Où passe la frontière entre D.62 et D.632 pour les caisses d'assurance maladie ?
+
+- Observé : en retenant les charges d'exploitation hors personnel de la CNSS et de la CNRPS seules, la couverture de D.62 est de 86 à 92 % sur 2020-2023 ; avec la CNAM, elle monte à 106-113 %. Les remboursements de soins de la CNAM relèvent des prestations sociales en nature (D.632), seules les indemnités journalières relèvent de D.62.
+- Déjà testé : rien n'est chiffré sur les indemnités journalières ni sur l'assistance sociale en espèces de l'État.
+- La réponse dirait comment l'INS range les indemnités journalières et les transferts non contributifs en espèces (programmes sociaux), et à quel poste du budget les lire.
+- Priorité 2.
+
+## A25. Les bases 2015, 1997 et 1983 se raccordent-elles, ou se lisent-elles séparément ?
+
+- Observé : la sonde reconstruit les années où un attendu existe dans chaque base (2015 : 2015-2025 ; 1997 : 2005-2017 ; 1983 : 2001-2008), sans raccord (choix C13). Sur la TVA, la couverture est de 99 % en moyenne en base 1997 avec un creux à 92 % en 2009, de 99 % en base 2015.
+- Déjà testé : les recouvrements 2015-2017 des bases 2015 et 1997 ne sont pas comparés entre eux.
+- La réponse dirait si l'on peut enchaîner une série reconstruite d'une base à l'autre, et avec quel coefficient de passage.
+- Priorité 3.
+
+## A26. Les années provisoires entrent-elles dans le verdict d'une reconstruction ?
+
+- Observé : l'attendu 2023-2025 est semi-définitif ou provisoire (colonne `statut_annee`) et se révise d'une édition à l'autre ; la sonde lit la dernière édition de chaque année.
+- Déjà testé : l'effet d'une révision n'est pas mesuré ; le registre des essais (`precis/fr/_dev/qa-essais.csv`) garde chaque résultat pour comparer deux éditions.
+- La réponse dirait de quel ordre de grandeur les révisions successives d'une opération (TVA, D.5, D.61) varient, et à partir de quand une année est stable.
+- Priorité 3.

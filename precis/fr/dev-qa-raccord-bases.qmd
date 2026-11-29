@@ -1,0 +1,66 @@
+---
+title: "QA — écart entre bases de l'INS sur les années communes"
+subtitle: "Page de développement : aucun raccord appliqué, mesure seulement"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1 (décision de l'auteur du 29/11, QC6 : mesurer d'abord). Rapport entre l'attendu de la base récente et celui de la base ancienne, opération par opération, sur les années où les deux bases publient. Montants en millions de dinars courants.
+
+## Base 2015 contre base 1997
+
+Années communes : 2015, 2016, 2017 ; **définitives dans les deux bases : 2015**. Le rapport n'est interprété que sur ces dernières ; avec moins de trois années, la stabilité d'un rapport n'est **pas testable**.
+
+| Opération | 2015 | Moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---|
+
+## Base 1997 contre base 1983
+
+Années communes : 2005, 2006, 2007, 2008 ; **définitives dans les deux bases : 2005, 2006**. Le rapport n'est interprété que sur ces dernières ; avec moins de trois années, la stabilité d'un rapport n'est **pas testable**.
+
+| Opération | 2005 | 2006 | Moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---:|---|
+| actifs_non_produits | 0.000 | -14073748835532.000 | -7036874417766.000 | 14073748835532.000 | non testable : moins de trois années définitives communes (rapport -7036874417766.000) |
+| actions_opc | 1.491 | 1.294 | 1.392 | 0.197 | non testable : moins de trois années définitives communes (rapport 1.392) |
+| aides_investissement | 0.723 | 0.703 | 0.713 | 0.020 | non testable : moins de trois années définitives communes (rapport 0.713) |
+| autres_comptes | -0.129 | 0.957 | 0.414 | 1.086 | non testable : moins de trois années définitives communes (rapport 0.414) |
+| autres_transferts_capital | 4.015 | 2.468 | 3.242 | 1.547 | non testable : moins de trois années définitives communes (rapport 3.242) |
+| autres_transferts_courants | 1.312 | 1.323 | 1.318 | 0.011 | non testable : moins de trois années définitives communes (rapport 1.318) |
+| capacite_financement | -0.000 | -0.000 | -0.000 | 0.000 | non testable : moins de trois années définitives communes (rapport -0.000) |
+| consommation_finale | 1.116 | 1.115 | 1.115 | 0.001 | non testable : moins de trois années définitives communes (rapport 1.115) |
+| consommation_intermediaire | 1.057 | 1.052 | 1.054 | 0.005 | non testable : moins de trois années définitives communes (rapport 1.054) |
+| cotisations_employeurs | 1.041 | 0.942 | 0.991 | 0.099 | non testable : moins de trois années définitives communes (rapport 0.991) |
+| cotisations_sociales | 1.010 | 1.014 | 1.012 | 0.003 | non testable : moins de trois années définitives communes (rapport 1.012) |
+| epargne_brute | 1.083 | 1.068 | 1.076 | 0.015 | non testable : moins de trois années définitives communes (rapport 1.076) |
+| exportations | 1.002 | 1.003 | 1.002 | 0.000 | non testable : moins de trois années définitives communes (rapport 1.002) |
+| exportations_biens | 0.999 | 0.999 | 0.999 | 0.000 | non testable : moins de trois années définitives communes (rapport 0.999) |
+| exportations_services | 1.011 | 1.013 | 1.012 | 0.002 | non testable : moins de trois années définitives communes (rapport 1.012) |
+| fbcf | 1.059 | 1.066 | 1.063 | 0.007 | non testable : moins de trois années définitives communes (rapport 1.063) |
+| importations | 1.001 | 1.000 | 1.000 | 0.000 | non testable : moins de trois années définitives communes (rapport 1.000) |
+| importations_biens | 0.946 | 0.946 | 0.946 | 0.000 | non testable : moins de trois années définitives communes (rapport 0.946) |
+| importations_services | 1.596 | 1.593 | 1.594 | 0.003 | non testable : moins de trois années définitives communes (rapport 1.594) |
+| impots_courants | 1.004 | 1.002 | 1.003 | 0.003 | non testable : moins de trois années définitives communes (rapport 1.003) |
+| impots_production_importations | 1.029 | 1.005 | 1.017 | 0.024 | non testable : moins de trois années définitives communes (rapport 1.017) |
+| indemnites_assurance_dommages | 0.920 | 0.908 | 0.914 | 0.011 | non testable : moins de trois années définitives communes (rapport 0.914) |
+| interets | 1.067 | 1.114 | 1.090 | 0.047 | non testable : moins de trois années définitives communes (rapport 1.090) |
+| or_dts | 0.000 | 0.000 | 0.000 | 0.000 | non testable : moins de trois années définitives communes (rapport 0.000) |
+| prestations_especes | 0.829 | 0.834 | 0.831 | 0.005 | non testable : moins de trois années définitives communes (rapport 0.831) |
+| primes_assurance_dommages | 0.920 | 0.908 | 0.914 | 0.011 | non testable : moins de trois années définitives communes (rapport 0.914) |
+| production_bs_marchands | 0.630 | 0.630 | 0.630 | 0.000 | non testable : moins de trois années définitives communes (rapport 0.630) |
+| production_non_marchande | 1.706 | 1.685 | 1.696 | 0.021 | non testable : moins de trois années définitives communes (rapport 1.696) |
+| production_services_assurance | 0.872 | 0.957 | 0.914 | 0.084 | non testable : moins de trois années définitives communes (rapport 0.914) |
+| production_sifim | 1.092 | 1.115 | 1.103 | 0.023 | non testable : moins de trois années définitives communes (rapport 1.103) |
+| provisions_assurance | 0.999 | 0.994 | 0.997 | 0.005 | non testable : moins de trois années définitives communes (rapport 0.997) |
+| remuneration_salaries | 1.020 | 1.010 | 1.015 | 0.010 | non testable : moins de trois années définitives communes (rapport 1.015) |
+| revenu_disponible_brut | 1.109 | 1.104 | 1.107 | 0.004 | non testable : moins de trois années définitives communes (rapport 1.107) |
+| revenu_exploitation | 1.140 | 1.138 | 1.139 | 0.002 | non testable : moins de trois années définitives communes (rapport 1.139) |
+| revenus_distribues | 0.863 | 0.764 | 0.813 | 0.099 | non testable : moins de trois années définitives communes (rapport 0.813) |
+| revenus_propriete | 1.049 | 1.034 | 1.042 | 0.014 | non testable : moins de trois années définitives communes (rapport 1.042) |
+| salaires_bruts | 1.022 | 1.026 | 1.024 | 0.004 | non testable : moins de trois années définitives communes (rapport 1.024) |
+| solde_creances_dettes | 0.000 | 0.000 | 0.000 | 0.000 | non testable : moins de trois années définitives communes (rapport 0.000) |
+| subventions | -1.000 | -1.000 | -1.000 | 0.000 | non testable : moins de trois années définitives communes (rapport -1.000) |
+| titres_creance | 3.043 | 1.477 | 2.260 | 1.566 | non testable : moins de trois années définitives communes (rapport 2.260) |
+| transferts_capital | 0.748 | 0.746 | 0.747 | 0.002 | non testable : moins de trois années définitives communes (rapport 0.747) |
+| valeur_ajoutee_brute | 1.026 | 1.027 | 1.027 | 0.001 | non testable : moins de trois années définitives communes (rapport 1.027) |
+| variation_stocks | -1.411 | 0.976 | -0.218 | 2.387 | non testable : moins de trois années définitives communes (rapport -0.218) |

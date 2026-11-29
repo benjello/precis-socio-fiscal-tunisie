@@ -25,7 +25,7 @@ crossref:
 [← Retour à l'accueil](index.html)
 
 <!-- Identifiants STABLES de cette page, auxquels les volumes renvoient (ne pas les renommer, ne pas les traduire) :
-     #sec-cn-pourquoi, #sec-cn-secteurs, #sec-cn-sequence, #sec-cn-comptes-secteurs, #sec-cn-approches, #sec-cn-agregats, #sec-cn-concordance, #sec-cn-limites.
+     #sec-cn-pourquoi, #sec-cn-secteurs, #sec-cn-compte, #sec-cn-sequence, #sec-cn-comptes-secteurs, #sec-cn-approches, #sec-cn-agregats, #sec-cn-concordance, #sec-cn-limites.
      Matière : docs/notes/annexe-comptes-nation.md. Les bases du PIB (1983/1997/2015) restent dans annexe-pib.qmd, à qui cette page renvoie. -->
 
 ## Pourquoi cette annexe {#sec-cn-pourquoi}
@@ -57,9 +57,26 @@ Deux rattachements commandent toute lecture ultérieure. Les administrations de 
 
 Dans les tableaux publiés, l'INS détaille en outre des sous-secteurs : les organismes de sécurité sociale sont isolés au sein des administrations publiques [@ins-cnat-2015, éd. 2019-2023, pp. 100-101], et la formation brute de capital fixe décompose les administrations publiques en administration centrale, collectivités locales et organismes de sécurité sociale [@ins-cnat-2015, éd. 2019-2023, p. 69]. Ces sous-secteurs commandent la [concordance avec les volumes](#sec-cn-concordance).
 
+## Lire un compte : emplois, ressources et solde {#sec-cn-compte}
+
+Avant de parcourir la séquence, il faut savoir lire **un** compte. Chaque compte a la forme d'un **T** : deux colonnes qui se font face. À droite, les **ressources** — ce que le secteur *reçoit* ; à gauche, les **emplois** — ce qu'il *verse* ou emploie. Une même opération se lit des deux côtés, car ce que l'un verse, un autre le reçoit : au niveau de la nation, les cotisations sociales sont un emploi des ménages qui les acquittent et une ressource des caisses qui les encaissent, et leurs deux totaux coïncident. C'est le principe de la partie double, étendu à l'économie entière [@ins-scnt97-presentation, p. 4].
+
+Un compte ne s'équilibre pas déjà : il est **construit** pour que ses deux colonnes fassent le même total, et le chiffre qui les égalise est le **solde**. Un compte ne naît pas de rien non plus : il **s'ouvre** sur le solde du compte précédent, inscrit en ressources ; il ajoute les opérations de sa propre étape ; il se **referme** sur son solde à lui, inscrit en emplois — lequel ouvrira le compte suivant. C'est ce report, de solde en solde, qui enchaîne les comptes.
+
+| **Emplois** — ce qui est versé (gauche) | **Ressources** — ce qui est reçu (droite) |
+|---|---|
+| | *solde du compte précédent, reporté* |
+| les opérations versées (impôts acquittés, cotisations payées, prestations servies…) | les opérations reçues (impôts encaissés, cotisations perçues, prestations touchées…) |
+| **= solde du compte** (le chiffre qui égalise les deux colonnes) | |
+| **Total** | **Total** (identique) |
+
+: La forme d'un compte : deux colonnes qui s'équilibrent par le solde {#tbl-cn-compte}
+
+Ainsi la valeur ajoutée du compte de production (son solde) devient la ressource du compte d'exploitation, dont le revenu d'exploitation ouvre l'affectation des revenus primaires, et ainsi de suite jusqu'à la capacité ou au besoin de financement. Le [tableau par secteur](#sec-cn-comptes-secteurs), plus bas, déroule ces deux colonnes compte par compte et secteur par secteur, dans les chiffres de l'INS, les soldes en italique ; c'est sur lui qu'on vérifie, année après année, que le total des emplois égale celui des ressources.
+
 ## La séquence des comptes {#sec-cn-sequence}
 
-Les acteurs une fois identifiés, la comptabilité nationale raconte la **vie de la valeur**, étape par étape, comme un récit en plusieurs chapitres. Chaque chapitre est un compte, et chaque compte répond à une question simple : d'où vient le revenu, qui le reçoit, qu'en fait-il ? Chaque compte se referme sur un **solde**, reporté en tête du compte suivant ; c'est ce chaînage, et non les chiffres pris un à un, qui fait la cohérence de l'ensemble.
+La forme d'un compte connue, la comptabilité nationale enchaîne ces T en suivant la valeur étape par étape. Chaque étape est un compte, et chaque compte répond à une question simple : d'où vient le revenu, qui le reçoit, qu'en fait-il ? Chaque compte se referme sur un **solde**, reporté en tête du compte suivant ; c'est ce chaînage, et non les chiffres pris un à un, qui fait la cohérence de l'ensemble.
 
 Les comptes de la nation ne sont donc pas un stock d'agrégats juxtaposés, mais « une séquence de six comptes courants et de deux comptes d'accumulation » [@ins-scnt97-presentation, p. 13]. Chaque compte est fermé par un solde : « le solde d'un compte est reporté dans le compte suivant et assure l'articulation de la séquence » [@ins-scnt97-presentation, p. 4]. Chaque solde peut être calculé **brut** ou **net**, selon qu'on déduit ou non la consommation de capital fixe, c'est-à-dire les amortissements [@ins-scnt97-presentation, p. 16].
 

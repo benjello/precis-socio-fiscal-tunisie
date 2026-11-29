@@ -1,0 +1,186 @@
+---
+title: "La vue par opération des comptes"
+subtitle: "Chaque opération : l'attendu de l'INS, ce que l'ouvrage reconstruit, la couverture"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+::: {.selecteur-plan}
+**Vues de l'ouvrage** (RFC 0001) — [Par les comptes (structure de l'ouvrage)](plan-comptes.html) · [Par thème (aide à la lecture)](plan-thematique.html) · **Vue par opération · couverture**
+:::
+
+Les sections de l'ouvrage, rangées par **case des comptes nationaux** et non par volume. Pour chaque opération : l'**attendu** de l'INS (éd. 2021-2025, année 2023, secteurs résidents et reste du monde), le **reconstruit** (somme des montants des sections documentées), et la **couverture**. La couverture est *indicative* : un montant peut ne couvrir qu'un secteur ou un sous-composant ; au-delà de 100 %, le reconstruit repose sur une base différente de l'INS, et l'écart est l'information utile. Page engendrée par `scripts/vues.py` ; elle vaut ce que vaut le registre, encore partiel (23 opérations documentées).
+
+## Compte de production
+
+### P.2 · Consommation intermédiaire
+
+attendu INS **126 610,6 MD** · reconstruit **2 576,2 MD** (2/2 sections chiffrées) · couverture **2 %**
+
+- [sec-bud-desagregation](annexe-budget-etat.html#sec-bud-desagregation) · annexe-budget-etat · apu_centrale → snf · 2 273,7 MD (2023) · source minfin-repartition-depenses-xls
+- [sec-fl-budg-comptes-moyens](finances_locales/_budgets.html#sec-fl-budg-comptes-moyens) · finances_locales · apu_locale → snf · 302,5 MD (2023) · source dgct-donnees-ouvertes
+
+## Compte d'exploitation
+
+### D.1 · Rémunération des salariés
+
+attendu INS **66 291,3 MD** · reconstruit **25 995,7 MD** (5/5 sections chiffrées) · couverture **39 %**
+
+- [sec-ri-reperes-budgetaires](remunerations_publiques/_regime_indiciaire.html#sec-ri-reperes-budgetaires) · remunerations_publiques · apu_centrale → menages · 21 696,6 MD (2023) · source minfin-repartition-depenses-xls
+- [sec-echanges-d1-recue](echanges/index.html#sec-echanges-d1-recue) · echanges · rdm → menages · 1 265,6 MD (2023) · source bct-balance-paiements
+- [sec-echanges-d1-versee](echanges/index.html#sec-echanges-d1-versee) · echanges · snf;sf;apu_centrale → rdm · 53,8 MD (2023) · source bct-balance-paiements
+- [sec-fl-budg-comptes-remunerations](finances_locales/_budgets.html#sec-fl-budg-comptes-remunerations) · finances_locales · apu_locale → menages · 689,4 MD (2023) · source dgct-donnees-ouvertes
+- [sec-ep-comptes](entreprises_publiques/_emploi_comptes.html#sec-ep-comptes) · entreprises_publiques · snf → menages · 2 290,3 MD (2023) · source minfin-ep-2022;minfin-ep-2024;minfin-ep-2025
+
+### D.29 · Autres Impôts sur la production
+
+attendu INS **2 472,9 MD** · reconstruit **0,0 MD** (0/2 sections chiffrée) · couverture **0 %**
+
+- [sec-cot-tfp](cotisations_sociales/_prelevements_salaires.html#sec-cot-tfp) · cotisations_sociales · snf;sf → apu_centrale · non chiffré
+- [sec-cot-foprolos](cotisations_sociales/_prelevements_salaires.html#sec-cot-foprolos) · cotisations_sociales · snf;sf → apu_centrale · non chiffré
+
+## Compte d'affectation des revenus primaires
+
+### D.2 · Impôts sur la production et les importations
+
+attendu INS **20 896,8 MD** · reconstruit **5 884,0 MD** (1/1 section chiffrée) · couverture **28 %**
+
+- [sec-fst-serie](fiscalite/_taxes_fonds_speciaux.html#sec-fst-serie) · fiscalite · snf;menages → apu_centrale · 5 884,0 MD (2023) · source minfin-recettes-fiscales
+
+### D.211 · TVA non déductible
+
+attendu INS **10 404,7 MD** · reconstruit **10 464,0 MD** (1/1 section chiffrée) · couverture **101 %**
+
+- [sec-tva](fiscalite/_tva.html#sec-tva) · fiscalite · snf;menages;sf → apu_centrale · 10 464,0 MD (2023) · source minfin-recettes-fiscales
+
+### D.212 · Droits et impôts sur les importations (hors TVA)
+
+attendu INS **2 293,5 MD** · reconstruit **1 849,0 MD** (1/1 section chiffrée) · couverture **81 %**
+
+- [sec-dd](fiscalite/_droits_douane.html#sec-dd) · fiscalite · snf;menages → apu_centrale · 1 849,0 MD (2023) · source minfin-recettes-fiscales
+
+### D.214 · Autres impôts sur les produits
+
+attendu INS **5 621,2 MD** · reconstruit **3 809,4 MD** (1/1 section chiffrée) · couverture **68 %**
+
+- [sec-droits-consommation](fiscalite/_droits_consommation.html#sec-droits-consommation) · fiscalite · snf;menages → apu_centrale · 3 809,4 MD (2023) · source minfin-recettes-fiscales
+
+### D.31 · Subventions sur les produits
+
+attendu INS **-11 926,3 MD** · reconstruit **-11 479,5 MD** (1/1 section chiffrée) · couverture **96 %**
+
+- [sec-compensation-longue-periode](compensation/_depense.html#sec-compensation-longue-periode) · compensation · apu_centrale → snf;menages · -11 479,5 MD (2023) · source bct-ra-1965
+
+### D.41 · Correction SIFIM
+
+attendu INS **22 462,0 MD** · reconstruit **5 856,1 MD** (2/2 sections chiffrées) · couverture **26 %**
+
+- [sec-dette-service](annexe-dette-publique.html#sec-dette-service) · annexe-dette-publique · apu_centrale → sf;rdm;menages · 5 830,5 MD (2023) · source minfin-service-dette-xls
+- [sec-fl-budg-comptes-interets](finances_locales/_budgets.html#sec-fl-budg-comptes-interets) · finances_locales · apu_locale → sf · 25,6 MD (2023) · source dgct-donnees-ouvertes
+
+### D.45 · Loyers nets des terres et redevances
+
+attendu INS **2 990,4 MD** · reconstruit **2 064,6 MD** (1/1 section chiffrée) · couverture **69 %**
+
+- [sec-echanges-redevance-gaz](echanges/index.html#sec-echanges-redevance-gaz) · echanges · rdm → apu_centrale · 2 064,6 MD (2023) · source minfin-recettes-non-fiscales-xls
+
+## Compte de distribution secondaire du revenu
+
+### D.5 · Impôts courants sur les revenus et le patrimoine
+
+attendu INS **16 774,9 MD** · reconstruit **16 030,8 MD** (2/2 sections chiffrées) · couverture **96 %**
+
+- [sec-irpp](fiscalite/_impot_revenu.html#sec-irpp) · fiscalite · menages → apu_centrale · 11 373,6 MD (2023) · source minfin-recettes-fiscales
+- [sec-impot-societes](fiscalite/_impot_societes.html#sec-impot-societes) · fiscalite · snf;sf → apu_centrale · 4 657,2 MD (2023) · source minfin-recettes-fiscales
+
+### D.61 · Cotisations sociales
+
+attendu INS **16 594,3 MD** · reconstruit **0,0 MD** (+ 12 200,7 MD figés sur une autre année, hors couverture) (3/6 sections chiffrées, dont 3 figées sur une année antérieure) · couverture **0 %**
+
+- [sec-cot-rendement](cotisations_sociales/_bilan.html#sec-cot-rendement) · cotisations_sociales · menages → apu_secu · 3 430,0 MD (figé) · source cnss-chiffres
+- [sec-cot-pensions-longue-periode](cotisations_sociales/_pensions.html#sec-cot-pensions-longue-periode) · cotisations_sociales · menages;apu_centrale → apu_secu · 5 245,5 MD (figé) · source cnrps-etats-financiers
+- [sec-cot-maladie-comptes](cotisations_sociales/_maladie.html#sec-cot-maladie-comptes) · cotisations_sociales · menages → apu_secu · 3 525,2 MD (figé) · source minfin-ep-2024
+- [sec-caisses-cnss-post-2004](caisses/_comptes_longue_periode.html#sec-caisses-cnss-post-2004) · caisses · menages → apu_secu · non chiffré · source minfin-ep-2024
+- [sec-cot-pensions-passage](cotisations_sociales/_pensions.html#sec-cot-pensions-passage) · cotisations_sociales · menages;apu_centrale → apu_secu · non chiffré · source minfin-ep-2024
+- [sec-cot-pensions-comptes](cotisations_sociales/_pensions.html#sec-cot-pensions-comptes) · cotisations_sociales · menages;apu_centrale → apu_secu · non chiffré · source cnrps-etats-financiers
+
+### D.62 · Prestations sociales en espece
+
+attendu INS **15 430,4 MD** · reconstruit **0,0 MD** (+ 9 862,9 MD figés sur une autre année, hors couverture) (2/6 sections chiffrées, dont 2 figées sur une année antérieure) · couverture **0 %**
+
+- [sec-vue-ensemble](retraites/_secteur_prive.html#sec-vue-ensemble) · retraites · apu_secu → menages · 4 013,6 MD (figé) · source cnss-chiffres
+- [sec-pf-longue-periode](prestations_sociales/_prestations_familiales.html#sec-pf-longue-periode) · prestations_sociales · apu_secu → menages · non chiffré
+- [sec-nc-vue-ensemble](prestations_sociales/_non_contributives.html#sec-nc-vue-ensemble) · prestations_sociales · apu_centrale → menages · non chiffré
+- [sec-cnrps-equilibre](retraites/_secteur_public.html#sec-cnrps-equilibre) · retraites · apu_secu → menages · 5 849,3 MD (figé) · source cnrps-etats-financiers
+- [sec-cnrps-equilibre-comptes](retraites/_secteur_public.html#sec-cnrps-equilibre-comptes) · retraites · apu_secu → menages · non chiffré · source cnrps-etats-financiers
+- [sec-cnrps-equilibre-passage](retraites/_secteur_public.html#sec-cnrps-equilibre-passage) · retraites · apu_secu → menages · non chiffré · source cnrps-guides-rapports
+
+### D.7 · Autres transferts courants
+
+attendu INS **23 051,3 MD** · reconstruit **944,6 MD** (1/1 section chiffrée) · couverture **4 %**
+
+- [sec-echanges-d7-versee](echanges/index.html#sec-echanges-d7-versee) · echanges · snf;sf;menages → rdm · 944,6 MD (2023) · source bct-balance-paiements
+
+### D.73 · Transferts courants entre admini. publiques
+
+attendu INS **5 872,0 MD** · reconstruit **599,1 MD** (1/1 section chiffrée) · couverture **10 %**
+
+- [sec-fl-transferts](finances_locales/_transferts.html#sec-fl-transferts) · finances_locales · apu_centrale → apu_locale · 599,1 MD (2023) · source dgct-donnees-ouvertes
+
+### D.75 · Autres transferts courants divers
+
+attendu INS **13 548,9 MD** · reconstruit **7 655,7 MD** (1/1 section chiffrée) · couverture **57 %**
+
+- [sec-echanges-d75-recue](echanges/index.html#sec-echanges-d75-recue) · echanges · rdm → menages · 7 655,7 MD (2023) · source bct-balance-paiements
+
+## Compte d'utilisation du revenu disponible
+
+### P.3 · Dépense de consommation finale
+
+attendu INS **146 510,2 MD** · reconstruit **0,0 MD** (+ 2 094,3 MD figés sur une autre année, hors couverture) (1/3 sections chiffrée, dont 1 figée sur une année antérieure) · couverture **0 %**
+
+- [sec-sante-couverture](sante/_couverture.html#sec-sante-couverture) · sante · apu_centrale;apu_secu → — · non chiffré
+- [sec-educ-depense](education/_depense.html#sec-educ-depense) · education · apu_centrale → — · non chiffré
+- [sec-soins-vue](prestations_sociales/_soins.html#sec-soins-vue) · prestations_sociales · apu_secu → menages · 2 094,3 MD (figé) · source cnam-etats-financiers-2011-2015
+
+## Compte de capital
+
+### D.9 · Transferts en capital
+
+attendu INS **5 155,2 MD** · reconstruit **0,0 MD** (0/1 section chiffrée) · couverture **0 %**
+
+- [sec-invest-transferts-capital](investissement/index.html#sec-invest-transferts-capital) · investissement · apu_centrale → snf;menages · non chiffré
+
+### P.51g · Formation Brute de capitale Fixe
+
+attendu INS **23 537,2 MD** · reconstruit **9 147,0 MD** (1/1 section chiffrée) · couverture **39 %**
+
+- [sec-invest-etat](investissement/index.html#sec-invest-etat) · investissement · apu_centrale → — · 9 147,0 MD (2023) · source minfin-repartition-depenses-xls
+
+## Compte extérieur Biens & Services
+
+### P.61 · Exportation de biens
+
+attendu INS **62 824,1 MD** · reconstruit **63 181,6 MD** (1/1 section chiffrée) · couverture **101 %**
+
+- [sec-echanges-p61](echanges/index.html#sec-echanges-p61) · echanges · rdm → — · 63 181,6 MD (2023) · source bct-balance-paiements
+
+### P.62 · Exportation de services
+
+attendu INS **16 593,8 MD** · reconstruit **16 703,4 MD** (1/1 section chiffrée) · couverture **101 %**
+
+- [sec-echanges-p62](echanges/index.html#sec-echanges-p62) · echanges · rdm → — · 16 703,4 MD (2023) · source bct-balance-paiements
+
+### P.71 · Importation de biens
+
+attendu INS **77 435,9 MD** · reconstruit **76 881,8 MD** (1/1 section chiffrée) · couverture **99 %**
+
+- [sec-echanges-p71](echanges/index.html#sec-echanges-p71) · echanges · — → rdm · 76 881,8 MD (2023) · source bct-balance-paiements
+
+### P.72 · Importation de services
+
+attendu INS **11 041,1 MD** · reconstruit **12 004,5 MD** (1/1 section chiffrée) · couverture **109 %**
+
+- [sec-echanges-p72](echanges/index.html#sec-echanges-p72) · echanges · — → rdm · 12 004,5 MD (2023) · source bct-balance-paiements
+
