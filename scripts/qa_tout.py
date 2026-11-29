@@ -103,6 +103,14 @@ def verifier() -> list[str]:
         bad.append("recoupement TVA : aucune année commune avec reconstruire_comptes")
     elif max(ec) > 0.2:
         bad.append(f"recoupement TVA : écart {max(ec):.2f} MD avec reconstruire_comptes (tolérance 0,2)")
+    for r in lire("qa-attendu-decompose.csv"):
+        if abs(float(r["D61_effectives"]) + float(r["D61_imputees"]) - float(r["D61_total"])) > 0.3:
+            bad.append(f"qa-attendu-decompose.csv : D.61 effectives + imputées ≠ total en {r['annee']}")
+        comp = sum(float(r[k]) for k in ("D62_securite_sociale", "D62_assurance_sociale", "D62_assurance_directe_employeur", "D62_autres"))
+        if abs(comp - float(r["D62_total"])) > 0.3:
+            bad.append(f"qa-attendu-decompose.csv : D.62 composantes ≠ total en {r['annee']}")
+        if abs(float(r["D61_imputees"]) - float(r["D62_assurance_directe_employeur"])) > 0.05:
+            bad.append(f"qa-attendu-decompose.csv : imputées ≠ assurance directe d'employeur en {r['annee']}")
     ess = lire("qa-essais.csv")
     ids = [r["id"] for r in ess]
     if len(ids) != len(set(ids)):
@@ -112,8 +120,9 @@ def verifier() -> list[str]:
         if c and subprocess.run(["git", "cat-file", "-e", f"{c}^{{commit}}"], cwd=RACINE,
                                 capture_output=True).returncode != 0:
             bad.append(f"qa-essais.csv : commit inconnu {c} ({r['id']})")
-        if r["remplace"] and r["remplace"] not in ids:
-            bad.append(f"qa-essais.csv : {r['id']} remplace {r['remplace']}, absent")
+        for cible in filter(None, r["remplace"].split(";")):
+            if cible not in ids:
+                bad.append(f"qa-essais.csv : {r['id']} remplace {cible}, absent")
     return bad
 
 

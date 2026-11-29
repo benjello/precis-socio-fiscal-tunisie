@@ -76,6 +76,14 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   en 2009 ; importations de biens 99 % ; impôts courants 87-112 %. Base 1983 (2001-2008) : impôts
   courants 97-98 %. Bases non raccordées. La ligne d'unité de la consommation finale est la même.
 
+- **D.61 / D.62 décomposés (agent de collecte S5-S6, 29/11)** : l'INS publie la ventilation de
+  l'attendu (tableau « Opérations agrégées (suite) », p. 36-38, `ins-cnat-2015`). Les 13-17 % de
+  D.61 non couverts étaient en grande partie des cotisations imputées (680 à 1 692 MD, 7 à 10 %),
+  qui n'ont pas de caisse ; les caisses couvrent les effectives à 91-106 %. D.62 : les trois caisses
+  sont au-dessus de la ligne « sécurité sociale » (103-111 %), pas en dessous. Valeurs dans
+  `precis/fr/_dev/qa-attendu-decompose.csv`, identités contrôlées par `--verifier`. Corrige la
+  lecture du bilan du 29/11 matin (« blocs manquants ») : le manque était de périmètre de l'attendu.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année

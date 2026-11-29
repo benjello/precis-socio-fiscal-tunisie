@@ -66,6 +66,19 @@ def main() -> int:
     for r in rows:
         L.append(f"| {r['annee']} | {fr(r['attendu'])} | {fr(r['CNSS'])} | {fr(r['CNRPS'])} | "
                  f"{fr(r['CNAM'])} | {fr(r['recon'])} | {r['couv']:.1f} % | {fr(r['hors_cnam'])} | {r['couv_hc']:.1f} % | {r['statuts']} |")
+    dec = {r["annee"]: r for r in csv.DictReader((FR / "_dev" / "qa-attendu-decompose.csv").open(encoding="utf-8"))}
+    L += ["", "### Attendu décomposé (INS)", "",
+          "L'attendu D.62 se ventile en prestations de sécurité sociale en espèces, assurance sociale "
+          "(assureurs), assurance directe d'employeur et autres (tableau « Opérations agrégées (suite) », "
+          "clé `ins-cnat-2015`). Les caisses se comparent à la première ligne.", "",
+          "| Année | Attendu | Sécurité sociale | Assurance sociale | Directe d'employeur | Autres | Proxy hors CNAM / sécurité sociale |",
+          "|---|---:|---:|---:|---:|---:|---:|"]
+    for r in rows:
+        d = dec.get(str(r["annee"]))
+        if d:
+            L.append(f"| {r['annee']} | {fr(float(d['D62_total']))} | {fr(float(d['D62_securite_sociale']))} | "
+                     f"{fr(float(d['D62_assurance_sociale']))} | {fr(float(d['D62_assurance_directe_employeur']))} | "
+                     f"{fr(float(d['D62_autres']))} | {100*r['hors_cnam']/float(d['D62_securite_sociale']):.1f} % |")
     L += ["", "Montants en millions de dinars courants.", "", "## Nature de l'écart", "",
           "- **La CNAM n'est pas dans D.62** : ses remboursements de soins sont des prestations sociales "
           "en nature (D.632 en comptabilité nationale) ; seules ses indemnités journalières relèvent de "

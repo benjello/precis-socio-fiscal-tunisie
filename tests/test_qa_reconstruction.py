@@ -57,3 +57,10 @@ def test_nomenclature_typographie_vs_contenu():
     assert not qn.tronque_de("Impôts directs", "Impôts courants sur les revenus")
     assert qn.noyau("Actions et titres d\u2019OPC") == qn.noyau("Actions et titres d'OPC")
     assert qn.noyau("Subventions d'investissement") != qn.noyau("Aides à l'investissement à recevoir")
+
+
+def test_remplace_accepte_une_liste():
+    ess = qa_tout.lire("qa-essais.csv")
+    ids = {r["id"] for r in ess}
+    liste = [c for r in ess for c in r["remplace"].split(";") if c]
+    assert all(c in ids for c in liste)

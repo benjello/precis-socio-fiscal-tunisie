@@ -94,7 +94,22 @@ def main() -> int:
     for r in rows:
         if r["recon_strict"]:
             L.append(f"| {r['annee']} | {fr(r['recon_strict'])} | {r['couv_strict']:.1f} % | {r['nature_strict']} |")
-    L += ["", "## Nature de l'écart", ""]
+    dec = {r["annee"]: r for r in csv.DictReader((FR / "_dev" / "qa-attendu-decompose.csv").open(encoding="utf-8"))}
+    L += ["", "### Attendu décomposé : cotisations effectives et imputées (INS)", "",
+          "L'INS publie la ventilation (tableau « Opérations agrégées (suite) », clé `ins-cnat-2015`, "
+          "`docs/notes/qa-collecte-autres-regimes-2026-11-29.md`). Les cotisations imputées ne passent "
+          "par aucune caisse : le terme de comparaison des caisses est la ligne des cotisations effectives.", "",
+          "| Année | Attendu | dont effectives | dont imputées | Recettes techniques / effectives | Cotisations seules / effectives |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for r in rows:
+        d = dec.get(str(r["annee"]))
+        if d and r["recon_strict"]:
+            eff = float(d["D61_effectives"])
+            L.append(f"| {r['annee']} | {fr(float(d['D61_total']))} | {fr(eff)} | {fr(float(d['D61_imputees']))} | "
+                     f"{100*r['recon']/eff:.1f} % | {100*r['recon_strict']/eff:.1f} % |")
+    L += ["", "Les deux colonnes de couverture encadrent les cotisations effectives : les recettes techniques "
+          "sont un majorant, les cotisations seules (2021-2023 sous hypothèse) un minorant probable.", "",
+          "## Nature de l'écart", ""]
     if tot_ra and cot_ra:
         a = max(set(tot_ra) & set(cot_ra))
         L.append(f"- **Cotisation stricte vs recettes totales (CNRPS, {a})** : cotisations seules "
@@ -105,6 +120,9 @@ def main() -> int:
           "régimes hors CNSS, CNRPS et CNAM, et cotisations imputées. D'où un écart de signe opposé.",
           "- **Millésime** : le registre fige CNSS et CNAM sur 2020 et le CNRPS sur 2019-2020 ; "
           "cette page lit chaque caisse à l'année de l'attendu.",
+          "- **Imputées** : l'écart à l'attendu contient les cotisations sociales imputées (1 001 MD en 2020, "
+          "soit 7,5 %), publiées par l'INS ; avec elles écartées, les caisses couvrent les cotisations "
+          "effectives à 92-96 % (cotisations seules) et 101-106 % (recettes techniques).",
           "- **Verdict** : en recettes techniques la couverture est de 92 à 96 % (majorant) ; ramenée "
           "aux cotisations seules du CNRPS elle tombe à 83-87 % (2020 mesuré, 2021-2023 sous hypothèse "
           "de part constante). Le reste, de l'ordre de 13 à 17 % de l'attendu, tient à un périmètre : "
