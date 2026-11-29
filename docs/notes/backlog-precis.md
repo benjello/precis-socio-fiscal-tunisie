@@ -34,6 +34,20 @@ extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances
   distinct de la base comptabilité nationale (journal du chantier 1, D4). Non engagé : à cadrer
   après le chantier 1 et avant tout dispositif suivant.
 
+## Rétropolation des comptes de la nation : pièces à obtenir (note du 29 novembre 2026)
+
+- [ ] **CD de la base 1997** (« le CD accompagnant ce volume contient la série des comptes 1997-2007 »,
+  cité dans `docs/notes/annexe-pib.md`) : non disponible à ce jour, à demander à l'INS ou à retrouver en
+  bibliothèque. Il permettrait de tester un raccord entre les bases 1983, 1997 et 2015 sur au moins trois
+  années définitives communes (aujourd'hui une seule pour 2015 contre 1997, deux pour 1997 contre 1983).
+- [ ] **Suite du tableau 4.1 d'UNdata** (séries 30 et 100, 1997-2008), pages déposées tronquées à 50 lignes ;
+  autre voie d'accès à trouver (jeux de données, DBnomics). Recherche confiée à un agent le 29 novembre 2026.
+- [ ] **Tableaux des ressources et des emplois** : la littérature (FMI 2017, SCN 2008 § 18) rétropole série par
+  série puis rééquilibre les soldes ; sans ces tableaux, aucune rétropolation des opérations de répartition
+  (D.1, D.5, D.61, D.62) n'existe dans l'entrepôt.
+- Décision attendue (QC6) : avec le comptable national. Voir `docs/notes/qa-retropolation-methodes-2026-11-29.md`
+  et `docs/notes/qa-questions-comptable-national.md`.
+
 ## Partage de la valeur ajoutée — rapatrié hors précis (7 novembre 2026)
 
 L'analyse du **partage de la valeur ajoutée travail/capital** (décomposition canonique salaire réel /
