@@ -7,6 +7,18 @@ Les questions de fond déjà dans le cahier `docs/notes/questions-expert-comptab
 gardent leur numéro (A22 à A26 ajoutées le 29/11). Montants en millions de dinars (MD) courants, base 2015
 sauf mention. Priorité : 1 = bloque la reconstruction, 2 = change un chiffre, 3 = précision.
 
+## Statut au 29 novembre 2026 (fin de journée)
+
+| Statut | Questions |
+|---|---|
+| **Tranchée par la norme** (SCN 2008, texte local `tunisia-data/data/raw/normes/SNA2008FR.pdf`) | QC18 : l'assistance sociale en espèces est une prestation d'assistance sociale, donc dans D.62 (§ 8.110) |
+| **En cours : agents de collecte** (réponse par les normes et la pratique de l'INS, notes `qa-reponses-*-2026-11-29.md`) | QC3, QC10, QC11, QC12, QC14, QC16 (cotisations) ; QC3, QC23, QC24, QC28, QC29 (propriété, extérieur) ; QC1, QC2, QC8, QC9, QC31 (lecture des PDF de l'INS) ; QC19 à QC22, QC26 (impôts, compensation) |
+| **À l'auteur** (décision de méthode ou lecture d'une pièce déjà rassemblée) | QC4, QC6, QC13, QC15, QC27 |
+| **Au comptable ou à l'INS seulement** (information interne que ni les normes ni les publications ne donnent) | QC5, QC7, QC17, QC25, QC30 ; plus, après le retour des agents, les questions qu'ils n'auront pas pu trancher |
+
+Règle : une question quitte cette liste quand une norme ou une publication la tranche, avec la citation
+dans la note de l'agent. Ce qui reste à la fin va au comptable, groupé par thème.
+
 ## A. Lecture de l'attendu
 
 | N° | Question | Mesuré | Ce que la réponse change | Prio |
