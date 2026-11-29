@@ -29,7 +29,7 @@ def nettoyer(t: str) -> str:
 def lire_questions() -> list[dict]:
     theme, out = "", []
     for ligne in NOTE.read_text(encoding="utf-8").split("\n"):
-        m = re.match(r"^## ([A-G])\. (.+)", ligne)
+        m = re.match(r"^## ([A-H])\. (.+)", ligne)
         if m:
             theme = f"{m.group(1)}. {m.group(2)}"
             continue

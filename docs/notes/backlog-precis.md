@@ -46,7 +46,7 @@ extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances
   série puis rééquilibre les soldes ; sans ces tableaux, aucune rétropolation des opérations de répartition
   (D.1, D.5, D.61, D.62) n'existe dans l'entrepôt.
 - [ ] **Envoi au comptable national** : feuille d'une page (`docs/notes/qa-envoi-comptable-cinq-questions.md`,
-  cinq questions) et page de navigation (`precis/fr/_dev/qa-questions.html`, 20 questions ouvertes sur 31).
+  cinq questions) et page de navigation (`precis/fr/_dev/qa-questions.html`, 30 questions ouvertes sur 41).
   En attente d'un contact (aucun nom au 29 novembre 2026). La forme du retour (fichier par mail, page publiée
   hors menu, fiches GitHub) reste à choisir ; rien n'est outillé tant que le contact n'est pas pris.
 - [x] **Relecture de la PR #921** (reconstruction QA) par la revue de code du dépôt : faite le 29 novembre 2026,
