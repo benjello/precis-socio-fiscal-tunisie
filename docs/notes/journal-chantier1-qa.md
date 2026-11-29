@@ -31,6 +31,15 @@ nationale INS) ne l'est pas et se documente. Les confondre donnerait de fausses 
 les commits »), on commite par incréments, en ne stageant QUE les fichiers neufs de la sonde,
 jamais les `M`/`??` de l'autre fil. Rembobinage = `git revert`/`reset` des commits ciblés.
 
+**D6 — `vues.py` lit le reconstruit à l'année de l'attendu** (feu vert de l'auteur le 29/11).
+Importe `charger_annuel` de la sonde ; série non résolue → `montant_reference` conservé, marqué
+« figé ». Le registre n'est pas modifié. Commits `fa6e08d8` (rembobinable par `git revert`).
+
+**D7 — les fichiers du fil non commité (plans, `vues.py`, `parties.yml`, annexe) sont commités**
+(`577d0ec8`, `fa6e08d8`, `2407086b`), sur consigne « commite régulièrement pour rembobiner ».
+
+**D8 — résolveur de séries au format long** (`63c74f73`) : 18 → 4 lignes « non résolu ».
+
 ## Constats chiffrés (vérifiés par le calcul)
 
 - **TVA (D.211), 2023** : attendu INS 10 404,7 MD ; reconstruit aligné 10 464,0 MD ; écart
@@ -42,6 +51,12 @@ jamais les `M`/`??` de l'autre fil. Rembobinage = `git revert`/`reset` des commi
   D.1 35→39 %, P.51g 31→39 %. (D.61/D.62 : réalignement partiel, autres lignes non résolues.)
 - **18 lignes « non résolu »** (colonne à sélecteur `|` ou série sans axe annuel simple) : la
   sonde ne tranche pas leur millésime — honnêteté, pas bug.
+
+- **D.61 (cas sale), 2020-2023** (`scripts/qa_reconstruction_d61.py`, `dev-qa-d61.qmd`) :
+  somme des recettes techniques CNSS+CNRPS+CNAM = 91,5 à 95,9 % de l'attendu INS (95,0 % en 2023),
+  stable d'une année à l'autre alors que le reconstruit est un MAJORANT (CNRPS : cotisations
+  seules = 83 % des recettes en 2020). Écart de périmètre (autres régimes, cotisations imputées),
+  pas de millésime. **Ne boucle pas à tolérance faible**, part restante à classer.
 
 ## Reports / à trancher par l'auteur (backlog)
 
