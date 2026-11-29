@@ -14,6 +14,7 @@ Il ne modifie aucun registre et n'écrit aucun essai : la ligne du registre des 
 from __future__ import annotations
 
 import csv
+import re
 import subprocess
 import sys
 from collections import defaultdict
@@ -138,9 +139,13 @@ def verifier() -> list[str]:
     ids = [r["id"] for r in ess]
     if len(ids) != len(set(ids)):
         bad.append("qa-essais.csv : identifiants en double")
+    superficiel = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=RACINE,
+                                 capture_output=True, text=True).stdout.strip() != "false"
     for r in ess:
         c = r["commit"]
-        if c and subprocess.run(["git", "cat-file", "-e", f"{c}^{{commit}}"], cwd=RACINE,
+        if c and superficiel and not re.fullmatch(r"[0-9a-f]{7,40}", c):
+            bad.append(f"qa-essais.csv : commit mal formé {c} ({r['id']})")
+        elif c and not superficiel and subprocess.run(["git", "cat-file", "-e", f"{c}^{{commit}}"], cwd=RACINE,
                                 capture_output=True).returncode != 0:
             bad.append(f"qa-essais.csv : commit inconnu {c} ({r['id']})")
         for cible in filter(None, r["remplace"].split(";")):
