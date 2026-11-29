@@ -6,6 +6,7 @@ Base 2015, 176 cellules complètes, 21 opérations reconstruites.
 - instable : autres_impots_produits 65 % ; fbcf 33 % ; importations_services 113 % ; impots_courants 102 % ; loyers 48 % ; subventions_produits 98 % ; transferts_courants_divers 57 % ; transferts_entre_administrations 16 %
 - anomalie : autres_transferts_courants 4 % ; consommation_finale 1828 % ; consommation_intermediaire 2 %
 - D.61 cotisations seules 83-87 % ; D.62 hors CNAM 86-92 % (2020-2023).
+- D.62 à grain fin (CNSS par branche + CNRPS + CNAM, 2018-2020) : 97.3-97.6 % de la ligne « sécurité sociale » de l'INS.
 - Lignes du registre : 31 chiffrées, 1 non résolues, 29 figées sur une année passée.
 - Nomenclature : 43 couples (base, opération) aux libellés INS qui changent de sens ou de mots à examiner (`qa-nomenclatures.csv`) ; les codes SCN restent stables.
 - Recoupement TVA avec `reconstruire_comptes` (S13) : écart maximal 0.00 MD sur 9 ans.

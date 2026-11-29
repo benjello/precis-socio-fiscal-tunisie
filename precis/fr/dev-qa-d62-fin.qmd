@@ -1,0 +1,22 @@
+---
+title: "QA — D.62 à grain fin (2018-2020)"
+subtitle: "Page de développement : prestations par caisse contre la ligne « sécurité sociale » de l'INS"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1. Le proxy hors personnel (essai E10) est remplacé par des séries de prestations (voir l'en-tête de `scripts/qa_reconstruction_d62_fin.py`). Montants en millions de dinars courants ; sources ligne à ligne dans `precis/fr/_dev/qa-sources-collectees.csv`.
+
+| Année | INS, sécurité sociale | CNSS stricte | CNSS large | CNRPS dépenses | CNAM indemnités | Reconstruit strict | Couverture | Reconstruit large | Couverture |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2018 | 8 272,5 | 3 377,7 | 3 411,9 | 4 634,9 | 60,9 | 8 073,6 | 97.6 % | 8 107,8 | 98.0 % |
+| 2019 | 9 600,6 | 3 790,3 | 3 811,3 | 5 489,0 | 66,3 | 9 345,7 | 97.3 % | 9 366,7 | 97.6 % |
+| 2020 | 10 322,3 | 4 159,9 | 4 183,9 | 5 849,3 | 64,9 | 10 074,1 | 97.6 % | 10 098,1 | 97.8 % |
+
+## Nature de l'écart
+
+- **Dépenses du régime général de la CNRPS** : total des dépenses du régime, pensions et allocations comprises ; la part de prestations strictement en espèces n'est pas isolée (hypothèse : l'essentiel).
+- **Autres régimes de sécurité sociale** (régimes spéciaux, caisses non couvertes) : non reconstruits.
+- **Indemnités de la CNAM** : seules les indemnités de maladie et de couches sont lues ; les prestations en espèces des accidents du travail et maladies professionnelles sont introuvables (S3).
+- **Verdict** : sur 2018-2020 l'écart à la ligne de l'INS est d'un petit nombre de points ; il reste à classer entre autres régimes, AT-MP et part non strictement en espèces des dépenses de la CNRPS.
