@@ -22,7 +22,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DEV = RACINE / "precis" / "fr" / "_dev"
 SONDES = ["qa_reconstruction_tva.py", "qa_reconstruction_couverture.py",
-          "qa_reconstruction_d61.py", "qa_reconstruction_d62.py", "qa_reconstruction_annees.py"]
+          "qa_nomenclatures.py", "qa_reconstruction_d61.py", "qa_reconstruction_d62.py", "qa_reconstruction_annees.py"]
 
 
 def lancer() -> None:
@@ -66,6 +66,10 @@ def bilan() -> list[str]:
     nr = sum(1 for r in lc if r["classe"] == "non résolu")
     lignes.append(f"- Lignes du registre : {len(lc)} chiffrées, {nr} non résolues, "
                   f"{sum(1 for r in lc if r['classe']=='millésime périmé')} figées sur une année passée.")
+    nom = lire("qa-nomenclatures.csv")
+    ex = {(r["base"], r["operation"]) for r in nom if r["changement"] == "à examiner"}
+    lignes.append(f"- Nomenclature : {len(ex)} couples (base, opération) aux libellés INS qui changent de sens ou de mots à examiner "
+                  f"(`qa-nomenclatures.csv`) ; les codes SCN restent stables.")
     ecarts = recoupement_tva()
     if ecarts:
         lignes.append(f"- Recoupement TVA avec `reconstruire_comptes` (S13) : écart maximal {max(ecarts):.2f} MD sur {len(ecarts)} ans.")

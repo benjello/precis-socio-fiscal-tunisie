@@ -49,3 +49,11 @@ def test_classement():
 
 def test_invariants_du_depot():
     assert qa_tout.verifier() == []
+
+
+def test_nomenclature_typographie_vs_contenu():
+    import qa_nomenclatures as qn
+    assert qn.tronque_de("Impôts courants sur les revenus et le patri-", "Impôts courants sur les revenus et le patrimoine")
+    assert not qn.tronque_de("Impôts directs", "Impôts courants sur les revenus")
+    assert qn.noyau("Actions et titres d\u2019OPC") == qn.noyau("Actions et titres d'OPC")
+    assert qn.noyau("Subventions d'investissement") != qn.noyau("Aides à l'investissement à recevoir")

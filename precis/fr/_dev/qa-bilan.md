@@ -7,4 +7,5 @@ Base 2015, 128 cellules complètes, 16 opérations reconstruites.
 - anomalie : autres_transferts_courants 4 % ; consommation_finale 1828 % ; consommation_intermediaire 2 %
 - D.61 cotisations seules 83-87 % ; D.62 hors CNAM 86-92 % (2020-2023).
 - Lignes du registre : 31 chiffrées, 4 non résolues, 26 figées sur une année passée.
+- Nomenclature : 43 couples (base, opération) aux libellés INS qui changent de sens ou de mots à examiner (`qa-nomenclatures.csv`) ; les codes SCN restent stables.
 - Recoupement TVA avec `reconstruire_comptes` (S13) : écart maximal 0.00 MD sur 9 ans.

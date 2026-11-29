@@ -18,6 +18,11 @@ bonnes méthodes. Rien ne se perd, tout se rembobine.
    base 2015 ; les variantes D.61 et D.62 s'ajoutent aux sommes d'origine.
 6. **Une source écartée est consignée avec sa raison**, pour ne pas la reprendre sans nouvelle
    information (colonne `a_revoir_si`).
+7. **Une rupture de nomenclature se consigne, elle ne se raccorde pas.** SCN 1993 / 2008, bases
+   INS 1983 / 1997 / 2015, MBP5 / MBP6, présentation budgétaire de l'État, périmètre des caisses :
+   avant d'additionner deux séries ou deux années, vérifier que libellé et périmètre sont les mêmes ;
+   sinon noter la rupture (`precis/fr/_dev/qa-nomenclatures.csv`, section « Nomenclatures » des notes
+   de collecte) et ne pas conclure à travers elle.
 
 ## Points de retour (étiquettes git locales, non poussées)
 
