@@ -58,6 +58,11 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   seules = 83 % des recettes en 2020). Écart de périmètre (autres régimes, cotisations imputées),
   pas de millésime. **Ne boucle pas à tolérance faible**, part restante à classer.
 
+- **Affinage (autonomie, 29/11)** : D.61 ramené aux cotisations seules du CNRPS = 83-87 % (2020
+  mesuré, 2021-2023 sous hypothèse de part constante de 2020) ; D.62 hors CNAM (soins en nature =
+  D.632) = 86-92 %. Les deux restent sous l'attendu : blocs à chiffrer = autres régimes,
+  cotisations imputées, IJ de la CNAM, assistance sociale en espèces.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année

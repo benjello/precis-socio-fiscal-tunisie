@@ -17,9 +17,18 @@ Page **hors menu**, sonde du chantier 1. Reconstruit = somme des *recettes techn
 
 Montants en millions de dinars courants.
 
+### Variante : CNRPS ramenée aux cotisations seules
+
+| Année | Reconstruit (cotisations seules) | Couverture | Nature de la valeur CNRPS |
+|---|---:|---:|---|
+| 2020 | 11 288,2 | 85.1 % | mesuré |
+| 2021 | 12 147,4 | 87.0 % | hypothèse (part 2020) |
+| 2022 | 13 165,1 | 83.1 % | hypothèse (part 2020) |
+| 2023 | 14 334,4 | 86.4 % | hypothèse (part 2020) |
+
 ## Nature de l'écart
 
 - **Cotisation stricte vs recettes totales (CNRPS, 2020)** : cotisations seules 4 333,0 MD sur 5 245,5 MD de recettes du régime général, soit 83 % ; le reste est la péréquation et d'autres produits. Le reconstruit ci-dessus ne retranche pas cette part : il surestime donc la cotisation stricte.
 - **Ce que l'attendu inclut en plus** (à documenter, non quantifié ici) : cotisations des régimes hors CNSS, CNRPS et CNAM, et cotisations imputées. D'où un écart de signe opposé.
 - **Millésime** : le registre fige CNSS et CNAM sur 2020 et le CNRPS sur 2019-2020 ; cette page lit chaque caisse à l'année de l'attendu.
-- **Verdict** : la couverture est stable (voir le tableau, de l'ordre de 92 à 96 % sur 2020-2023) alors que le reconstruit est un majorant : l'attendu contient donc des cotisations que ces trois caisses n'enregistrent pas (autres régimes, cotisations imputées). L'écart tient à un périmètre, il n'est pas un trou de millésime ; à tolérance très faible D.61 ne se boucle PAS encore, et la part restante est à classer (autres régimes, imputées).
+- **Verdict** : en recettes techniques la couverture est de 92 à 96 % (majorant) ; ramenée aux cotisations seules du CNRPS elle tombe à 83-87 % (2020 mesuré, 2021-2023 sous hypothèse de part constante). Le reste, de l'ordre de 13 à 17 % de l'attendu, tient à un périmètre : régimes hors CNSS, CNRPS et CNAM, cotisations imputées. D.61 ne boucle PAS à tolérance faible ; ces deux blocs sont à chiffrer (annuaires des régimes, compte des administrations).

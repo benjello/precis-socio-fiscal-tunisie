@@ -48,16 +48,34 @@ def main() -> int:
         recon = sum(v for v, _ in parts.values())
         statuts = "/".join(sorted({s for _, s in parts.values()}))
         rows.append({"annee": an, "attendu": attendu, **{c: parts.get(c, (None,))[0] for c in CAISSES},
-                     "recon": recon, "ecart": attendu - recon, "couv": 100 * recon / attendu,
+                     "recon": recon, "recon_strict": None, "ecart": attendu - recon, "couv": 100 * recon / attendu,
                      "statuts": statuts})
+
+    # Variante « cotisations seules » : CNRPS ramenée aux cotisations seules. 2019-2020 : série du
+    # rapport d'activité ; 2021-2023 : HYPOTHÈSE, part de 2020 (cotisations seules / recettes
+    # techniques du ministère) supposée constante.
+    part = cot_ra[2020] / rt[("CNRPS", 2020)][0] if 2020 in cot_ra and ("CNRPS", 2020) in rt else None
+    for r in rows:
+        an = r["annee"]
+        if an in cot_ra:
+            cnrps_s, nature = cot_ra[an], "mesuré"
+        elif part is not None:
+            cnrps_s, nature = part * r["CNRPS"], "hypothèse (part 2020)"
+        else:
+            continue
+        r["recon_strict"] = r["recon"] - r["CNRPS"] + cnrps_s
+        r["couv_strict"] = 100 * r["recon_strict"] / r["attendu"]
+        r["nature_strict"] = nature
 
     with (FR / "_dev" / "qa-d61.csv").open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["annee", "attendu_INS_D61_MDT", "CNSS_rt", "CNRPS_rt", "CNAM_rt",
-                    "reconstruit_MDT", "ecart_MDT", "couverture_pct", "statuts_minfin"])
+                    "reconstruit_MDT", "ecart_MDT", "couverture_pct", "reconstruit_cotisations_seules_MDT", "couverture_cotisations_seules_pct", "nature_cnrps_seules", "statuts_minfin"])
         for r in rows:
             w.writerow([r["annee"], r["attendu"], r["CNSS"], r["CNRPS"], r["CNAM"],
-                        round(r["recon"], 1), round(r["ecart"], 1), round(r["couv"], 1), r["statuts"]])
+                        round(r["recon"], 1), round(r["ecart"], 1), round(r["couv"], 1),
+                        round(r["recon_strict"], 1) if r["recon_strict"] else "", round(r["couv_strict"], 1) if r["recon_strict"] else "",
+                        r.get("nature_strict", ""), r["statuts"]])
 
     L = ["---", 'title: "QA — D.61 cotisations sociales (cas sale)"',
          'subtitle: "Page de développement : attendu INS, trois caisses, écart et nature"',
@@ -70,7 +88,13 @@ def main() -> int:
     for r in rows:
         L.append(f"| {r['annee']} | {fr(r['attendu'])} | {fr(r['CNSS'])} | {fr(r['CNRPS'])} | "
                  f"{fr(r['CNAM'])} | {fr(r['recon'])} | {fr(r['ecart'])} | {r['couv']:.1f} % | {r['statuts']} |")
-    L += ["", "Montants en millions de dinars courants.", "", "## Nature de l'écart", ""]
+    L += ["", "Montants en millions de dinars courants.", "",
+          "### Variante : CNRPS ramenée aux cotisations seules", "",
+          "| Année | Reconstruit (cotisations seules) | Couverture | Nature de la valeur CNRPS |", "|---|---:|---:|---|"]
+    for r in rows:
+        if r["recon_strict"]:
+            L.append(f"| {r['annee']} | {fr(r['recon_strict'])} | {r['couv_strict']:.1f} % | {r['nature_strict']} |")
+    L += ["", "## Nature de l'écart", ""]
     if tot_ra and cot_ra:
         a = max(set(tot_ra) & set(cot_ra))
         L.append(f"- **Cotisation stricte vs recettes totales (CNRPS, {a})** : cotisations seules "
@@ -81,11 +105,11 @@ def main() -> int:
           "régimes hors CNSS, CNRPS et CNAM, et cotisations imputées. D'où un écart de signe opposé.",
           "- **Millésime** : le registre fige CNSS et CNAM sur 2020 et le CNRPS sur 2019-2020 ; "
           "cette page lit chaque caisse à l'année de l'attendu.",
-          "- **Verdict** : la couverture est stable (voir le tableau, de l'ordre de 92 à 96 % sur "
-          "2020-2023) alors que le reconstruit est un majorant : l'attendu contient donc des cotisations "
-          "que ces trois caisses n'enregistrent pas (autres régimes, cotisations imputées). L'écart "
-          "tient à un périmètre, il n'est pas un trou de millésime ; à tolérance très faible D.61 ne se "
-          "boucle PAS encore, et la part restante est à classer (autres régimes, imputées).", ""]
+          "- **Verdict** : en recettes techniques la couverture est de 92 à 96 % (majorant) ; ramenée "
+          "aux cotisations seules du CNRPS elle tombe à 83-87 % (2020 mesuré, 2021-2023 sous hypothèse "
+          "de part constante). Le reste, de l'ordre de 13 à 17 % de l'attendu, tient à un périmètre : "
+          "régimes hors CNSS, CNRPS et CNAM, cotisations imputées. D.61 ne boucle PAS à tolérance "
+          "faible ; ces deux blocs sont à chiffrer (annuaires des régimes, compte des administrations).", ""]
     (FR / "dev-qa-d61.qmd").write_text("\n".join(L), encoding="utf-8")
     for r in rows:
         print(f"{r['annee']}  attendu {fr(r['attendu']):>10}  recon {fr(r['recon']):>10}  couv {r['couv']:5.1f} %  [{r['statuts']}]")
