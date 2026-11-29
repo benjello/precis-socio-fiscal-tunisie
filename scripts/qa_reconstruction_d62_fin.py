@@ -69,6 +69,27 @@ def main() -> int:
         L.append(f"| {r['annee']} | {fr(r['attendu'])} | {fr(r['cnss_s'])} | {fr(r['cnss_l'])} | {fr(r['cnrps'])} | "
                  f"{fr(r['ij'])} | {fr(r['recon_s'])} | {100*r['recon_s']/r['attendu']:.1f} % | {fr(r['recon_l'])} | "
                  f"{100*r['recon_l']/r['attendu']:.1f} % |")
+    # Amen social : crédits affectés 2021-2023 (pas des réalisations), face aux « autres prestations
+    # sociales en espèces » de l'INS. Indicateur seul : aucune conclusion, périmètres non établis.
+    amen = {}
+    for l in csv.DictReader((CACHE / "mas-amen-social-2023-credits-bruts.csv").open(encoding="utf-8")):
+        if l["indicateur"] == "sous-total transferts directs":
+            amen[int(l["annee"])] = float(l["valeur"]) / 1000.0   # milliers de dinars -> MD
+    with (FR / "_dev" / "qa-amen-social.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["annee", "credits_transferts_directs_MD", "ins_autres_prestations_en_especes_MD", "rapport_pct"])
+        for an in sorted(amen):
+            autres = float(dec[an]["D62_autres"])
+            w.writerow([an, round(amen[an], 1), autres, round(100 * amen[an] / autres, 1)])
+    L += ["", "### Amen social (indicateur, crédits et non réalisations)", "",
+          "Crédits affectés du programme Amen social, sous-total des transferts directs (MAS, suivi et "
+          "évaluation 2023, tableau 1, `mas-amen-social-2023-credits-bruts`), face à la ligne « autres "
+          "prestations sociales en espèces » de l'INS. Les crédits ne sont pas des réalisations et "
+          "le périmètre de la ligne de l'INS n'est pas établi : aucune conclusion.", "",
+          "| Année | Crédits Amen social, transferts directs | INS, autres prestations en espèces | Rapport |", "|---|---:|---:|---:|"]
+    for an in sorted(amen):
+        autres = float(dec[an]["D62_autres"])
+        L.append(f"| {an} | {fr(amen[an])} | {fr(autres)} | {100*amen[an]/autres:.0f} % |")
     L += ["", "## Nature de l'écart", "",
           "- **Dépenses du régime général de la CNRPS** : total des dépenses du régime, pensions et allocations "
           "comprises ; la part de prestations strictement en espèces n'est pas isolée (hypothèse : l'essentiel).",
