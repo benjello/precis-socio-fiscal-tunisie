@@ -56,6 +56,32 @@ def base_de(serie: str) -> str:
     return "budgétaire/caisse" if any(s.startswith(p) for p in PREFIXES_BUDGETAIRES) else "autre"
 
 
+def _charger_long(rd, colonne: str) -> dict[int, float] | None:
+    """Série au format long (annee + indicateur|variable + valeur) : la colonne du registre
+    désigne l'indicateur (égalité, sinon préfixe unique). Sélecteurs `|` : non résolus."""
+    if colonne.startswith("|") or "valeur" not in (rd.fieldnames or []):
+        return None
+    cle = next((c for c in ("indicateur", "variable") if c in rd.fieldnames), None)
+    if cle is None:
+        return None
+    lignes = list(rd)
+    noms = {l[cle] for l in lignes}
+    if colonne in noms:
+        choisi = {colonne}
+    else:
+        choisi = {n for n in noms if n.startswith(colonne)}
+    if len(choisi) != 1:
+        return None
+    out: dict[int, float] = {}
+    for l in lignes:
+        if l[cle] in choisi:
+            try:
+                out[int(l["annee"])] = float(l["valeur"])
+            except (ValueError, TypeError):
+                pass
+    return out or None
+
+
 def charger_annuel(serie: str, colonne: str) -> dict[int, float] | None:
     """{annee: valeur} si la série a un axe 'annee' ET la colonne existe telle quelle ; sinon None."""
     p = CACHE / f"{serie}.csv"
@@ -63,8 +89,10 @@ def charger_annuel(serie: str, colonne: str) -> dict[int, float] | None:
         return None
     with p.open(encoding="utf-8") as fh:
         rd = csv.DictReader(fh)
-        if rd.fieldnames is None or "annee" not in rd.fieldnames or colonne not in rd.fieldnames:
+        if rd.fieldnames is None or "annee" not in rd.fieldnames:
             return None
+        if colonne not in rd.fieldnames:
+            return _charger_long(rd, colonne)
         out: dict[int, float] = {}
         for l in rd:
             try:
