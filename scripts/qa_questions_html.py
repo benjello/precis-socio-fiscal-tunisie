@@ -134,12 +134,9 @@ def liste_complete(qs: list[dict]) -> str:
     ouv = [q for q in qs if q["dest"] != "Réglée"]
     out = ["# Questions ouvertes sur les comptes de la nation et le budget",
            "",
-           "Document engendré par `scripts/qa_questions_html.py --liste` : ne pas modifier à la main. "
-           "Sans destinataire ni signature, à adapter à l'envoi. Les questions de comptabilité nationale et de "
-           "budget sont toutes posées au comptable national ; l'auteur n'en tranche aucune seul. "
-           "Priorité : 1 = bloque la reconstruction, 2 = change un chiffre, 3 = précision. Les cinq points de la feuille d'une page "
-           "(`qa-envoi-comptable-cinq-questions.md`) en sont un sous-ensemble.",
-           "", f"{len(ouv)} questions ouvertes. Suivi et réponses déjà établies : `precis/fr/_dev/qa-questions.html`.", ""]
+           "Montants en millions de dinars (MD) courants. Priorité : 1 = bloque la reconstruction, "
+           "2 = change un chiffre, 3 = précision.",
+           "", f"{len(ouv)} questions.", ""]
     themes = []
     for q in ouv:
         if q["theme"] not in themes:
@@ -147,7 +144,7 @@ def liste_complete(qs: list[dict]) -> str:
     for t in sorted(themes):
         out += [f"## {t}", ""]
         for q in sorted((x for x in ouv if x["theme"] == t), key=lambda x: (x["prio"], int(x["id"][2:]))):
-            out += [f"**{q['id']}** (priorité {q['prio']}) {q['question']}", "",
+            out += [f"**{q['id']}** (priorité {q['prio']}) {re.sub(r' \(A\d+\)', '', q['question'])}", "",
                     f"- Déjà établi : {q['reponse']}", f"- Ce que la réponse change : {q['effet']}", ""]
     return "\n".join(out)
 
