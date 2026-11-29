@@ -69,7 +69,7 @@ sauf mention. Priorité : 1 = bloque la reconstruction, 2 = change un chiffre, 3
 
 ## G. À ne pas poser au comptable (pour mémoire)
 
-- Sens de « CRCD » et « RNSA » dans la demande initiale : introuvables dans le précis, le glossaire, `tunisia-data` et le JORT ; question pour l'auteur.
+- Sens de « CRCD » dans la demande initiale : introuvable dans le précis, le glossaire, `tunisia-data` et le JORT ; question pour l'auteur. « RNSA » était une faute de frappe pour RSNA (régime des salariés non agricoles de la CNSS, déjà compté).
 - Câblage de la consommation finale (série CNAM en milliers de dinars, registre en MD), `montant_reference` figés sur 2020 : corrections du registre, décision de l'auteur.
 - Accès à l'information auprès de la CNRPS (cotisations et prestations seules 2021-2023) : démarche à décider.
 
