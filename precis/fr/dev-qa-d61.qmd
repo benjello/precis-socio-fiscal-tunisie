@@ -1,0 +1,48 @@
+---
+title: "QA — D.61 cotisations sociales (cas sale)"
+subtitle: "Page de développement : attendu INS, trois caisses, écart et nature"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1. Reconstruit = somme des *recettes techniques* de la CNSS, de la CNRPS et de la CNAM (rapport du ministère sur les entreprises publiques). C'est un **majorant** de la cotisation stricte : la CNRPS y inclut la péréquation.
+
+| Année | Attendu INS | CNSS | CNRPS | CNAM | Reconstruit | Écart | Couverture | Statut (minfin) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 2020 | 13 272,2 | 3 430,0 | 5 518,8 | 3 525,2 | 12 474,0 | 798,2 | 94.0 % | sans mention |
+| 2021 | 13 970,4 | 3 749,2 | 5 807,8 | 3 838,3 | 13 395,3 | 575,1 | 95.9 % | réalisé |
+| 2022 | 15 839,9 | 4 168,7 | 6 197,6 | 4 130,5 | 14 496,8 | 1 343,1 | 91.5 % | réalisé |
+| 2023 | 16 594,3 | 4 556,9 | 6 666,4 | 4 543,5 | 15 766,8 | 827,5 | 95.0 % | estimation/provisoire |
+
+Montants en millions de dinars courants.
+
+### Variante : CNRPS ramenée aux cotisations seules
+
+| Année | Reconstruit (cotisations seules) | Couverture | Nature de la valeur CNRPS |
+|---|---:|---:|---|
+| 2020 | 11 288,2 | 85.1 % | mesuré |
+| 2021 | 12 147,4 | 87.0 % | hypothèse (part 2020) |
+| 2022 | 13 165,1 | 83.1 % | hypothèse (part 2020) |
+| 2023 | 14 334,4 | 86.4 % | hypothèse (part 2020) |
+
+### Attendu décomposé : cotisations effectives et imputées (INS)
+
+L'INS publie la ventilation (tableau « Opérations agrégées (suite) », clé `ins-cnat-2015`, `docs/notes/qa-collecte-autres-regimes-2026-11-29.md`). Les cotisations imputées ne passent par aucune caisse : le terme de comparaison des caisses est la ligne des cotisations effectives.
+
+| Année | Attendu | dont effectives | dont imputées | Recettes techniques / effectives | Cotisations seules / effectives |
+|---|---:|---:|---:|---:|---:|
+| 2020 | 13 272,2 | 12 270,9 | 1 001,3 | 101.7 % | 92.0 % |
+| 2021 | 13 970,4 | 12 848,7 | 1 121,7 | 104.3 % | 94.5 % |
+| 2022 | 15 839,9 | 14 424,5 | 1 415,4 | 100.5 % | 91.3 % |
+| 2023 | 16 594,3 | 14 902,1 | 1 692,3 | 105.8 % | 96.2 % |
+
+Les deux colonnes de couverture encadrent les cotisations effectives : les recettes techniques sont un majorant, les cotisations seules (2021-2023 sous hypothèse) un minorant probable.
+
+## Nature de l'écart
+
+- **Cotisation stricte vs recettes totales (CNRPS, 2020)** : cotisations seules 4 333,0 MD sur 5 245,5 MD de recettes du régime général, soit 83 % ; le reste est la péréquation et d'autres produits. Le reconstruit ci-dessus ne retranche pas cette part : il surestime donc la cotisation stricte.
+- **Ce que l'attendu inclut en plus** (à documenter, non quantifié ici) : cotisations des régimes hors CNSS, CNRPS et CNAM, et cotisations imputées. D'où un écart de signe opposé.
+- **Millésime** : le registre fige CNSS et CNAM sur 2020 et le CNRPS sur 2019-2020 ; cette page lit chaque caisse à l'année de l'attendu.
+- **Imputées** : l'écart à l'attendu contient les cotisations sociales imputées (1 001 MD en 2020, soit 7,5 %), publiées par l'INS ; avec elles écartées, les caisses couvrent les cotisations effectives à 92-96 % (cotisations seules) et 101-106 % (recettes techniques).
+- **Verdict** : en recettes techniques la couverture est de 92 à 96 % (majorant) ; ramenée aux cotisations seules du CNRPS elle tombe à 83-87 % (2020 mesuré, 2021-2023 sous hypothèse de part constante). Le reste, de l'ordre de 13 à 17 % de l'attendu, tient à un périmètre : régimes hors CNSS, CNRPS et CNAM, cotisations imputées. D.61 ne boucle PAS à tolérance faible ; ces deux blocs sont à chiffrer (annuaires des régimes, compte des administrations).

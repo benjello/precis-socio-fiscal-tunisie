@@ -1,0 +1,38 @@
+---
+title: "QA — reconstruction par secteur"
+subtitle: "Page de développement : chaque groupe de lignes comparé à l'attendu de son secteur"
+format:
+  html:
+    include-in-header: ../accueil.html
+---
+
+Page **hors menu**, sonde du chantier 1 (décision de l'auteur du 29/11, QC28). Chaque groupe de lignes du registre (opération, côté, secteur payeur ou bénéficiaire) est comparé à l'attendu de l'INS pour le **même secteur** et le même côté, base 2015, dernière édition. Le classement ne porte que sur les années définitives ; une étoile marque une année non définitive. Choix commentés : `docs/notes/qa-choix-pour-le-comptable-national.md`.
+
+| Opération | Côté | Secteurs | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | Lecture |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| autres_impots_produits | ressources | apu_centrale | 61 % | 64 % | 66 % | 67 % | 66 % | 67 % | 68 % | 69 % | 69 % | 74 % * | 69 % * | stable mais éloignée |
+| autres_transferts_courants | ressources | rdm | — | — | — | — | 92 % | 88 % | 122 % | 104 % | 89 % | 57 % * | — | instable |
+| consommation_finale | emplois | apu_secu | 107 % | 88 % | 80 % | 119 % | 103 % | 99 % | 82 % | — | — | — | — | instable |
+| consommation_intermediaire | emplois | apu_centrale | 57 % | 56 % | 53 % | 49 % | 55 % | 72 % | 62 % | 61 % | 66 % | 68 % * | 68 % * | instable |
+| consommation_intermediaire | emplois | apu_locale | 91 % | 94 % | 94 % | 86 % | 96 % | 95 % | 96 % | 96 % | 76 % | — | — | instable |
+| cotisations_sociales | ressources | apu_secu | — | — | — | — | 74 % | 74 % | — | — | — | — | — | stable mais éloignée |
+| exportations_biens | emplois | rdm | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 99 % | 101 % | 100 % * | — | bouclée |
+| exportations_services | emplois | rdm | 97 % | 96 % | 98 % | 98 % | 104 % | 95 % | 101 % | 105 % | 101 % | 105 % * | — | stable mais éloignée |
+| fbcf | emplois | apu_centrale | 115 % | 121 % | 120 % | 127 % | 137 % | 142 % | 188 % | 199 % | 187 % | 173 % * | 189 % * | instable |
+| importations_biens | ressources | rdm | 97 % | 96 % | 97 % | 98 % | 98 % | 98 % | 98 % | — | 99 % | 99 % * | — | bouclée |
+| importations_services | ressources | rdm | 120 % | 120 % | 119 % | 116 % | 108 % | 111 % | 107 % | 110 % | 109 % | 113 % * | — | instable |
+| impots_courants | ressources | apu_centrale | 98 % | 100 % | 100 % | 92 % | 111 % | 104 % | 106 % | 106 % | 96 % | 103 % * | 112 % * | instable |
+| impots_importations | ressources | apu_centrale | 80 % | 73 % | 78 % | 85 % | 81 % | 82 % | 80 % | 81 % | 81 % | 79 % * | 80 % * | stable mais éloignée |
+| impots_production_importations | ressources | apu_centrale | 30 % | 30 % | 27 % | 26 % | 27 % | 26 % | 25 % | 28 % | 29 % | 30 % * | 30 % * | stable mais éloignée |
+| interets | emplois | apu_centrale | 99 % | 99 % | 100 % | 106 % | 100 % | 100 % | 101 % | 101 % | 101 % | 99 % * | 101 % * | stable mais éloignée |
+| interets | emplois | apu_locale | — | — | — | 97 % | 97 % | 97 % | 95 % | 99 % | 85 % | — | — | instable |
+| loyers | ressources | apu_centrale | 100 % | 100 % | 100 % | 97 % | 100 % | 100 % | 100 % | 116 % | 100 % | 100 % * | 100 % * | instable |
+| prestations_especes | emplois | apu_secu | — | — | — | — | 95 % | 95 % | — | — | — | — | — | bouclée |
+| remuneration_salaries | emplois | apu_centrale | 98 % | 99 % | 98 % | 96 % | 98 % | 99 % | 98 % | 99 % | 100 % | 99 % * | 99 % * | bouclée |
+| remuneration_salaries | emplois | apu_locale | 93 % | 90 % | 91 % | 92 % | 94 % | 95 % | 95 % | 95 % | 95 % | — | — | stable mais éloignée |
+| remuneration_salaries | emplois | rdm | — | — | — | — | 547 % | 621 % | 435 % | 491 % | 548 % | 608 % * | — | anomalie d'unité ou de périmètre |
+| remuneration_salaries | emplois | snf | — | — | — | 9 % | 10 % | 10 % | 9 % | 8 % | 7 % | — | — | stable mais éloignée |
+| remuneration_salaries | ressources | rdm | 86 % | 93 % | 92 % | 73 % | 75 % | 61 % | 73 % | 78 % | 120 % | 130 % * | — | instable |
+| transferts_courants_divers | emplois | rdm | — | — | — | — | 68 % | 78 % | 87 % | 82 % | 78 % | 89 % * | — | instable |
+| transferts_entre_administrations | ressources | apu_locale | — | — | — | 94 % | 98 % | 101 % | 90 % | 96 % | 97 % | — | — | stable mais éloignée |
+| tva | ressources | apu_centrale | 101 % | 100 % | 99 % | 99 % | 98 % | 100 % | 100 % | 98 % | 101 % | 99 % * | 100 % * | bouclée |

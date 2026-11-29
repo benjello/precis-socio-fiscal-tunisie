@@ -1,0 +1,332 @@
+base_recente,base_ancienne,operation,annee,attendu_recente_MD,attendu_ancienne_MD,rapport,statut_commun
+2015,1997,actifs_non_produits,2016,-0.0,-0.0,1.0,non définitif
+2015,1997,actions_opc,2015,5038.9,2762.3,1.8242,definitif
+2015,1997,actions_opc,2016,5457.7,2629.0,2.076,non définitif
+2015,1997,actions_opc,2017,5353.7,3123.4,1.7141,non définitif
+2015,1997,aides_investissement,2015,484.6,484.6,1.0,definitif
+2015,1997,aides_investissement,2016,542.8,542.8,1.0,non définitif
+2015,1997,aides_investissement,2017,523.1,523.1,1.0,non définitif
+2015,1997,autres_comptes,2015,2145.1,2619.0,0.8191,definitif
+2015,1997,autres_comptes,2016,3381.3,6081.0,0.556,non définitif
+2015,1997,autres_comptes,2017,4612.8,11626.7,0.3967,non définitif
+2015,1997,autres_impots_production,2015,1360.1,1360.1,1.0,definitif
+2015,1997,autres_impots_production,2016,1390.8,1390.8,1.0,non définitif
+2015,1997,autres_impots_production,2017,1429.8,1429.8,1.0,non définitif
+2015,1997,autres_impots_produits,2015,3019.5,3019.5,1.0,definitif
+2015,1997,autres_impots_produits,2016,3544.7,3544.7,1.0,non définitif
+2015,1997,autres_impots_produits,2017,3898.3,3932.9,0.9912,non définitif
+2015,1997,autres_subventions_production,2015,-70.2,-70.2,1.0,definitif
+2015,1997,autres_subventions_production,2016,-83.8,-83.8,1.0,non définitif
+2015,1997,autres_subventions_production,2017,-123.3,-123.3,1.0,non définitif
+2015,1997,autres_transferts_capital,2015,1721.2,1721.2,1.0,definitif
+2015,1997,autres_transferts_capital,2016,1447.9,1427.9,1.014,non définitif
+2015,1997,autres_transferts_capital,2017,1737.4,1737.4,1.0,non définitif
+2015,1997,autres_transferts_courants,2015,8509.6,8691.5,0.9791,definitif
+2015,1997,autres_transferts_courants,2016,8688.2,9005.7,0.9647,non définitif
+2015,1997,autres_transferts_courants,2017,10328.7,11747.0,0.8793,non définitif
+2015,1997,capacite_financement,2015,0.1,-0.1,-1.0,definitif
+2015,1997,consommation_finale,2015,79663.4,76954.1,1.0352,definitif
+2015,1997,consommation_finale,2016,85784.0,82885.0,1.035,non définitif
+2015,1997,consommation_finale,2017,92905.0,89628.2,1.0366,non définitif
+2015,1997,consommation_intermediaire,2015,69969.8,69712.4,1.0037,definitif
+2015,1997,consommation_intermediaire,2016,71914.6,71488.1,1.006,non définitif
+2015,1997,consommation_intermediaire,2017,79355.0,77850.1,1.0193,non définitif
+2015,1997,cooperation_internationale,2015,451.9,494.6,0.9137,definitif
+2015,1997,cooperation_internationale,2016,302.2,352.2,0.858,non définitif
+2015,1997,cooperation_internationale,2017,551.1,586.7,0.9393,non définitif
+2015,1997,cotisations_employeurs,2015,6104.8,5213.6,1.1709,definitif
+2015,1997,cotisations_employeurs,2016,6900.3,5671.1,1.2167,non définitif
+2015,1997,cotisations_employeurs,2017,7129.0,6078.8,1.1728,non définitif
+2015,1997,cotisations_sociales,2015,8312.9,8407.5,0.9887,definitif
+2015,1997,cotisations_sociales,2016,9441.6,9526.8,0.9911,non définitif
+2015,1997,cotisations_sociales,2017,10176.9,10469.0,0.9721,non définitif
+2015,1997,credits,2015,10065.4,8471.0,1.1882,definitif
+2015,1997,credits,2016,9084.3,9781.8,0.9287,non définitif
+2015,1997,credits,2017,16592.3,14627.0,1.1344,non définitif
+2015,1997,epargne_brute,2015,11966.7,9382.4,1.2754,definitif
+2015,1997,epargne_brute,2016,11542.2,8604.6,1.3414,non définitif
+2015,1997,epargne_brute,2017,11578.4,8731.0,1.3261,non définitif
+2015,1997,exportations,2015,34483.9,33940.3,1.016,definitif
+2015,1997,exportations,2016,36490.4,35939.0,1.0153,non définitif
+2015,1997,exportations,2017,42560.0,42198.4,1.0086,non définitif
+2015,1997,exportations_biens,2015,27663.9,27663.9,1.0,definitif
+2015,1997,exportations_biens,2016,29211.6,29211.6,1.0,non définitif
+2015,1997,exportations_biens,2017,34490.1,34490.1,1.0,non définitif
+2015,1997,exportations_services,2015,6820.0,6276.4,1.0866,definitif
+2015,1997,exportations_services,2016,7278.8,6727.5,1.0819,non définitif
+2015,1997,exportations_services,2017,8069.9,7708.3,1.0469,non définitif
+2015,1997,fbcf,2015,18841.8,16808.9,1.1209,definitif
+2015,1997,fbcf,2016,19531.6,17366.6,1.1247,non définitif
+2015,1997,fbcf,2017,20449.6,18138.7,1.1274,non définitif
+2015,1997,importations,2015,43867.2,43139.3,1.0169,definitif
+2015,1997,importations,2016,46497.5,45571.9,1.0203,non définitif
+2015,1997,importations,2017,55176.4,54103.6,1.0198,non définitif
+2015,1997,importations_biens,2015,38668.0,37940.2,1.0192,definitif
+2015,1997,importations_biens,2016,40958.8,40033.2,1.0231,non définitif
+2015,1997,importations_biens,2017,48808.2,47735.4,1.0225,non définitif
+2015,1997,importations_services,2015,5199.1,5199.1,1.0,definitif
+2015,1997,importations_services,2016,5538.7,5538.7,1.0,non définitif
+2015,1997,importations_services,2017,6368.2,6368.2,1.0,non définitif
+2015,1997,impots_capital,2015,54.8,54.8,1.0,definitif
+2015,1997,impots_capital,2016,62.3,62.3,1.0,non définitif
+2015,1997,impots_capital,2017,33.7,33.7,1.0,non définitif
+2015,1997,impots_courants,2015,8046.5,8046.5,1.0,definitif
+2015,1997,impots_courants,2016,7613.8,7613.8,1.0,non définitif
+2015,1997,impots_courants,2017,8650.1,7650.1,1.1307,non définitif
+2015,1997,impots_exportations,2015,27.6,27.6,1.0,definitif
+2015,1997,impots_exportations,2016,20.5,20.5,1.0,non définitif
+2015,1997,impots_exportations,2017,20.3,20.3,1.0,non définitif
+2015,1997,impots_importations,2015,1045.5,1045.5,1.0,definitif
+2015,1997,impots_importations,2016,872.0,872.0,1.0,non définitif
+2015,1997,impots_importations,2017,953.3,974.7,0.978,non définitif
+2015,1997,impots_production_importations,2015,10473.1,10473.1,1.0,definitif
+2015,1997,impots_production_importations,2016,10976.2,10976.2,1.0,non définitif
+2015,1997,impots_production_importations,2017,12430.3,12534.5,0.9917,non définitif
+2015,1997,indemnites_assurance_dommages,2015,686.4,682.4,1.0059,definitif
+2015,1997,indemnites_assurance_dommages,2016,714.3,709.9,1.0062,non définitif
+2015,1997,indemnites_assurance_dommages,2017,826.4,817.5,1.0109,non définitif
+2015,1997,interets,2015,8063.4,8337.0,0.9672,definitif
+2015,1997,interets,2016,8692.2,8893.7,0.9773,non définitif
+2015,1997,interets,2017,10643.8,10415.5,1.0219,non définitif
+2015,1997,loyers,2015,549.8,369.2,1.4892,definitif
+2015,1997,loyers,2016,726.3,684.6,1.0609,non définitif
+2015,1997,loyers,2017,945.9,858.3,1.1021,non définitif
+2015,1997,numeraire_depots,2015,3375.7,7954.6,0.4244,definitif
+2015,1997,numeraire_depots,2016,6662.4,6774.0,0.9835,non définitif
+2015,1997,numeraire_depots,2017,7392.6,10038.8,0.7364,non définitif
+2015,1997,prestations_especes,2015,7059.8,7154.4,0.9868,definitif
+2015,1997,prestations_especes,2016,8172.2,8257.4,0.9897,non définitif
+2015,1997,prestations_especes,2017,8979.2,9271.3,0.9685,non définitif
+2015,1997,primes_assurance_dommages,2015,669.7,682.4,0.9814,definitif
+2015,1997,primes_assurance_dommages,2016,697.5,709.9,0.9825,non définitif
+2015,1997,primes_assurance_dommages,2017,787.4,817.5,0.9632,non définitif
+2015,1997,production,2015,72110.9,70857.3,1.0177,definitif
+2015,1997,production,2016,75191.5,73934.2,1.017,non définitif
+2015,1997,production,2017,79348.5,80144.8,0.9901,non définitif
+2015,1997,production_bs_marchands,2015,82784.7,74016.0,1.1185,definitif
+2015,1997,production_bs_marchands,2016,86001.3,80901.3,1.063,non définitif
+2015,1997,production_bs_marchands,2017,96216.7,87418.6,1.1006,non définitif
+2015,1997,production_marchande,2015,49762.2,48939.8,1.0168,definitif
+2015,1997,production_marchande,2016,50708.1,49945.7,1.0153,non définitif
+2015,1997,production_marchande,2017,53016.6,54219.9,0.9778,non définitif
+2015,1997,production_non_marchande,2015,22413.6,22076.1,1.0153,definitif
+2015,1997,production_non_marchande,2016,24694.6,24268.9,1.0175,non définitif
+2015,1997,production_non_marchande,2017,26653.2,26273.5,1.0145,non définitif
+2015,1997,production_services_assurance,2015,711.0,694.2,1.0242,definitif
+2015,1997,production_services_assurance,2016,730.2,713.4,1.0235,non définitif
+2015,1997,production_services_assurance,2017,757.7,738.8,1.0256,non définitif
+2015,1997,production_sifim,2015,1829.0,2432.8,0.7518,definitif
+2015,1997,production_sifim,2016,1927.7,2680.1,0.7193,non définitif
+2015,1997,production_sifim,2017,2440.1,3321.4,0.7347,non définitif
+2015,1997,provisions_assurance,2015,205.1,175.7,1.1673,definitif
+2015,1997,provisions_assurance,2016,353.5,290.2,1.2181,non définitif
+2015,1997,provisions_assurance,2017,417.3,451.1,0.9251,non définitif
+2015,1997,remuneration_salaries,2015,35757.6,34225.1,1.0448,definitif
+2015,1997,remuneration_salaries,2016,38263.3,36402.4,1.0511,non définitif
+2015,1997,remuneration_salaries,2017,42099.3,38985.0,1.0799,non définitif
+2015,1997,revenu_disponible_brut,2015,91630.2,86336.5,1.0613,definitif
+2015,1997,revenu_disponible_brut,2016,97326.1,91489.6,1.0638,non définitif
+2015,1997,revenu_disponible_brut,2017,104483.4,98359.2,1.0623,non définitif
+2015,1997,revenu_exploitation,2015,46697.2,43116.6,1.083,definitif
+2015,1997,revenu_exploitation,2016,48532.9,44899.0,1.0809,non définitif
+2015,1997,revenu_exploitation,2017,51547.6,48607.8,1.0605,non définitif
+2015,1997,revenus_distribues,2015,4426.4,4365.4,1.014,definitif
+2015,1997,revenus_distribues,2016,5121.1,3888.6,1.317,non définitif
+2015,1997,revenus_distribues,2017,6548.8,4438.4,1.4755,non définitif
+2015,1997,revenus_propriete,2015,13182.1,13214.0,0.9976,definitif
+2015,1997,revenus_propriete,2016,14694.4,13621.6,1.0788,non définitif
+2015,1997,revenus_propriete,2017,18293.0,15869.0,1.1528,non définitif
+2015,1997,revenus_propriete_assures,2015,142.5,142.5,1.0,definitif
+2015,1997,revenus_propriete_assures,2016,154.6,154.6,1.0,non définitif
+2015,1997,revenus_propriete_assures,2017,154.6,156.8,0.986,non définitif
+2015,1997,salaires_bruts,2015,29625.2,28984.0,1.0221,definitif
+2015,1997,salaires_bruts,2016,31334.2,30702.4,1.0206,non définitif
+2015,1997,salaires_bruts,2017,34939.9,32875.8,1.0628,non définitif
+2015,1997,solde_creances_dettes,2015,-7110.7,-7111.1,0.9999,definitif
+2015,1997,solde_creances_dettes,2016,-7731.9,-7731.9,1.0,non définitif
+2015,1997,solde_creances_dettes,2017,-9425.9,-9425.9,1.0,non définitif
+2015,1997,solde_echanges_exterieurs,2015,9383.3,9199.1,1.02,definitif
+2015,1997,solde_echanges_exterieurs,2016,10007.2,9632.9,1.0389,non définitif
+2015,1997,solde_echanges_exterieurs,2017,12616.4,11905.2,1.0597,non définitif
+2015,1997,solde_operations_courantes,2015,7555.4,7551.7,1.0005,definitif
+2015,1997,solde_operations_courantes,2016,7967.9,7935.4,1.0041,non définitif
+2015,1997,solde_operations_courantes,2017,10144.5,9870.6,1.0277,non définitif
+2015,1997,solde_revenus_primaires,2015,87487.2,82061.6,1.0661,definitif
+2015,1997,solde_revenus_primaires,2016,93232.3,87246.6,1.0686,non définitif
+2015,1997,solde_revenus_primaires,2017,99610.3,93323.5,1.0674,non définitif
+2015,1997,subventions,2015,-2940.6,-2940.6,1.0,definitif
+2015,1997,subventions,2016,-2270.1,-2270.1,1.0,non définitif
+2015,1997,subventions,2017,-3858.4,-3595.4,1.0731,non définitif
+2015,1997,subventions_produits,2015,-2870.4,-2870.4,1.0,definitif
+2015,1997,subventions_produits,2016,-2186.3,-2186.3,1.0,non définitif
+2015,1997,subventions_produits,2017,-3735.0,-3472.0,1.0757,non définitif
+2015,1997,titres_creance,2015,859.5,-282.8,-3.0393,definitif
+2015,1997,titres_creance,2016,2650.5,2006.9,1.3207,non définitif
+2015,1997,titres_creance,2017,1541.6,961.9,1.6027,non définitif
+2015,1997,transferts_capital,2015,2260.6,2260.6,1.0,definitif
+2015,1997,transferts_capital,2016,2052.9,2032.9,1.0098,non définitif
+2015,1997,transferts_capital,2017,2294.1,2294.2,1.0,non définitif
+2015,1997,transferts_courants_divers,2015,5543.4,5685.7,0.975,definitif
+2015,1997,transferts_courants_divers,2016,5735.8,6013.6,0.9538,non définitif
+2015,1997,transferts_courants_divers,2017,6769.8,8131.1,0.8326,non définitif
+2015,1997,transferts_entre_administrations,2015,1158.4,1158.4,1.0,definitif
+2015,1997,transferts_entre_administrations,2016,1238.4,1238.4,1.0,non définitif
+2015,1997,transferts_entre_administrations,2017,1394.0,1394.0,1.0,non définitif
+2015,1997,tva,2015,5020.5,5020.5,1.0,definitif
+2015,1997,tva,2016,5148.2,5148.2,1.0,non définitif
+2015,1997,tva,2017,6128.6,6176.8,0.9922,non définitif
+2015,1997,valeur_ajoutee_brute,2015,83559.4,78446.5,1.0652,definitif
+2015,1997,valeur_ajoutee_brute,2016,87887.8,82393.0,1.0667,non définitif
+2015,1997,valeur_ajoutee_brute,2017,94746.1,88692.0,1.0683,non définitif
+2015,1997,variation_stocks,2015,680.3,125.3,5.4294,definitif
+2015,1997,variation_stocks,2016,-21.5,-826.4,0.026,non définitif
+2015,1997,variation_stocks,2017,1273.4,462.9,2.7509,non définitif
+1997,1983,actifs_non_produits,2005,0.0,0.1,0.0,definitif
+1997,1983,actifs_non_produits,2006,0.1,-0.0,-14073748835532.0,definitif
+1997,1983,actifs_non_produits,2007,0.0,0.1,0.0,non définitif
+1997,1983,actions_opc,2005,2902.6,1947.0,1.4908,definitif
+1997,1983,actions_opc,2006,2748.5,2124.1,1.294,definitif
+1997,1983,actions_opc,2007,1420.1,929.7,1.5275,non définitif
+1997,1983,aides_investissement,2005,340.2,470.4,0.7232,definitif
+1997,1983,aides_investissement,2006,318.3,452.9,0.7028,definitif
+1997,1983,aides_investissement,2007,251.5,471.1,0.5339,non définitif
+1997,1983,autres_comptes,2005,-94.3,729.4,-0.1293,definitif
+1997,1983,autres_comptes,2006,5003.6,5228.8,0.9569,definitif
+1997,1983,autres_comptes,2007,462.6,1719.8,0.269,non définitif
+1997,1983,autres_comptes,2008,1036.9,13159.4,0.0788,non définitif
+1997,1983,autres_transferts_capital,2005,450.1,112.1,4.0152,definitif
+1997,1983,autres_transferts_capital,2006,616.1,249.6,2.4683,definitif
+1997,1983,autres_transferts_capital,2007,744.8,384.6,1.9366,non définitif
+1997,1983,autres_transferts_capital,2008,155.5,527.6,0.2947,non définitif
+1997,1983,autres_transferts_courants,2005,3976.7,3030.8,1.3121,definitif
+1997,1983,autres_transferts_courants,2006,4157.5,3141.9,1.3232,definitif
+1997,1983,autres_transferts_courants,2007,4378.4,3481.3,1.2577,non définitif
+1997,1983,autres_transferts_courants,2008,1225.6,3767.7,0.3253,non définitif
+1997,1983,capacite_financement,2005,0.1,-223.3,-0.0004,definitif
+1997,1983,capacite_financement,2006,0.2,-631.5,-0.0003,definitif
+1997,1983,capacite_financement,2007,-0.1,-962.9,0.0001,non définitif
+1997,1983,consommation_finale,2005,32955.5,29536.1,1.1158,definitif
+1997,1983,consommation_finale,2006,35888.6,32196.6,1.1147,definitif
+1997,1983,consommation_finale,2007,38997.4,34941.2,1.1161,non définitif
+1997,1983,consommation_intermediaire,2005,34478.8,32616.2,1.0571,definitif
+1997,1983,consommation_intermediaire,2006,37884.0,36014.3,1.0519,definitif
+1997,1983,consommation_intermediaire,2007,43062.0,39925.9,1.0785,non définitif
+1997,1983,cotisations_employeurs,2005,1965.3,1888.7,1.0406,definitif
+1997,1983,cotisations_employeurs,2006,2135.1,2267.2,0.9417,definitif
+1997,1983,cotisations_employeurs,2007,2413.2,2522.5,0.9567,non définitif
+1997,1983,cotisations_sociales,2005,2939.0,2908.4,1.0105,definitif
+1997,1983,cotisations_sociales,2006,3169.4,3126.0,1.0139,definitif
+1997,1983,cotisations_sociales,2007,3354.4,3301.4,1.0161,non définitif
+1997,1983,cotisations_sociales,2008,4225.4,3482.0,1.2135,non définitif
+1997,1983,epargne_brute,2005,8688.8,8022.5,1.0831,definitif
+1997,1983,epargne_brute,2006,9905.2,9272.1,1.0683,definitif
+1997,1983,epargne_brute,2007,10634.0,10528.7,1.01,non définitif
+1997,1983,epargne_brute,2008,4478.2,11811.1,0.3792,non définitif
+1997,1983,exportations,2005,18813.6,18768.3,1.0024,definitif
+1997,1983,exportations,2006,21060.9,21006.4,1.0026,definitif
+1997,1983,exportations,2007,25469.9,25407.6,1.0025,non définitif
+1997,1983,exportations_biens,2005,13820.2,13829.1,0.9994,definitif
+1997,1983,exportations_biens,2006,15588.2,15603.0,0.9991,definitif
+1997,1983,exportations_biens,2007,19442.8,19460.1,0.9991,non définitif
+1997,1983,exportations_services,2005,4993.4,4939.2,1.011,definitif
+1997,1983,exportations_services,2006,5472.7,5403.4,1.0128,definitif
+1997,1983,exportations_services,2007,6027.1,5947.5,1.0134,non définitif
+1997,1983,fbcf,2005,8981.4,8479.0,1.0593,definitif
+1997,1983,fbcf,2006,10333.3,9690.4,1.0663,definitif
+1997,1983,fbcf,2007,11490.4,10965.3,1.0479,non définitif
+1997,1983,importations,2005,18975.6,18964.1,1.0006,definitif
+1997,1983,importations,2006,21922.9,21914.8,1.0004,definitif
+1997,1983,importations,2007,26418.8,26414.2,1.0002,non définitif
+1997,1983,importations_biens,2005,16429.9,17368.9,0.9459,definitif
+1997,1983,importations_biens,2006,18982.1,20068.3,0.9459,definitif
+1997,1983,importations_biens,2007,23188.4,24499.8,0.9465,non définitif
+1997,1983,importations_services,2005,2545.7,1595.2,1.5959,definitif
+1997,1983,importations_services,2006,2940.8,1846.4,1.5927,definitif
+1997,1983,importations_services,2007,3230.3,1914.3,1.6875,non définitif
+1997,1983,impots_courants,2005,2960.7,2947.3,1.0045,definitif
+1997,1983,impots_courants,2006,3210.3,3204.7,1.0017,definitif
+1997,1983,impots_courants,2007,3823.3,3772.7,1.0134,non définitif
+1997,1983,impots_courants,2008,4904.0,4630.8,1.059,non définitif
+1997,1983,impots_production_importations,2005,5097.7,4952.1,1.0294,definitif
+1997,1983,impots_production_importations,2006,5289.1,5261.1,1.0053,definitif
+1997,1983,impots_production_importations,2007,5723.8,5725.5,0.9997,non définitif
+1997,1983,impots_production_importations,2008,6988.2,6680.0,1.0461,non définitif
+1997,1983,indemnites_assurance_dommages,2005,409.6,445.3,0.9198,definitif
+1997,1983,indemnites_assurance_dommages,2006,440.5,484.9,0.9084,definitif
+1997,1983,indemnites_assurance_dommages,2007,424.2,525.6,0.8071,non définitif
+1997,1983,indemnites_assurance_dommages,2008,5.1,468.5,0.0109,non définitif
+1997,1983,interets,2005,4531.2,4248.7,1.0665,definitif
+1997,1983,interets,2006,5161.2,4634.9,1.1136,definitif
+1997,1983,interets,2007,5547.8,5163.3,1.0745,non définitif
+1997,1983,interets,2008,326.3,5293.4,0.0616,non définitif
+1997,1983,or_dts,2005,0.0,1089.3,0.0,definitif
+1997,1983,or_dts,2006,0.0,2636.4,0.0,definitif
+1997,1983,or_dts,2007,0.0,894.6,0.0,non définitif
+1997,1983,prestations_especes,2005,2235.0,2696.5,0.8289,definitif
+1997,1983,prestations_especes,2006,2271.1,2722.7,0.8341,definitif
+1997,1983,prestations_especes,2007,2479.4,2940.0,0.8433,non définitif
+1997,1983,primes_assurance_dommages,2005,409.6,445.3,0.9198,definitif
+1997,1983,primes_assurance_dommages,2006,440.5,484.9,0.9084,definitif
+1997,1983,primes_assurance_dommages,2007,424.2,520.1,0.8156,non définitif
+1997,1983,production_bs_marchands,2005,39370.2,62453.1,0.6304,definitif
+1997,1983,production_bs_marchands,2006,43411.1,68897.8,0.6301,definitif
+1997,1983,production_bs_marchands,2007,49464.9,76468.3,0.6469,non définitif
+1997,1983,production_bs_marchands,2008,702.0,86603.4,0.0081,non définitif
+1997,1983,production_non_marchande,2005,10293.3,6032.1,1.7064,definitif
+1997,1983,production_non_marchande,2006,10906.6,6473.3,1.6849,definitif
+1997,1983,production_non_marchande,2007,11657.9,6926.9,1.683,non définitif
+1997,1983,production_non_marchande,2008,9962.9,7363.7,1.353,non définitif
+1997,1983,production_services_assurance,2005,169.3,194.1,0.8722,definitif
+1997,1983,production_services_assurance,2006,231.5,242.0,0.9566,definitif
+1997,1983,production_services_assurance,2007,318.3,259.0,1.229,non définitif
+1997,1983,production_sifim,2005,964.2,883.1,1.0918,definitif
+1997,1983,production_sifim,2006,1245.0,1117.0,1.1146,definitif
+1997,1983,production_sifim,2007,1465.3,1241.0,1.1807,non définitif
+1997,1983,provisions_assurance,2005,178.5,178.6,0.9994,definitif
+1997,1983,provisions_assurance,2006,138.6,139.4,0.9943,definitif
+1997,1983,provisions_assurance,2007,101.6,101.5,1.001,non définitif
+1997,1983,remuneration_salaries,2005,15080.8,14781.6,1.0202,definitif
+1997,1983,remuneration_salaries,2006,16348.7,16191.6,1.0097,definitif
+1997,1983,remuneration_salaries,2007,18135.7,17537.9,1.0341,non définitif
+1997,1983,revenu_disponible_brut,2005,41644.4,37558.6,1.1088,definitif
+1997,1983,revenu_disponible_brut,2006,45793.8,41468.7,1.1043,definitif
+1997,1983,revenu_disponible_brut,2007,49631.4,45469.9,1.0915,non définitif
+1997,1983,revenu_disponible_brut,2008,14922.1,50070.2,0.298,non définitif
+1997,1983,revenu_exploitation,2005,22728.2,19936.2,1.14,definitif
+1997,1983,revenu_exploitation,2006,25332.3,22263.0,1.1379,definitif
+1997,1983,revenu_exploitation,2007,27492.0,25151.9,1.093,non définitif
+1997,1983,revenu_exploitation,2008,1860.9,28602.8,0.0651,non définitif
+1997,1983,revenus_distribues,2005,2254.9,2614.2,0.8626,definitif
+1997,1983,revenus_distribues,2006,2294.5,3004.6,0.7637,definitif
+1997,1983,revenus_distribues,2007,3219.6,3713.2,0.8671,non définitif
+1997,1983,revenus_distribues,2008,1928.6,4544.9,0.4243,non définitif
+1997,1983,revenus_propriete,2005,7196.8,6862.8,1.0487,definitif
+1997,1983,revenus_propriete,2006,7901.8,7639.5,1.0343,definitif
+1997,1983,revenus_propriete,2007,9187.4,8876.4,1.035,non définitif
+1997,1983,revenus_propriete,2008,2536.5,9838.3,0.2578,non définitif
+1997,1983,salaires_bruts,2005,13099.3,12811.1,1.0225,definitif
+1997,1983,salaires_bruts,2006,14196.7,13834.5,1.0262,definitif
+1997,1983,salaires_bruts,2007,15706.2,14916.3,1.053,non définitif
+1997,1983,solde_creances_dettes,2005,-0.0,-223.3,0.0,definitif
+1997,1983,solde_creances_dettes,2006,-0.0,-631.3,0.0,definitif
+1997,1983,solde_creances_dettes,2007,0.0,-962.8,-0.0,non définitif
+1997,1983,solde_creances_dettes,2008,448.2,-2011.8,-0.2228,non définitif
+1997,1983,subventions,2005,-953.7,953.8,-0.9999,definitif
+1997,1983,subventions,2006,-1123.9,1124.0,-0.9999,definitif
+1997,1983,subventions,2007,-1394.8,1437.2,-0.9705,non définitif
+1997,1983,subventions,2008,-1355.7,2042.2,-0.6638,non définitif
+1997,1983,titres_creance,2005,399.3,131.2,3.0434,definitif
+1997,1983,titres_creance,2006,893.5,604.9,1.4771,definitif
+1997,1983,titres_creance,2007,391.0,-207.6,-1.8834,non définitif
+1997,1983,titres_creance,2008,-165.9,324.9,-0.5106,non définitif
+1997,1983,transferts_capital,2005,802.1,1072.1,0.7482,definitif
+1997,1983,transferts_capital,2006,949.0,1272.4,0.7458,definitif
+1997,1983,transferts_capital,2007,1012.6,1463.8,0.6918,non définitif
+1997,1983,transferts_capital,2008,176.0,1597.9,0.1101,non définitif
+1997,1983,valeur_ajoutee_brute,2005,37912.2,36946.2,1.0261,definitif
+1997,1983,valeur_ajoutee_brute,2006,41821.2,40715.9,1.0271,definitif
+1997,1983,valeur_ajoutee_brute,2007,45880.8,44969.1,1.0203,non définitif
+1997,1983,valeur_ajoutee_brute,2008,8855.8,49342.4,0.1795,non définitif
+1997,1983,variation_stocks,2005,96.1,-68.1,-1.4112,definitif
+1997,1983,variation_stocks,2006,396.1,406.0,0.9756,definitif
+1997,1983,variation_stocks,2007,318.6,738.2,0.4316,non définitif

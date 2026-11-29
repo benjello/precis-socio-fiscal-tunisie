@@ -1,0 +1,104 @@
+---
+title: "QA · Couverture du registre — compare-t-on la bonne année, la bonne base ?"
+subtitle: "Passe systémique dev — prolonge la sonde TVA à toutes les opérations. Hors menu."
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-warning title="Page de contrôle interne (mode dev)"}
+Sonde de dogfooding, pas une page de lecture. La vue de couverture `vue-comptes.qmd` lit un `montant_reference` **figé** et le compare à l'attendu INS. Cette page teste deux sources d'erreur : le **millésime** du figé, et la **base** (budgétaire/caisse vs comptabilité nationale).
+:::
+
+## Ce que la passe trouve
+
+Année de l'attendu INS (dernière définitive) : **2023**. Lignes chiffrées du registre : **31**.
+
+| Classe de la ligne | Nombre | Sens |
+|---|---:|---|
+| à jour | 0 | figé = valeur de la série en 2023 ✔ |
+| **millésime périmé** | **30** | figé collé à une autre année → **réalignable**, bug de pin |
+| hors série | 0 | figé = sous-composant / base différente (pas un bug d'année) |
+| non résolu | 1 | série sans colonne simple ou sans axe annuel |
+
+## Lignes à millésime périmé — le défaut TVA n'est pas isolé
+
+Ces lignes figent une **vieille année** de leur propre série ; la vue de couverture les compare pourtant à l'attendu 2023. Réalignables sans chercher aucune ligne manquante.
+
+| Opération | Ancre | Figé (MD) | Année réelle | Valeur 2023 (MD) | Δ réalignement |
+|---|---|---:|---:|---:|---:|
+| D.211 · tva | `sec-tva` | 7 200,9 | **2020** | 10 464,0 | **3 263,1** |
+| D.212 · impots_importations | `sec-dd` | 1 228,4 | **2020** | 1 849,0 | **620,6** |
+| D.214 · autres_impots_produits | `sec-droits-consommation` | 2 889,1 | **2020** | 3 809,4 | **920,3** |
+| D.2 · impots_production_importations | `sec-fst-serie` | 3 760,3 | **2020** | 5 884,0 | **2 123,7** |
+| D.5 · impots_courants | `sec-irpp` | 8 945,3 | **2020** | 11 373,6 | **2 428,3** |
+| D.5 · impots_courants | `sec-impot-societes` | 3 123,0 | **2020** | 4 657,2 | **1 534,2** |
+| D.1 · remuneration_salaries | `sec-ri-reperes-budgetaires` | 19 200,0 | **2020** | 21 696,6 | **2 496,6** |
+| P.51g · fbcf | `sec-invest-etat` | 7 207,3 | **2020** | 9 147,0 | **1 939,7** |
+| D.41 · interets | `sec-dette-service` | 3 736,2 | **2020** | 5 830,5 | **2 094,3** |
+| D.31 · subventions_produits | `sec-compensation-longue-periode` | -4 486,0 | **2020** | -11 479,5 | **-6 993,5** |
+| D.61 · cotisations_sociales | `sec-cot-rendement` | 3 430,0 | **2020** | — | — |
+| D.62 · prestations_especes | `sec-vue-ensemble` | 4 013,6 | **2020** | — | — |
+| D.73 · transferts_entre_administrations | `sec-fl-transferts` | 490,1 | **2020** | 599,1 | **109,0** |
+| P.2 · consommation_intermediaire | `sec-bud-desagregation` | 2 262,2 | **2020** | 2 273,7 | **11,5** |
+| P.3 · consommation_finale | `sec-soins-vue` | 2 094,3 | **2020** | — | — |
+| D.61 · cotisations_sociales | `sec-cot-pensions-longue-periode` | 5 245,5 | **2020** | — | — |
+| D.62 · prestations_especes | `sec-cnrps-equilibre` | 5 849,3 | **2020** | — | — |
+| P.61 · exportations_biens | `sec-echanges-p61` | 38 705,9 | **2020** | 63 181,6 | **24 475,7** |
+| P.71 · importations_biens | `sec-echanges-p71` | 48 849,8 | **2020** | 76 881,8 | **28 032,0** |
+| P.62 · exportations_services | `sec-echanges-p62` | 6 270,8 | **2020** | 16 703,4 | **10 432,6** |
+| P.72 · importations_services | `sec-echanges-p72` | 5 949,3 | **2020** | 12 004,5 | **6 055,2** |
+| D.1 · remuneration_salaries | `sec-echanges-d1-recue` | 1 279,8 | **2020** | 1 265,6 | **-14,2** |
+| D.1 · remuneration_salaries | `sec-echanges-d1-versee` | 21,4 | **2020** | 53,8 | **32,4** |
+| D.45 · loyers | `sec-echanges-redevance-gaz` | 332,2 | **2020** | 2 064,6 | **1 732,4** |
+| D.1 · remuneration_salaries | `sec-fl-budg-comptes-remunerations` | 619,1 | **2020** | 689,4 | **70,3** |
+| P.2 · consommation_intermediaire | `sec-fl-budg-comptes-moyens` | 275,1 | **2020** | 302,5 | **27,4** |
+| D.41 · interets | `sec-fl-budg-comptes-interets` | 21,2 | **2020** | 25,6 | **4,4** |
+| D.7 · autres_transferts_courants | `sec-echanges-d7-versee` | 489,3 | **2020** | 944,6 | **455,3** |
+| D.75 · transferts_courants_divers | `sec-echanges-d75-recue` | 5 105,1 | **2020** | 7 655,7 | **2 550,6** |
+| D.1 · remuneration_salaries | `sec-ep-comptes` | 2 062,4 | **2020** | 2 290,3 | **227,9** |
+
+## Impact sur la couverture, opération par opération
+
+« Couverture figée » = ce qu'affiche `vue-comptes.qmd` aujourd'hui ; « couverture alignée » = en résolvant chaque ligne résolvable à 2023 (figé conservé pour les lignes non résolvables). L'écart entre les deux colonnes est l'erreur de millésime propagée en silence.
+
+| Code | Opération | Attendu INS (MD) | Couv. **figée** | Couv. **alignée 2023** | Bases du reconstruit |
+|---|---|---:|---:|---:|---|
+| D.1 | remuneration_salaries ⚠ | 66 291,3 | 35 % | **39 %** | budgétaire/caisse |
+| D.2 | impots_production_importations ⚠ | 20 896,8 | 18 % | **28 %** | budgétaire/caisse |
+| D.211 | tva ⚠ | 10 404,7 | 69 % | **101 %** | budgétaire/caisse |
+| D.212 | impots_importations ⚠ | 2 293,5 | 54 % | **81 %** | budgétaire/caisse |
+| D.214 | autres_impots_produits ⚠ | 5 621,2 | 51 % | **68 %** | budgétaire/caisse |
+| D.31 | subventions_produits ⚠ | -11 926,3 | 38 % | **96 %** | budgétaire/caisse |
+| D.41 | interets ⚠ | 22 462,0 | 17 % | **26 %** | budgétaire/caisse |
+| D.45 | loyers ⚠ | 2 990,4 | 11 % | **69 %** | budgétaire/caisse |
+| D.5 | impots_courants ⚠ | 16 774,9 | 72 % | **96 %** | budgétaire/caisse |
+| D.61 | cotisations_sociales ⚠ | 16 594,3 | 74 % | **74 %** | budgétaire/caisse |
+| D.62 | prestations_especes ⚠ | 15 430,4 | 64 % | **64 %** | budgétaire/caisse |
+| D.7 | autres_transferts_courants ⚠ | 23 051,3 | 2 % | **4 %** | budgétaire/caisse |
+| D.73 | transferts_entre_administrations ⚠ | 5 872,0 | 8 % | **10 %** | budgétaire/caisse |
+| D.75 | transferts_courants_divers ⚠ | 13 548,9 | 38 % | **57 %** | budgétaire/caisse |
+| P.2 | consommation_intermediaire ⚠ | 126 610,6 | 2 % | **2 %** | budgétaire/caisse |
+| P.3 | consommation_finale ⚠ | 146 510,2 | 1 % | **1 %** | budgétaire/caisse |
+| P.51g | fbcf ⚠ | 23 537,2 | 31 % | **39 %** | budgétaire/caisse |
+| P.61 | exportations_biens ⚠ | 62 824,1 | 62 % | **101 %** | budgétaire/caisse |
+| P.62 | exportations_services ⚠ | 16 593,8 | 38 % | **101 %** | budgétaire/caisse |
+| P.71 | importations_biens ⚠ | 77 435,9 | 63 % | **99 %** | budgétaire/caisse |
+| P.72 | importations_services ⚠ | 11 041,1 | 54 % | **109 %** | budgétaire/caisse |
+
+## L'aspect budgétaire — un second axe, à ne pas confondre avec le millésime
+
+Presque tout reconstruit vient de sources **budgétaires ou de caisse** (minfin, budget de l'État, CNSS/CNRPS/CNAM, balance des paiements BCT), alors que l'attendu est en **comptabilité nationale** (INS, droits constatés). Conséquences, même à la bonne année :
+
+- un résidu faible et de signe variable = **décalage de base** (caisse vs droits constatés) → à **documenter**, pas à forcer (cas TVA : ±0,6 % en 2023) ;
+- une couverture **très partielle** (P.2 ~2 %, D.1 ~35 %) = le registre ne tient qu'un ou deux secteurs/sous-composants, pas un bug d'année — à compléter côté contenu, pas côté QA ;
+- une couverture **> 100 %** (ex. D.75) = base franchement différente → fausse précision, l'écart est l'information, pas la couverture.
+
+Le millésime et la base sont **orthogonaux** : réaligner l'année corrige le premier, jamais le second. Cette page les tient séparés exprès.
+
+## Verdict de la passe
+
+Le `montant_reference` périmé **n'est pas** propre à la TVA : **30 ligne(s)** du registre figent une vieille année et faussent la couverture affichée. La question utile que pose `vue-comptes.qmd` n'est pas « couvre-t-on ? » mais « **compare-t-on la même année et la même base ?** ». Correctif de fond (hors de cette sonde, à l'auteur) : faire calculer le reconstruit à l'année de l'attendu, ou réaligner les `montant_reference`. *Cette page ne modifie rien.*
+
+---
+*Engendré par `scripts/qa_reconstruction_couverture.py`. Lecture seule sur les données ; sidecars : `_dev/qa-couverture-lignes.csv`, `_dev/qa-couverture-operations.csv`.*

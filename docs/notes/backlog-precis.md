@@ -22,6 +22,74 @@ ci-dessous sont relatifs à `~/projets/PDFs-legislation-tunisie/PDFs/JORT/` ; le
 extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances/`.
 
 
+## Une vue budgétaire pour reconstruire le budget (note du 29 novembre 2026, à plus tard)
+
+- [ ] **Vue « budget »** : pouvoir reconstruire le budget de l'État (recettes par nature, dépenses
+  par nature et par mission, solde) à partir des sections du précis, comme la vue par les comptes
+  (`vue-comptes.qmd`) le fait pour les comptes de la nation. Pas destinée à un lecteur nommé :
+  c'est un outil pour tenir et contrôler la cohérence budgétaire (reconstruit contre l'attendu des
+  lois de finances et des lois de règlement, écart classé en millésime / base / ligne manquante).
+  À rapprocher de l'annexe `annexe-budget-etat`, de `annexe-budget-desagregation` et de la sonde de
+  couverture (`scripts/qa_reconstruction_couverture.py`) ; la base budgétaire (caisse) est un axe
+  distinct de la base comptabilité nationale (journal du chantier 1, D4). Non engagé : à cadrer
+  après le chantier 1 et avant tout dispositif suivant.
+
+## Rétropolation des comptes de la nation : pièces à obtenir (note du 29 novembre 2026)
+
+- [ ] **CD de la base 1997** (« le CD accompagnant ce volume contient la série des comptes 1997-2007 »,
+  cité dans `docs/notes/annexe-pib.md`) : non disponible à ce jour (introuvable dans l'entrepôt, l'archive du web et le web au 29 novembre 2026,
+  catalogues de bibliothèques non consultés), à demander à l'INS ou à retrouver en bibliothèque. Il permettrait de tester un raccord entre les bases 1983, 1997 et 2015 sur au moins trois
+  années définitives communes (aujourd'hui une seule pour 2015 contre 1997, deux pour 1997 contre 1983).
+- [ ] **Suite du tableau 4.1 d'UNdata** (séries 30 et 100, 1997-2008), pages déposées tronquées à 50 lignes ;
+  **trouvé le 29 novembre 2026** : les annuaires des Nations unies *Main Aggregates and Detailed Tables* (éditions 2009 à 2012, rangés dans `tunisia-data/data/raw/undata-madt/`) donnent les tableaux 4.x des séries 30 et 100 ; D.41 et D.211 n'y figurent pas.
+- [ ] **Tableaux des ressources et des emplois** : la littérature (FMI 2017, SCN 2008 § 18) rétropole série par
+  série puis rééquilibre les soldes ; sans ces tableaux, aucune rétropolation des opérations de répartition
+  (D.1, D.5, D.61, D.62) n'existe dans l'entrepôt.
+- [ ] **Envoi au comptable national** : feuille d'une page (`docs/notes/qa-envoi-comptable-cinq-questions.md`,
+  cinq questions ; liste complète engendrée : `docs/notes/qa-envoi-comptable-liste-complete.md`, 30 questions, toutes posées au comptable) et page de navigation (`precis/fr/_dev/qa-questions.html`, 30 questions ouvertes sur 41).
+  En attente d'un contact (aucun nom au 29 novembre 2026). La forme du retour (fichier par mail, page publiée
+  hors menu, fiches GitHub) reste à choisir ; rien n'est outillé tant que le contact n'est pas pris.
+- [x] **Relecture de la PR #921** (reconstruction QA) par la revue de code du dépôt : faite le 29 novembre 2026,
+  sept constats, tous traités sauf les liens arabes de l'index (non urgent, en attente de la traduction de l'index).
+  `verifier.sh` contrôle désormais `plan-comptes`, `plan-thematique` et `vue-comptes`. La PR vise
+  `integration/option-d` et ne doit pas être fusionnée sans l'accord de l'auteur.
+- [ ] **Page publique des questions (option B, 29/11)** : `/qa/` du site, hors menu, sans lien depuis le précis, `noindex` ; chaque question a un bouton « Répondre sur GitHub » (modèle `question-comptable.yml`). Reste à faire : script de synchronisation des réponses vers `qa-questions-statuts.csv`.
+  Issues créées le 29/11 (une par question ouverte, label `question-comptable`, correspondance `precis/fr/_dev/qa-questions-issues.csv`) :
+  - [ ] #925 QC5
+  - [ ] #926 QC6
+  - [ ] #927 QC7
+  - [ ] #928 QC32
+  - [ ] #929 QC33
+  - [ ] #930 QC11
+  - [ ] #931 QC12
+  - [ ] #932 QC13
+  - [ ] #933 QC15
+  - [ ] #934 QC17
+  - [ ] #935 QC19
+  - [ ] #936 QC20
+  - [ ] #937 QC21
+  - [ ] #938 QC22
+  - [ ] #939 QC23
+  - [ ] #940 QC24
+  - [ ] #941 QC25
+  - [ ] #942 QC26
+  - [ ] #943 QC27
+  - [ ] #944 QC29
+  - [ ] #945 QC30
+  - [ ] #946 QC31
+  - [ ] #947 QC34
+  - [ ] #948 QC35
+  - [ ] #949 QC36
+  - [ ] #950 QC37
+  - [ ] #951 QC38
+  - [ ] #952 QC39
+  - [ ] #953 QC40
+  - [ ] #954 QC41
+- [ ] **Décisions sans source** : registre `docs/notes/qa-decisions-sans-source.md` (12 lignes au 29/11) ; compléments de recherche `qa-choix-sources-complement-a/b/c.md` en cours.
+- [ ] **Sources des choix de la reconstruction** : `docs/notes/qa-choix-sources.md` (27 lignes) : 3 vérifiés, 14 partiels, 10 non vérifiés ; sans source : C3, C9, C11, C13, C20 ; à corriger ou justifier : section finale du fichier. À rattacher à la liste du comptable avant tout envoi.
+- Décision attendue (QC6) : avec le comptable national. Voir `docs/notes/qa-retropolation-methodes-2026-11-29.md`
+  et `docs/notes/qa-questions-comptable-national.md`.
+
 ## Partage de la valeur ajoutée — rapatrié hors précis (7 novembre 2026)
 
 L'analyse du **partage de la valeur ajoutée travail/capital** (décomposition canonique salaire réel /
@@ -6319,6 +6387,21 @@ la page absente). Ensuite, à la main : ajouter le lien d'annexe au pied de page
 identifiants `{#…}` sont restés tels quels. Glossaire : la page ne peut pas ancrer le glossaire
 (engendré par livre) ; les notions de la note (§ 8) sont définies dans le texte et restent à
 verser par le terminologue quand un volume les emploiera.
+
+## Le volume de cadre (partie 0) — chapitre « Histoire de la comptabilité nationale » (24 novembre 2026)
+
+Demandé par le propriétaire le 24 novembre 2026, avec la charte en huit parties
+(`precis/fr/principes-structure.qmd`, § structure) : un chapitre du futur volume « Le cadre
+macroéconomique et des finances publiques ». **Consigne : n'utiliser que la matière qui existe
+déjà**, sans nouvelle collecte :
+
+- les annexes du site `precis/fr/annexe-pib.qmd` (bases successives, écarts, rétropolations) et
+  `precis/fr/annexe-comptes-nation.qmd` ;
+- leurs notes de travail `docs/notes/annexe-pib.md`, `docs/notes/annexe-comptes-nation.md`,
+  `docs/notes/chantier-comptes-nation-plan.md`, `docs/notes/cnat-secteurs-2001-2011-extrait.md`
+  et le registre `docs/notes/registre-denominateurs-pib.yml`.
+
+À faire quand le volume de cadre sera ouvert ; d'ici là les deux annexes restent en place.
 
 ## Ce qui traverse les livres
 
