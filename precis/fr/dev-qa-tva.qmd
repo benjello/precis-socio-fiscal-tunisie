@@ -1,0 +1,62 @@
+---
+title: "QA · Reconstruction de la TVA (D.211) — les comptes se font-ils ?"
+subtitle: "Sonde dev, jetable — hors flux de lecture. Affirme des montants et des écarts rejetables."
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-warning title="Page de contrôle interne (mode dev)"}
+Artefact de **dogfooding comptable**, pas une page de lecture. Non reliée au menu. But unique : *la reconstruction de la TVA boucle-t-elle sur l'attendu de l'INS ?*
+:::
+
+## Verdict
+
+**Les comptes TVA se bouclent.** À l'année de l'attendu de l'INS (2023), l'écart irréductible est de **-59,3 MD, soit -0.6 %** — une différence de base (comptabilité nationale en droits constatés *vs* encaissements budgétaires), non forçable et documentée. Sur 2019-2024, l'écart reste sous ±2,5 % chaque année, de signe alternant : signature d'un décalage de calendrier, pas d'un trou de couverture.
+
+## Le « 69 % » est un artefact de millésime, pas un trou
+
+La vue de couverture (`scripts/vues.py`) compare l'attendu INS 2023 au `montant_reference` **figé** du registre. Ce montant figé n'est pas celui de l'année de l'attendu — d'où une fausse sous-couverture.
+
+| | Montant (MD) | Nature |
+|---|---:|---|
+| Attendu INS · D.211 résidents · 2023 (définitif) | **10 404,7** | comptabilité nationale |
+| Reconstruit figé · `sec-tva` (année réelle du figé : **2020**) | 7 200,9 | `montant_reference` mis en cache |
+| Reconstruit **aligné sur 2023** (même série, bonne année) | **10 464,0** | recettes budgétaires |
+
+### Décomposition de l'écart apparent
+
+L'écart « attendu − figé » que lit la vue de couverture vaut **3 203,8 MD** (+30.8 % → le fameux « 69 % de couverture »). Il se décompose en :
+
+| Part de l'écart | Montant (MD) | % attendu | Classe |
+|---|---:|---:|---|
+| Artefact de millésime (`montant_reference` figé sur une année périmée) | 3 263,1 | +31.4 % | **retrouvable** — bug de donnée, pas de ligne manquante |
+| Résidu irréductible (base compta-nat vs budgétaire) | -59,3 | -0.6 % | **à documenter** — ne pas forcer |
+| **Écart apparent total** | **3 203,8** | **+30.8 %** | — |
+
+Autrement dit : la quasi-totalité du « trou » n'est pas un manque de reconstruction, c'est un `montant_reference` resté collé à une vieille année.
+
+## Cascade de contrôle — attendu INS vs reconstruit budgétaire, par année
+
+Deux sources **indépendantes** du même flux : INS (comptes nationaux, D.211) et ministère des Finances (recettes budgétaires de TVA). Leur accord année après année est la preuve que le compte se fait.
+
+| Année | Attendu INS D.211 (MD) | Reconstruit budgétaire (MD) | Écart (MD) | Écart % | Statut |
+|---|---:|---:|---:|---:|---|
+| 2019 | 7 927,8 | 7 797,4 | -130,4 | -1.6 % | definitif |
+| 2020 | 7 174,4 | 7 200,9 | 26,5 | +0.4 % | definitif |
+| 2021 | 8 745,0 | 8 765,0 | 20,0 | +0.2 % | definitif |
+| 2022 | 10 429,3 | 10 174,0 | -255,3 | -2.4 % | definitif |
+| 2023 | 10 404,7 | 10 464,0 | 59,3 | +0.6 % | definitif |
+| 2024 | 11 381,3 | 11 253,2 | -128,1 | -1.1 % | semi_definitif |
+
+## Limites — ne pas surconclure
+
+- La TVA est le cas **le plus propre** : une ligne budgétaire ↔ une opération SCN, et l'INS bâtit largement D.211 *à partir* des recettes budgétaires. Le bouclage y est facile **par construction**. Il ne prouve **rien** sur les comptes plus sales (cotisations D.61 ~74 %, prestations D.62 ~64 %), au mapping multi-lignes.
+- Ce que cette sonde valide, c'est la **méthode** (résoudre à la bonne année, décomposer l'écart, classer chaque part), et elle attrape au passage un **vrai défaut** : le `montant_reference` périmé du registre, que la vue de couverture propage en silence.
+
+## Correctif suggéré (hors de cette sonde)
+
+La ligne `tva` de `postes-comptables.csv` porte `montant_reference = 7 200,9` (année réelle ≈ 2020). La valeur de la série à l'année de l'attendu (2023) est **10 464,0 MD**. À trancher par l'auteur : réaligner le registre, ou faire calculer le reconstruit par `vues.py` à l'année de l'attendu plutôt que sur un montant figé. *Cette page ne modifie rien : elle diagnostique.*
+
+---
+*Engendré par `scripts/qa_reconstruction_tva.py`. Données : `postes-comptables.csv`, `_seriescache/cnat-secteurs.csv`, `_seriescache/recettes-fiscales-composition.csv`.*
