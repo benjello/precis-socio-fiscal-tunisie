@@ -31,6 +31,7 @@ scripts dans `scripts/qa_reconstruction_*.py`, les chiffres dans `precis/fr/_dev
 | C10 | Les cotisations imputées, les régimes autres que CNSS-CNRPS-CNAM et l'assistance sociale en espèces ne sont pas dans le reconstruit | Aucune série disponible | Ils expliquent l'essentiel de l'écart restant de D.61 (13 à 17 %) et de D.62 | Quelles sources et quel ordre de grandeur attendre ? |
 | C11 | Les lignes non résolues (sélecteur `|`, série hors format, unité) sont exclues, pas devinées | Une valeur devinée ferait mentir la vue | 4 lignes sur 31 | Voir C12 |
 | C12 | Une ligne en milliers de dinars mal câblée est signalée, pas corrigée | Le registre est du travail relu par l'auteur | Consommation finale ≈ 1 800 % : série CNAM en milliers de dinars, registre en MD | Corriger la ligne dans le registre |
+| C13 | La sonde passe par les trois bases de l'INS (2015 : 2015-2025 ; 1997 : 2005-2017 ; 1983 : 2001-2008), sans raccord | Reconstruire toutes les années où un attendu existe ; l'enchaînement des bases est une décision de fond | Base 1997 : TVA 99 % en moyenne (92 % en 2009 seulement), importations de biens 99 %, impôts courants 87 à 112 % ; base 1983 : impôts courants 97-98 % ; peu d'opérations (le registre commence tard) | Raccorder les bases ou les garder séparées ? (question 4 ci-dessous) |
 
 ## 3. Lecture opération par opération (base 2015, 2015-2025)
 

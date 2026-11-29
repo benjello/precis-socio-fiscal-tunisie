@@ -6,18 +6,17 @@ format:
     include-in-header: ../accueil.html
 ---
 
-Page **hors menu**, sonde du chantier 1. Pour chaque opération et chaque année de l'attendu INS (base 2015, dernière édition), le reconstruit est la somme des lignes du registre lues sur leur série. Une cellule n'est remplie que si **toutes** les lignes résolubles de l'opération existent cette année-là ; un tiret signale une année non reconstruite. Les montants sont en dinars courants. Lecture : une couverture **stable proche de 100 %** désigne une bonne source ; une couverture **stable mais éloignée** désigne un écart de périmètre ; une couverture **qui bouge** désigne un problème de série.
+Page **hors menu**, sonde du chantier 1. Pour chaque base de l'INS (2015, 1997, 1983), chaque opération et chaque année de l'attendu (dernière édition), le reconstruit est la somme des lignes du registre lues sur leur série. Une cellule n'est remplie que si **toutes** les lignes résolubles de l'opération existent cette année-là ; un tiret signale une année non reconstruite. Montants en dinars courants ; les bases ne sont **pas** raccordées entre elles. Une couverture stable proche de 100 % désigne une bonne source ; stable mais éloignée, un écart de périmètre ; qui bouge, un problème de série. Choix commentés : `docs/notes/qa-choix-pour-le-comptable-national.md`.
+
+## Base 2015, années 2015-2025
 
 | Opération | Lignes résolubles | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| autres_impots_production | 0/0 | — | — | — | — | — | — | — | — | — | — | — |
 | autres_impots_produits | 1/1 | 59 % | 61 % | 64 % | 64 % | 63 % | 65 % | 67 % | 67 % | 68 % | 71 % | 66 % |
 | autres_transferts_courants | 1/1 | — | — | — | — | 4 % | 3 % | 4 % | 4 % | 4 % | 4 % | — |
 | consommation_finale | 1/1 | 2217 % | 1733 % | 1547 % | 2122 % | 1807 % | 1832 % | 1538 % | — | — | — | — |
 | consommation_intermediaire | 2/2 | 2 % | 2 % | 2 % | 2 % | 2 % | 3 % | 2 % | 2 % | 2 % | — | — |
 | cotisations_sociales | 2/3 | — | — | — | — | 65 % | 65 % | — | — | — | — | — |
-| exportations_biens | 1/1 | — | — | — | — | — | — | — | — | — | — | — |
-| exportations_services | 1/1 | — | — | — | — | — | — | — | — | — | — | — |
 | fbcf | 1/1 | 25 % | 28 % | 28 % | 27 % | 26 % | 38 % | 42 % | 36 % | 39 % | 41 % | 37 % |
 | importations_biens | 1/1 | 97 % | 96 % | 97 % | 98 % | 98 % | 98 % | 98 % | — | 99 % | 99 % | — |
 | importations_services | 1/1 | 120 % | 120 % | 119 % | 116 % | 108 % | 111 % | 107 % | 110 % | 109 % | 113 % | — |
@@ -25,16 +24,12 @@ Page **hors menu**, sonde du chantier 1. Pour chaque opération et chaque année
 | impots_importations | 1/1 | 80 % | 73 % | 78 % | 85 % | 81 % | 82 % | 80 % | 81 % | 81 % | 79 % | 80 % |
 | impots_production_importations | 1/1 | 29 % | 29 % | 27 % | 26 % | 27 % | 25 % | 25 % | 27 % | 28 % | 30 % | 29 % |
 | interets | 2/2 | — | — | — | 27 % | 28 % | 40 % | 38 % | 40 % | 38 % | — | — |
-| loyers | 0/1 | — | — | — | — | — | — | — | — | — | — | — |
 | prestations_especes | 2/2 | — | — | — | — | 79 % | 80 % | — | — | — | — | — |
 | remuneration_salaries | 4/5 | — | — | — | — | 39 % | 41 % | 39 % | 38 % | 36 % | — | — |
-| subventions_produits | 0/1 | — | — | — | — | — | — | — | — | — | — | — |
-| transferts_capital | 0/0 | — | — | — | — | — | — | — | — | — | — | — |
 | transferts_courants_divers | 1/1 | — | — | — | — | 56 % | 70 % | 80 % | 76 % | 71 % | 80 % | — |
-| transferts_entre_administrations | 1/1 | — | — | — | — | — | — | — | — | — | — | — |
 | tva | 1/1 | 101 % | 100 % | 99 % | 99 % | 98 % | 100 % | 100 % | 98 % | 101 % | 99 % | 100 % |
 
-## Lecture automatique, opération par opération
+### Lecture automatique, base 2015
 
 | Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |
 |---|---:|---:|---:|---|
@@ -55,12 +50,60 @@ Page **hors menu**, sonde du chantier 1. Pour chaque opération et chaque année
 | transferts_courants_divers | 6 | 72 % | 25 pts | instable : problème de série ou de base |
 | tva | 11 | 99 % | 3 pts | bouclée : source à garder |
 
-## Opérations sans aucune année reconstruite
+## Base 1997, années 2005-2017
 
-- **autres_impots_production** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s) — aucune année commune à toutes les lignes ou pas d'attendu INS
-- **exportations_biens** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s) — aucune année commune à toutes les lignes ou pas d'attendu INS
-- **exportations_services** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s) — aucune année commune à toutes les lignes ou pas d'attendu INS
-- **loyers** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s) — séries à ouvrir (sélecteur `|`, unité ou format)
-- **subventions_produits** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s) — séries à ouvrir (sélecteur `|`, unité ou format)
-- **transferts_capital** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s) — aucune année commune à toutes les lignes ou pas d'attendu INS
-- **transferts_entre_administrations** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s) — aucune année commune à toutes les lignes ou pas d'attendu INS
+| Opération | Lignes résolubles | 2005 | 2006 | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| autres_impots_produits | 1/1 | 65 % | 70 % | 70 % | 64 % | 65 % | 62 % | 61 % | 61 % | 58 % | 59 % | 59 % | 61 % | 63 % |
+| consommation_finale | 1/1 | — | — | — | — | — | — | 2373 % | 2667 % | 2682 % | 2488 % | 2296 % | 1794 % | 1603 % |
+| consommation_intermediaire | 2/2 | — | — | — | — | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % | 2 % |
+| fbcf | 1/1 | 28 % | 26 % | 24 % | — | 28 % | 28 % | 34 % | 30 % | 27 % | 29 % | 29 % | 31 % | 32 % |
+| importations_biens | 1/1 | 99 % | 100 % | 100 % | — | 99 % | 99 % | 100 % | 100 % | 100 % | 99 % | 99 % | 99 % | 99 % |
+| importations_services | 1/1 | 112 % | 111 % | 112 % | — | 113 % | 113 % | 112 % | 113 % | 112 % | 117 % | 120 % | 120 % | 119 % |
+| impots_courants | 2/2 | 97 % | 97 % | 97 % | 93 % | 87 % | 94 % | 100 % | 96 % | 102 % | 105 % | 97 % | 100 % | 112 % |
+| impots_importations | 1/1 | 88 % | 86 % | 86 % | 89 % | 73 % | 79 % | 81 % | 83 % | 81 % | 82 % | 80 % | 73 % | 76 % |
+| impots_production_importations | 1/1 | 20 % | 22 % | 22 % | 20 % | 20 % | 23 % | 24 % | 24 % | 26 % | 26 % | 29 % | 29 % | 26 % |
+| tva | 1/1 | 100 % | 99 % | 100 % | 97 % | 92 % | 100 % | 99 % | 102 % | 99 % | 100 % | 101 % | 100 % | 99 % |
+
+### Lecture automatique, base 1997
+
+| Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---|
+| autres_impots_produits | 13 | 63 % | 12 pts | stable mais éloignée : écart de périmètre à classer |
+| consommation_finale | 7 | 2272 % | 1078 pts | anomalie d'unité ou de périmètre |
+| consommation_intermediaire | 9 | 2 % | 0 pts | anomalie d'unité ou de périmètre |
+| fbcf | 12 | 29 % | 9 pts | stable mais éloignée : écart de périmètre à classer |
+| importations_biens | 12 | 99 % | 1 pts | bouclée : source à garder |
+| importations_services | 12 | 114 % | 9 pts | stable mais éloignée : écart de périmètre à classer |
+| impots_courants | 13 | 98 % | 25 pts | instable : problème de série ou de base |
+| impots_importations | 13 | 81 % | 16 pts | instable : problème de série ou de base |
+| impots_production_importations | 13 | 24 % | 10 pts | stable mais éloignée : écart de périmètre à classer |
+| tva | 13 | 99 % | 10 pts | stable mais éloignée : écart de périmètre à classer |
+
+## Base 1983, années 2001-2008
+
+| Opération | Lignes résolubles | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 | 2008 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| consommation_intermediaire | 2/2 | — | — | — | — | — | — | — | 2 % |
+| fbcf | 1/1 | 31 % | 31 % | 32 % | 32 % | 30 % | 27 % | 25 % | 26 % |
+| impots_courants | 2/2 | 97 % | 97 % | 98 % | 97 % | 98 % | 97 % | 98 % | 98 % |
+| impots_production_importations | 1/1 | 18 % | 20 % | 19 % | 19 % | 20 % | 22 % | 22 % | 21 % |
+
+### Lecture automatique, base 1983
+
+| Opération | Années complètes | Couverture moyenne | Amplitude | Lecture |
+|---|---:|---:|---:|---|
+| consommation_intermediaire | 1 | 2 % | 0 pts | anomalie d'unité ou de périmètre |
+| fbcf | 8 | 29 % | 6 pts | stable mais éloignée : écart de périmètre à classer |
+| impots_courants | 8 | 98 % | 2 pts | bouclée : source à garder |
+| impots_production_importations | 8 | 20 % | 4 pts | stable mais éloignée : écart de périmètre à classer |
+
+## Opérations sans aucune année reconstruite, toutes bases
+
+- **autres_impots_production** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)
+- **exportations_biens** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)
+- **exportations_services** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)
+- **loyers** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
+- **subventions_produits** : 0 ligne(s) résoluble(s) sur 1 chiffrée(s)
+- **transferts_capital** : 0 ligne(s) résoluble(s) sur 0 chiffrée(s)
+- **transferts_entre_administrations** : 1 ligne(s) résoluble(s) sur 1 chiffrée(s)

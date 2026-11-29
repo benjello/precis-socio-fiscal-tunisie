@@ -72,6 +72,10 @@ Importe `charger_annuel` de la sonde ; série non résolue → `montant_referenc
   courants 4 % : lignes qui ne couvrent qu'un sous-secteur. Exportations et transferts entre
   administrations : pas d'attendu côté dominant (consolidation).
 
+- **Bases 1997 et 1983 (même sonde)** : base 1997 (2005-2017) : TVA 99 % en moyenne, un creux à 92 %
+  en 2009 ; importations de biens 99 % ; impôts courants 87-112 %. Base 1983 (2001-2008) : impôts
+  courants 97-98 %. Bases non raccordées. La ligne d'unité de la consommation finale est la même.
+
 ## Reports / à trancher par l'auteur (backlog)
 
 1. **Correctif de fond** (hors sonde) : soit faire calculer `vues.py` le reconstruit à l'année
