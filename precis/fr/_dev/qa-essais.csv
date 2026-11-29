@@ -1,0 +1,14 @@
+id,date,sujet,methode_ou_source,resultat,statut,commit,remplace,a_revoir_si
+E01,2026-11-29,TVA D.211 2023,"registre figé (montant_reference 2020) contre attendu INS 2023","couverture 69 % ; faux : millésime 2020 comparé à 2023",abandonné,4b22d536,,
+E02,2026-11-29,TVA D.211 2023,"série recettes-fiscales-composition lue à l'année de l'attendu","écart −59,3 MD (−0,6 %) ; bouclée",retenu,4b22d536,E01,"une édition révisée de l'attendu"
+E03,2026-11-29,couverture 31 lignes,"résolveur de séries au format large seulement","18 lignes non résolues",remplacé,4787f6e7,,
+E04,2026-11-29,couverture 31 lignes,"résolveur étendu au format long (indicateur|variable ; égalité puis préfixe unique)","4 lignes non résolues",retenu,63c74f73,E03,"un sélecteur | à lever"
+E05,2026-11-29,vue-comptes,"montant_reference figé (vues.py d'origine)","couvertures fausses (TVA 69 %)",abandonné,fa6e08d8,,
+E06,2026-11-29,vue-comptes,"lecture à l'année de l'attendu, valeur figée signalée","TVA 101 % ; D.5 96 %",retenu,fa6e08d8,E05,"correctif de fond au registre décidé par l'auteur"
+E07,2026-11-29,D.61 2020-2023,"somme des recettes techniques CNSS+CNRPS+CNAM (minfin-ep-caisses)","couverture 92-96 % ; majorant",retenu comme borne haute,320886d1,,"cotisations seules disponibles par caisse"
+E08,2026-11-29,D.61 2020-2023,"CNRPS ramenée aux cotisations seules (mesuré 2019-2020 ; hypothèse part 2020 pour 2021-2023)","couverture 83-87 %",retenu avec hypothèse,02dd9feb,E07,"lecture des rapports d'activité CNRPS 2021-2023"
+E09,2026-11-29,D.62 2020-2023,"proxy charges d'exploitation hors personnel, 3 caisses","couverture 106-113 % ; non concluant",abandonné,1bc0a98f,,
+E10,2026-11-29,D.62 2020-2023,"même proxy hors CNAM (soins en nature = D.632)","couverture 86-92 %",retenu comme borne,6f87e322,E09,"prestations seules des caisses disponibles"
+E11,2026-11-29,toutes années base 2015,"reconstruction année par année, lignes complètes seulement","TVA 98-101 % sur 2015-2025 ; consommation finale anomalie d'unité",retenu,f2bbea81,,
+E12,2026-11-29,bases 1997 et 1983,"même sonde, attendu des fichiers cnat-secteurs-base1997 et base1983, sans raccord","TVA 99 % (92 % en 2009) ; impôts courants 97-98 % (1983)",retenu,7fed174e,,"décision sur le raccord des bases"
+E13,2026-11-29,consommation finale P.3,"série cnam-comptes-2011-2021 (milliers de dinars) lue comme MD","≈ 1 800 % : anomalie d'unité",à corriger au registre,f2bbea81,,"correction du câblage décidée"
