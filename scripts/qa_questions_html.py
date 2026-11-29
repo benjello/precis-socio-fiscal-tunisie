@@ -42,12 +42,20 @@ def lire_questions() -> list[dict]:
     return out
 
 
+def issues() -> dict[str, str]:
+    f = RACINE / "precis" / "fr" / "_dev" / "qa-questions-issues.csv"
+    return {r["id"]: r["issue"] for r in csv.DictReader(f.open(encoding="utf-8"))} if f.exists() else {}
+
+
 def fusion() -> list[dict]:
     st = {r["id"]: r for r in csv.DictReader(STATUTS.open(encoding="utf-8"))}
     qs = lire_questions()
     for q in qs:
         s = st[q["id"]]
         q.update(dest=s["destinataire"], statut=s["statut"], reponse=s["reponse"], source=s["source"])
+    iss = issues()
+    for q in qs:
+        q["issue"] = iss.get(q["id"], "")
     return qs
 
 
@@ -123,8 +131,8 @@ function render(){
  f.sort((a,b)=>(a.prio-b.prio)||a.id.localeCompare(b.id,undefined,{numeric:true}));
  el("count").textContent=f.length+" question"+(f.length>1?"s":"")+" sur "+Q.length;
  el("list").innerHTML=f.map(x=>{const cl=x.dest==="Réglée"?"ok":x.dest==="Auteur"?"you":"ask";const e=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
- const rep=x=>REPO+"/issues/new?template=question-comptable.yml&title="+encodeURIComponent(x.id+" — "+x.question.slice(0,90))+"&qid="+encodeURIComponent(x.id);
- return `<details><summary><span class="id">${e(x.id)}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${e(String(x.prio))}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p><p><a class="rep" href="${rep(x)}" target="_blank" rel="noopener">Répondre sur GitHub</a></p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
+ const rep=x=>x.issue?REPO+"/issues/"+x.issue:REPO+"/issues/new?template=question-comptable.yml&title="+encodeURIComponent(x.id+" — "+x.question.slice(0,90))+"&qid="+encodeURIComponent(x.id);
+ return `<details><summary><span class="id">${e(x.id)}</span><span class="q">${e(x.question)}</span><span class="badges"><span class="b ${cl}">${e(LAB[x.dest]||x.dest)}</span><span class="b">Priorité ${e(String(x.prio))}</span><span class="b">${e(x.statut)}</span><span class="b">${e(x.theme)}</span></span></summary><div class="body"><h4>Ce qu'on sait déjà</h4><p>${e(x.reponse)}</p><h4>Ce qui a été mesuré</h4><p>${e(x.mesure)}</p><h4>Ce que la réponse change</h4><p>${e(x.effet)}</p><p class="src">Source : ${e(x.source)}</p><p><a class="rep" href="${rep(x)}" target="_blank" rel="noopener">${x.issue?"Répondre sur l'issue #"+x.issue:"Répondre sur GitHub"}</a></p></div></details>`}).join("")||"<p>Aucune question ne correspond.</p>";
  window._f=f}
 el("q").oninput=e=>{state.q=e.target.value;render()};
 el("open").onclick=()=>{const d=[...document.querySelectorAll("details")];const o=d.some(x=>!x.open);d.forEach(x=>x.open=o);el("open").textContent=o?"Tout replier":"Tout déplier"};
