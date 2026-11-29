@@ -114,6 +114,7 @@ etape "Le compte reconstruit des administrations publiques est cohérent" uv run
 etape "L'étendue des postes et leur couverture par année sont à jour" uv run python scripts/etendue_postes.py --verifier
 etape "Les résidus du compte reconstruit sont à jour" uv run python scripts/expliquer_residus.py --verifier
 etape "Les comptes des secteurs reconstruits sont à jour" uv run python scripts/reconstruire_secteurs.py --verifier
+etape "La reconstruction QA est cohérente (invariants)" uv run python scripts/qa_tout.py --verifier
 etape "Le TEE par secteur est à jour" uv run python scripts/comptes_tee.py --verifier
 etape "Le sommaire par les comptes est à jour" uv run python scripts/sommaire_comptes.py --verifier
 avertir "Vocabulaire de comptabilité nationale (avertissement)" uv run python scripts/check_vocabulaire_comptes.py --detail
