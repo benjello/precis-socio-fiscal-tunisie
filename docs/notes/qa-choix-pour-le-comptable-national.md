@@ -1,0 +1,75 @@
+# Choix de la reconstruction QA, à relire par le comptable national
+
+Statut : 29 novembre 2026. Document de relecture, pas de doctrine. Chaque choix est numéroté, dit ce
+qui a été fait, pourquoi, ce que cela change en chiffres, et ce que le comptable national doit
+confirmer ou corriger. Les pages de calcul sont dans `precis/fr/` (`dev-qa-*.qmd`, hors menu), les
+scripts dans `scripts/qa_reconstruction_*.py`, les chiffres dans `precis/fr/_dev/qa-*.csv`.
+
+## 1. Ce que la sonde compare
+
+- **Attendu** : les comptes des secteurs institutionnels de l'INS, base 2015, tableau
+  `precis/_seriescache/cnat-secteurs.csv`. Une opération (D.211, D.61, P.51g…) est la somme des
+  secteurs de premier rang `snf, sf, apu, menages, rdm`, du côté dominant (emplois ou ressources).
+- **Reconstruit** : somme des lignes du registre `precis/fr/postes-comptables.csv` rattachées à
+  l'opération, chacune lue sur sa série à l'année comparée.
+- **Couverture** : reconstruit / attendu. Une couverture stable proche de 100 % désigne une source
+  bonne ; stable mais éloignée, un écart de périmètre ; qui varie, un problème de série.
+
+## 2. Choix, un par un
+
+| N° | Choix | Raison | Effet | À confirmer par le comptable |
+|---|---|---|---|---|
+| C1 | Le reconstruit est lu à l'année de l'attendu, non sur le `montant_reference` du registre | 26 des 31 montants du registre sont des photos de 2020 ; comparés à l'attendu 2023 ils faussaient la couverture (TVA 69 % au lieu de 101 %) | TVA, D.5, D.212, D.214 gagnent 15 à 30 points | Oui : l'année de comparaison est l'année de l'attendu |
+| C2 | Attendu = secteurs de premier rang, côté dominant | Évite le double compte des sous-secteurs ; les secteurs de premier rang sont disjoints et exhaustifs | Les opérations consolidées (transferts entre administrations, exportations) n'ont pas d'attendu | Les premiers rangs et le côté dominant sont-ils la bonne lecture d'une opération ? |
+| C3 | Résidents seulement pour les soldes, reste du monde inclus pour les opérations extérieures | Les soldes nationaux sont résidents | Cascade des soldes reprise dans `reprise-reorg-vues.md` | Confirmer |
+| C4 | Dernière édition publiée pour chaque année | Les éditions révisent les années récentes | Années 2015-2025 en base 2015 | Faut-il garder l'édition d'origine pour mesurer les révisions ? |
+| C5 | Une opération n'est comparée une année donnée que si toutes ses lignes résolubles existent cette année-là | Sinon la couverture mêle un manque de série et un manque de périmètre | 128 cellules complètes sur 176 | Confirmer |
+| C6 | Deux axes d'écart séparés : **millésime** (réalignable) et **base** (budgétaire/caisse contre comptabilité nationale, non réalignable) | Les confondre ferait conclure à un trou là où il y a un décalage de calendrier | TVA : écart irréductible −0,6 % en 2023 | Quels autres postes ont un décalage caisse / droits constatés notable ? |
+| C7 | D.61 : somme des « recettes techniques » CNSS, CNRPS, CNAM (rapport du ministère sur les entreprises publiques) | Seule série commune aux trois caisses sur 2020-2023 | Majorant : couverture 92 à 96 % | Les recettes techniques contiennent-elles des transferts qui n'entrent pas dans D.61 ? |
+| C8 | D.61 variante : CNRPS ramenée aux cotisations seules ; 2019-2020 mesurées, 2021-2023 **sous hypothèse** de part constante de 2020 (78,5 %) | La péréquation n'est pas une cotisation | Couverture 83 à 87 % | L'hypothèse de part constante est-elle acceptable, ou faut-il lire les rapports d'activité 2021-2023 ? |
+| C9 | D.62 : proxy = charges d'exploitation moins charges de personnel, **sans la CNAM** | Les remboursements de soins de la CNAM sont des prestations en nature (D.632), pas D.62 | Couverture 86 à 92 % ; avec la CNAM 106 à 113 % | La frontière D.62 / D.632 pour les indemnités journalières de la CNAM |
+| C10 | Les cotisations imputées, les régimes autres que CNSS-CNRPS-CNAM et l'assistance sociale en espèces ne sont pas dans le reconstruit | Aucune série disponible | Ils expliquent l'essentiel de l'écart restant de D.61 (13 à 17 %) et de D.62 | Quelles sources et quel ordre de grandeur attendre ? |
+| C11 | Les lignes non résolues (sélecteur `|`, série hors format, unité) sont exclues, pas devinées | Une valeur devinée ferait mentir la vue | 4 lignes sur 31 | Voir C12 |
+| C12 | Une ligne en milliers de dinars mal câblée est signalée, pas corrigée | Le registre est du travail relu par l'auteur | Consommation finale ≈ 1 800 % : série CNAM en milliers de dinars, registre en MD | Corriger la ligne dans le registre |
+
+## 3. Lecture opération par opération (base 2015, 2015-2025)
+
+Source : `precis/fr/dev-qa-annees.qmd`, classement automatique.
+
+| Opération | Lecture | Couverture moyenne | À examiner |
+|---|---|---:|---|
+| D.211 TVA | bouclée | 99 % | rien : écart ≤ 3 points sur 11 ans |
+| P.71 importations de biens | bouclée | 98 % | rien |
+| D.212 droits sur importations | stable, écart de périmètre | 80 % | ce que D.212 contient en plus des droits de douane |
+| D.2 impôts sur la production et les importations | stable, éloignée | 27 % | une seule ligne couvre une partie ; lignes à ajouter |
+| D.61 cotisations | stable, éloignée | 65 % (2019-2020) | voir C7-C10 |
+| D.62 prestations en espèces | stable, éloignée | 79 % (2019-2020) | voir C9 |
+| D.1 rémunérations | stable, éloignée | 38 % | rémunérations des entreprises publiques et de l'administration locale sont partielles |
+| D.5 impôts courants | instable | 102 % (91 à 111) | IRPP et IS : bases caisse et droits constatés |
+| D.214 autres impôts sur produits | instable | 65 % (59 à 71) | série par groupes de taxes à compléter |
+| P.51g FBCF | instable | 33 % (25 à 42) | seule la FBCF de l'État est lue |
+| D.41 intérêts | instable | 35 % | dette de l'État seule ; collectivités et entreprises publiques absentes |
+| D.75 transferts courants divers | instable | 72 % | transferts personnels du reste du monde (balance des paiements) |
+| P.72 importations de services | instable | 113 % | présentation MBP5 / MBP6 |
+| P.3 consommation finale | anomalie d'unité | ≈ 1 800 % | voir C12 |
+| P.2, D.7 | périmètre | 2 % et 4 % | lignes d'un seul sous-secteur |
+| D.45 loyers, D.31 subventions, P.61, P.62, D.73 | non reconstruites | — | série non résolue ou pas d'attendu côté dominant |
+
+## 4. Questions pour le comptable national
+
+1. L'attendu par premiers rangs et côté dominant (C2) est-il bien la lecture d'une opération, y
+   compris pour les impôts sur les produits (D.2, D.211, D.212, D.214) ?
+2. Quelles opérations ont, en Tunisie, un décalage connu entre le budget de l'État (caisse) et les
+   comptes nationaux (droits constatés) ? Quel ordre de grandeur ?
+3. Pour D.61 et D.62, quels régimes et quelles cotisations imputées faut-il ajouter, et dans quelle
+   source les chercher ?
+4. Les comptes de l'INS de plus de dix ans (bases 1997 et 1983) se comparent-ils à la base 2015 par
+   enchaînement, ou séparément ? La sonde les traitera séparément tant que ce n'est pas tranché.
+5. Les années provisoires (2023-2025) doivent-elles entrer dans le verdict, ou seulement les années
+   définitives ?
+
+## 5. Ce que la sonde ne fait pas
+
+- Elle ne corrige ni le registre ni les séries. Elle diagnostique.
+- Elle ne conclut rien sur les comptes que les séries disponibles ne reconstruisent pas.
+- Une hypothèse est toujours étiquetée dans la page qui la porte (C8 : « hypothèse (part 2020) »).
