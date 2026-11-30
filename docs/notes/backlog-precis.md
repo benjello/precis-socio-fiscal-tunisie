@@ -22,6 +22,21 @@ ci-dessous sont relatifs à `~/projets/PDFs-legislation-tunisie/PDFs/JORT/` ; le
 extraits des lois de finances sont dans le dossier voisin `PDFs/Lois_de_Finances/`.
 
 
+## Reprise après la session du 29-30 novembre 2026
+
+État : les PRs #921, #922, #923, #924, #955 et #851 sont fusionnées ; le site est déployé avec l'accueil en neuf parties, l'annexe budget (déficit publié bouclé sur 1986-2025, voté et réalisé des recettes 2014-2025, recettes fiscales en % du PIB) et la page `/qa/`. 30 issues `question-comptable` ouvertes (#925 à #954).
+
+- [ ] **Contact comptable national** : aucun nom au 30 novembre 2026. Envoi : liste complète (`docs/notes/qa-envoi-comptable-liste-complete.md`, 30 questions) ou feuille de cinq questions. Le dépôt est public : la page et les réponses le sont.
+- [ ] **Synchroniser les réponses** : script à écrire quand la première réponse arrive (issues fermées vers `precis/fr/_dev/qa-questions-statuts.csv`, ajout seul, puis régénérer la page).
+- [ ] **PRs ouvertes** : #875 (RFC 0001, brouillon, à fusionner après mise à jour de ses questions : plan A retenu, plan B en aide à la lecture, pas de voie mixte) ; #871 (listes avant/après, ne pas fusionner sans décision de déplacer) ; #884 (sommaire par situation de vie, attend la question 9 de la RFC) ; #812 (release 1.33.0, à fusionner pour publier la version).
+- [ ] **Branches distantes hors `master`, sans PR** : `chantier/agriculture-livre` (13 commits, 26 fichiers diffèrent de `master` : comparer avant toute fusion) ; `chantier/ep-bilan-sources` (la note « sources mobilisables » n'est pas dans `master`) ; `chantier/ep-matrice-couverture` (retire un commentaire HTML, cosmétique) ; `fix/lien-table-instruments` (déjà dans `master`, à supprimer).
+- [ ] **Deux notes de compensation non commitées**, dans les worktrees `precis-wt-backlog` (`compensation-pb-depuis-1992-2026-11-18.md`) et `precis-wt-compensation-produits-base` (`compensation-produits-base-complements-2026-11-17.md`) : à commiter dans `master`.
+- [ ] **Décisions sans source** : `docs/notes/qa-decisions-sans-source.md` (C2 côté dominant, C8 hypothèse de 78,5 %, C9 règle du proxy, C17 écart de 10,4 MD, QC27 correspondance titre II vers FBCF) ; C11 et C22 vont à l'encontre de la pratique établie (DQAF 3.3.1 ii ; SCN 2008 § 18.11), à dire au comptable.
+- [ ] **Passage budget vers SCN** : fiche `docs/notes/eco-passage-budget-scn.md`, huit questions versées (QC34 à QC41) ; trois clés CSL à créer (`fmi-2016-cr16339-fte`, `fmi-2021-cr2144-article-iv`, `fmi-2011-gfs-compilation-guide`) ; rapports de la Cour des comptes sur la clôture du budget 2009-2024 : seul 2023 lu.
+- [ ] **Voté des recettes avant 2013** : lecture du tableau A des lois de finances au *Journal officiel*, loi par loi depuis 1959 (gros chantier de documentaliste, non prioritaire).
+- [ ] **Version arabe** : liens de l'index vers `plan-thematique`, `vue-comptes`, `plan-comptes` à vérifier quand l'index sera traduit (pages-relais engendrées par `scripts/arabe_cablage.py`) ; étiquette arabe de la vue « composition (% du PIB) » de `fig-bud-recettes` non relue.
+- [ ] **Job « Tests »** : `unittest` ne lance pas les tests écrits en style `pytest` (fonctions) : ils ne tournent que sous `pytest`. À unifier.
+
 ## Une vue budgétaire pour reconstruire le budget (note du 29 novembre 2026, à plus tard)
 
 - [ ] **Vue « budget »** : pouvoir reconstruire le budget de l'État (recettes par nature, dépenses
