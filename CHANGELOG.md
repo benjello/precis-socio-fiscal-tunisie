@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.33.1](https://github.com/benjello/precis-socio-fiscal-tunisie/compare/v1.33.0...v1.33.1) (2026-12-04)
+
+
+### 📝 Documentation
+
+* bandeau « remplacé par les repères » (README et chaque page du site) avant archivage ([a5899c6](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/a5899c690cbfae0179e1bf67d0158da70f62d96e))
+
 ## [1.33.0](https://github.com/benjello/precis-socio-fiscal-tunisie/compare/v1.32.0...v1.33.0) (2026-12-04)
 
 
