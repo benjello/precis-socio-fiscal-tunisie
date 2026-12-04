@@ -55,8 +55,75 @@ concurrency:
 
 jobs:
   # Même rendu parallèle et même cache que le déploiement (`rendre.yml`), sans PDF.
+  # `apercu: true` fait DÉPOSER le site assemblé en artefact simple `apercu-site`, que le job
+  # d'aperçu ci-dessous reprend : un SEUL build sert à la fois le contrôle et l'aperçu.
   rendre:
     uses: ./.github/workflows/rendre.yml
     with:
       mode: html
       publier: false
+      apercu: true
+
+  # APERÇU D'UNE PR — déploie le site de la PR dans un dépôt D'APERÇUS séparé, sous `pr-<n>/`,
+  # et commente l'URL sur la PR. Ne touche pas à la prod : le site en ligne est déployé par
+  # `deploy.yml` via la source « GitHub Actions » des Pages, qu'un site ne peut avoir qu'une fois ;
+  # les aperçus vivent donc ailleurs, sur leur propre Pages.
+  #
+  # NE TOURNE QUE SI la cible est configurée (voir docs/conventions/apercu-pr.md) :
+  #   - variable de dépôt `APERCU_REPO` = « proprietaire/depot-des-apercus » ;
+  #   - secret de dépôt `APERCU_TOKEN`  = jeton à portée fine, droit `contents:write` sur ce dépôt.
+  # Le dépôt d'aperçus doit avoir une branche `gh-pages` (même vide) et ses Pages servies depuis elle.
+  apercu:
+    needs: rendre
+    if: ${{ vars.APERCU_REPO != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Reprendre le site assemblé
+        uses: actions/download-artifact@v4
+        with:
+          name: apercu-site
+          path: local_site
+
+      - name: Déposer l'aperçu sous pr-<n>/
+        env:
+          APERCU_TOKEN: ${{ secrets.APERCU_TOKEN }}
+          APERCU_REPO: ${{ vars.APERCU_REPO }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          git clone --branch gh-pages --single-branch --depth 1 \
+            "https://x-access-token:${APERCU_TOKEN}@github.com/${APERCU_REPO}.git" "$tmp"
+          rm -rf "$tmp/pr-${PR}"
+          mkdir -p "$tmp/pr-${PR}"
+          cp -r local_site/. "$tmp/pr-${PR}/"
+          cd "$tmp"
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "aperçu : PR #${PR}" || { echo "Aperçu inchangé, rien à committer."; exit 0; }
+          git push origin gh-pages
+
+      - name: Commenter l'URL de l'aperçu
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APERCU_REPO: ${{ vars.APERCU_REPO }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          owner="${APERCU_REPO%%/*}"
+          name="${APERCU_REPO##*/}"
+          url="https://${owner}.github.io/${name}/pr-${PR}/"
+          marque="<!-- apercu-pr -->"
+          corps="${marque}"$'\n'"🔎 **Aperçu de cette PR** : ${url}"$'\n\n'"Déployé depuis le dernier rendu. L'URL reste la même à chaque mise à jour ; l'aperçu est retiré à la fermeture de la PR."
+          # Mettre à jour le commentaire existant (repéré par la marque) plutôt que d'en empiler.
+          id="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --jq "map(select(.body | contains(\"${marque}\"))) | .[0].id // empty")"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -f body="$corps" >/dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -f body="$corps" >/dev/null
+          fi
+          echo "Aperçu : $url" >> "$GITHUB_STEP_SUMMARY"

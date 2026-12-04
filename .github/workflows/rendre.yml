@@ -35,6 +35,10 @@ on:
         description: "Déposer le site assemblé comme artefact GitHub Pages (mode html)"
         type: boolean
         default: false
+      apercu:
+        description: "Déposer le site assemblé comme artefact SIMPLE `apercu-site` (fichiers bruts), pour l'aperçu d'une PR"
+        type: boolean
+        default: false
 
   # Lancement à la main, pour essayer un rendu sans rien publier (`publier` reste faux).
   workflow_dispatch:
@@ -46,6 +50,10 @@ on:
         default: html
       publier:
         description: "Déposer le site assemblé comme artefact GitHub Pages (sans le déployer)"
+        type: boolean
+        default: false
+      apercu:
+        description: "Déposer le site assemblé comme artefact SIMPLE `apercu-site`"
         type: boolean
         default: false
 
@@ -158,6 +166,18 @@ jobs:
         with:
           name: site-html
           path: local_site
+
+      # Pour l'aperçu d'une PR : le même `local_site`, mais en artefact ORDINAIRE (fichiers
+      # bruts, non empaquetés pour Pages), que le job d'aperçu reprend pour le déposer tel quel
+      # dans le dépôt d'aperçus. `upload-pages-artifact` empaquette un tar : inutilisable ici.
+      - name: Déposer le site pour l'aperçu d'une PR
+        if: inputs.apercu
+        uses: actions/upload-artifact@v4
+        with:
+          name: apercu-site
+          path: local_site
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Ce qui a été produit
         if: always()

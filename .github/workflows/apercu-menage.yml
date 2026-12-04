@@ -1,0 +1,60 @@
+name: Ménage des aperçus de PR
+
+# À la FERMETURE d'une PR (fusionnée ou non), retire son dossier `pr-<n>/` du dépôt d'aperçus,
+# pour que la branche `gh-pages` n'accumule pas les previews mortes (GitHub Pages recommande
+# un site < 1 Go). Pendant du dépôt fait par `rendre-les-livres.yml` (job `apercu`).
+#
+# NE TOURNE QUE SI la cible est configurée (voir docs/conventions/apercu-pr.md) :
+#   - variable de dépôt `APERCU_REPO` = « proprietaire/depot-des-apercus » ;
+#   - secret de dépôt `APERCU_TOKEN`  = jeton à portée fine, droit `contents:write` sur ce dépôt.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: apercu-menage-${{ github.event.number }}
+  cancel-in-progress: false
+
+jobs:
+  menage:
+    if: ${{ vars.APERCU_REPO != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retirer le dossier pr-<n>/ du dépôt d'aperçus
+        env:
+          APERCU_TOKEN: ${{ secrets.APERCU_TOKEN }}
+          APERCU_REPO: ${{ vars.APERCU_REPO }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          git clone --branch gh-pages --single-branch --depth 1 \
+            "https://x-access-token:${APERCU_TOKEN}@github.com/${APERCU_REPO}.git" "$tmp"
+          cd "$tmp"
+          if [ ! -d "pr-${PR}" ]; then
+            echo "Aucun aperçu pr-${PR} à retirer."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r "pr-${PR}" >/dev/null
+          git commit -m "ménage : aperçu de la PR #${PR} retiré"
+          git push origin gh-pages
+
+      - name: Signaler le retrait sur la PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          marque="<!-- apercu-pr -->"
+          corps="${marque}"$'\n'"🔎 L'aperçu de cette PR a été retiré (PR fermée)."
+          id="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --jq "map(select(.body | contains(\"${marque}\"))) | .[0].id // empty")"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -f body="$corps" >/dev/null
+          fi
