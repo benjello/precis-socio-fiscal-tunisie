@@ -70,7 +70,7 @@ Déjà en main avant cette collecte (non repris) : annuaires CNSS 2016 et 2018, 
       financière = réserves techniques/passif ; couverture liquidité = actifs liquides/charges
       mensuelles) ; chiffres = agrégats d'audit tirés des comptes de la caisse (déficit 846,849 MD
       fin 2016 ; dette envers la CNAM 261,127 → 1 583,292 MD 2011-2016).
-      Les PDF **bruts vont dans `tunisia-data/data/raw/`** (hors git, sauvegardé par restic),
+      Les PDF **bruts vont dans `tunisia-data/data/raw/`** (hors git),
       catalogués dans `sources/` — **jamais dans le précis public ni dans la base législative**
       (routage : textes juridiques → `tunisia-legislative-references`/`PDFs-legislation-tunisie` ;
       données et rapports d'analyse → `tunisia-data` ; précis = seulement `.qmd` + biblio + glossaire).
