@@ -85,6 +85,31 @@ jobs:
       - name: Assembler le site final
         run: ./build.sh --assemble --no-pdf
 
+      - name: Bandeau « remplacé par les repères » sur chaque page
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+          url = "https://benjello.github.io/reperes-socio-fiscaux-tunisie/"
+          bandeau = (
+              '<div class="bandeau-archive" style="position:sticky;top:0;z-index:2000;'
+              'background:#fff3cd;color:#664d03;border-bottom:1px solid #ffe69c;'
+              'padding:.5rem 1rem;text-align:center;font-size:.95rem">'
+              f'Ce précis est archivé : il est remplacé par les <a href="{url}"><strong>Repères socio-fiscaux — Tunisie</strong></a>. '
+              f'<span dir="rtl" lang="ar">هذا الملخّص مؤرشف، وتحلّ محلّه <a href="{url}ar/">النسخة الجديدة</a>.</span>'
+              '</div>'
+          )
+          n = 0
+          for p in pathlib.Path("local_site").rglob("*.html"):
+              t = p.read_text(encoding="utf-8", errors="surrogateescape")
+              if "bandeau-archive" in t:
+                  continue
+              t2, k = re.subn(r"(<body[^>]*>)", r"\1" + bandeau.replace("\\", "\\\\"), t, count=1)
+              if k:
+                  p.write_text(t2, encoding="utf-8", errors="surrogateescape")
+                  n += 1
+          print(f"bandeau ajouté à {n} pages")
+          EOF
+
       - name: Déposer le site pour GitHub Pages
         uses: actions/upload-pages-artifact@v4
         with:

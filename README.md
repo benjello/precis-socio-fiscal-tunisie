@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **Dépôt archivé (décembre 2026).** Ce précis est remplacé par les
+> **[Repères socio-fiscaux — Tunisie](https://github.com/benjello/reperes-socio-fiscaux-tunisie)**
+> (site : <https://benjello.github.io/reperes-socio-fiscaux-tunisie/>). Les tickets ouverts y ont été
+> transférés ; le contenu, les branches et les demandes de fusion restent lisibles ici, en lecture seule.
+> Dernière version : v1.33.0.
+
 # L'économie publique de la Tunisie
 
 Population, production, revenus et action de l'État
