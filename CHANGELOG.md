@@ -1,5 +1,57 @@
 # Changelog
 
+## [1.33.0](https://github.com/benjello/precis-socio-fiscal-tunisie/compare/v1.32.0...v1.33.0) (2026-12-04)
+
+
+### ✨ Nouveautés
+
+* **agriculture:** graphes des interventions en part des dépenses de l'État et du PIB ([b0463db](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/b0463dbcf8eab44ca53ea6794da507428aed4181))
+* **entreprises-publiques,compensation:** section photovoltaïque et énergies renouvelables ([a770c54](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/a770c54db1fd4b1ed180ffd9d5fa22ba27e31cf8))
+
+
+### 🐛 Corrections de bugs
+
+* annexe comptes de la nation — faute et phrase simplifiée ([783fff6](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/783fff6167a7311a67c3e4e99f9618ef84da8165))
+* CI des tests — pyyaml et pytest déclarés pour quatre modules qui échouaient à l'import ([8435725](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/843572537b82f5f8957c7d7f7bf7190f3839c044))
+* docs(collecte): corriger le faux positif de rapatriement CNSS ([ae9272f](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/ae9272f34648400690792c31f8a8ba5779d2f342))
+* docs(collecte): écarter la fausse piste OTE après vérification Wayback ([69b650f](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/69b650f3c02102d951c8a84c0200a363957d6efe))
+* docs(collecte): épurer la demande à adresser au CRES après audit complet de l'entrepôt ([a29a579](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/a29a579a2d26daeca41141b76628da099dbff4c8))
+* docs(collecte): SUITE 3 vérifié sur la boîte — trois annuaires, tous entreposés et exploités ([df94d12](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/df94d12b4387cbab7e4a3b6312c5eccfa8782a61))
+* liste du comptable — ton neutre et descriptif, sans renvois internes ni décisions ([444fa89](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/444fa89c55b6a68f80ea640671ee33f459870520))
+* page des questions — échappements et contrôle des colonnes du tableau ([90c6304](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/90c6304d51f28bb1ee8d3343e9c2c48a057f093d))
+* pages-relais arabes engendrées par arabe_cablage.py (contrôle du câblage) ([8decde0](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/8decde0d843ddb7c9218deb2b1bed44d200956f8))
+* qa — vérification des commits tolérante aux clones superficiels ([0d8354b](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/0d8354b00618dd9f40ec3fa11e2c8b74bafb21e7))
+* questions du comptable — statuts normalisés, QC35 sans affirmation non sourcée, renvois entre questions ([a40eecf](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/a40eecfb52e71f3ed836d5031df97b52d70e5896))
+* renommer la vue par opération (titre en double avec sommaire-comptes) ([226e0d1](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/226e0d1041edc9916e9fadcf7381dea2a524b6e1))
+* vue par opération — la couverture exclut les montants figés d'une autre année ([9da4b03](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/9da4b03d5bf31bd65774279ff974a793616862e9))
+
+
+### 📝 Documentation
+
+* **backlog:** point à revérifier sur le poste (article créateur de l'APIA) ([9a179eb](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/9a179eb9dfa5fdfe2c19ee37497f63ac6286ad85))
+* **backlog:** relecture de la PR [#921](https://github.com/benjello/precis-socio-fiscal-tunisie/issues/921) faite ([fb8b025](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/fb8b025ae44f0d2d1781cc9ba87ae0f4d175de42))
+* **biblio:** lot 1, clés existantes portées au fonds commun ([a8007e5](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/a8007e5b58ff6e157267839aecaf77261ffa35ad))
+* **biblio:** lot 2, Verme (2018) et Currie et Gahvari (2008) ([5f9b438](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/5f9b4388e27070a469f576ef7188b1f3f39204fb))
+* **biblio:** lot 3, clés juridiques du transport et revérifications ([db7dbd8](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/db7dbd8abf13cf67fe5c433be1b77a822bcc165e))
+* **biblio:** lot 4, clés juridiques de l'éducation ([0b7dc5f](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/0b7dc5f36968be6826cc0f85462929aa86c42d77))
+* **biblio:** lot 5, clés juridiques de l'agriculture ([7ef65b8](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/7ef65b8e3fa9e361e9f7e583fb06e68d39d7b9d7))
+* **biblio:** lot 6, clés juridiques des prestations sociales ([78a8120](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/78a8120614173b0763d7572884079dc772a71191))
+* diagnostic budgétaire — cause de l'écart 2012-2022 établie (PR [#923](https://github.com/benjello/precis-socio-fiscal-tunisie/issues/923)) ([70d6412](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/70d6412ef62b3c569047b2e9ff5fac9f86df35bb))
+* diagnostic budgétaire — ce qui boucle (1986-2011, 2023-2025) et ce qui manque ([03616a3](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/03616a354258187c03bfade4a04bb64a64de9aa2))
+* fiche économiste — du budget de l'État aux comptes des APU (SCN 2008, MSFP 2014) ([17cdb64](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/17cdb64847e324be9bccf350f21739ae6c37d8dc))
+* **notes:** origine du décret de 1941 (dahir marocain du 25 février 1941) et décret budgétaire du 26 juin 1947 ([c4f1a5e](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/c4f1a5e63a75d45340c31feb2cc8f439e3f823d8))
+* **notes:** sources françaises hors Gallica (Plan triennal et Perspectives décennales de 1962, thèses de 1942 et 1950) ([87268f0](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/87268f0341f3ce8b139b42f02398dcb99055ad41))
+* **qa:** huit questions sur le passage du budget aux comptes des APU (QC34-QC41) ([ad9064a](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/ad9064a6d475f09f645cf9e714634ab160687660))
+* **qa:** liste complète des 30 questions ouvertes pour le comptable, engendrée ([ba0ff3d](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/ba0ff3d1c597c647eafb077169c716a0c27f7b6e))
+* **qa:** registre des décisions sans source ([fa04b61](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/fa04b6190303e0d38a71c1b9a1cdf719c4fffac3))
+* **qa:** sources de C4, C11, C18, C21, C22 (complément c) et registre mis à jour ([e2f12ce](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/e2f12ce18e3366d8b77bf81668467516a1e1cb54))
+* **qa:** sources de C7, C8, C13, C17, C20, QC27 (complément b) ; mention INS non retrouvée retirée de QC27 ([eba75ad](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/eba75ad48792c47c924492b3cec55bb6ffc05b14))
+* **qa:** sources des choix C1-C22 et décisions QC4/15/27/28 ; C5 corrigé (176 sur 231) ([32a5d52](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/32a5d5246e5ecc00c51d18ed9b3a5d8c0d203ff4))
+* **qa:** sources par les normes (complément a) et registre des décisions sans source mis à jour ([e8b4499](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/e8b44992769c76363fd0e62aeb187cda70ac82da))
+* **qa:** une issue par question ouverte ([#925](https://github.com/benjello/precis-socio-fiscal-tunisie/issues/925)-[#954](https://github.com/benjello/precis-socio-fiscal-tunisie/issues/954)), correspondance et script ([25e929d](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/25e929da8c322bd8c0c1bf12ad6c4f53436160d6))
+* **recherches:** passe web pour l'étude de la CGC de 1990 et les tables BCT ([3fa8b5e](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/3fa8b5eae238572067d0262ce390d66a5496f8f9))
+* **transport:** notes de lecture sans jargon de dépouillement ([6283abc](https://github.com/benjello/precis-socio-fiscal-tunisie/commit/6283abc0db4703fe0599d436af917cb33359079a))
+
 ## [1.32.0](https://github.com/benjello/precis-socio-fiscal-tunisie/compare/v1.31.0...v1.32.0) (2026-11-12)
 
 
